@@ -20,6 +20,8 @@ Apple Watch のアプリは同じ App Store レコードに入っているので
 **英語のまま残すもの：** 審査メモ（App Review Information → Notes）、App Privacy の回答、
 TestFlight のテキストは翻訳しません。原文は [appstore_intro.md](appstore_intro.md) を参照してください。
 
+**1.0.1 向けに更新**（2026-11-05）：説明文に Panasonic LUMIX、GoPro HERO9 以降、RICOH THETA X / A1 を加え、「新機能」を 1.0.1 のものにしました。追加部分も機械翻訳ベースの下書きです。
+
 ---
 
 ## 用語対照表 — アプリ自身の日本語文字列（`ja.json`）から
@@ -121,7 +123,7 @@ iPhone、iPad、Apple Watchからカメラのシャッターを。時間指定�
 [76]
 
 名前とサブタイトルの語（カメラ、リモコン、ジオタグ、シャッター、GPS、手首）は入れていません。
-**ブランド名は入れません**（Sony、Fujifilm、Canon、Nikon、Ricoh とその日本語表記）。
+**ブランド名は入れません**（Sony、Fujifilm、Canon、Nikon、Ricoh、Panasonic、GoPro とその日本語表記）。
 キーワード欄の商標はリジェクトの典型的な理由です。説明文では互換性として名前を挙げており、
 これは認められています。
 
@@ -134,7 +136,7 @@ App Store Connect は改行をすべてそのまま保持するので、手で�
 途中で切れて表示されます。見出しは英語版の大文字見出しにあたる【】です。
 
 ```
-xGRCは、iPhone、iPad、Apple Watchを、カメラのBluetoothリモコンに、そしてカメラのGPSにします。Sony、Fujifilm、Canon、Nikon、Ricohのカメラに内蔵されたBluetoothと直接通信するので、ドングルも、Wi-Fiも、メーカーアプリの起動を待つ必要もありません。
+xGRCは、iPhone、iPad、Apple Watchを、カメラのBluetoothリモコンに、そしてカメラのGPSにします。Sony、Fujifilm、Canon、Nikon、Ricoh、Panasonic、GoProのカメラに内蔵されたBluetoothと直接通信するので、ドングルも、Wi-Fiも、メーカーアプリの起動を待つ必要もありません。
 
 【1回タップでフォーカス、2回タップで撮影】
 シャッターはどこでも同じように動きます。1回タップでフォーカス、2回タップで撮影。シャッターチャンスを待つあいだフォーカスを固定しておきたいときは、AFホールドを使えます。
@@ -168,14 +170,17 @@ xGRCはデバイスの位置情報と時刻をカメラに送り、カメラは�
 • Canon EOS、PowerShot：リモートまたはスマートフォンとしてのペアリング
 • Nikon：リモコン（ML-L7）モード
 • Ricoh GR III、GR IIIx、GR IV
+• Bluetooth搭載のPanasonic LUMIX（S5、S5IIなど）
+• GoPro HERO9以降：リモートシャッターとして
+• RICOH THETA X、A1：360°写真のリモートシャッターとして
 Bluetoothでできることはカメラによって異なります。フォーカス、バルブ、ジオタグ付けは、すべてのメーカーやモードで使えるわけではありません。詳しい一覧は、「情報」からリンクしているプロジェクトのGitHubページにあります。
 
 【プライバシーを前提とした設計】
 アカウントも、分析も、広告も、サーバーもありません。位置情報が送られるのは、Bluetoothでつながったあなたのカメラと、書き出すか削除するまでデバイスに残るトラックだけです。xGRCはGPLv3ライセンスのオープンソースです。
 
-xGRCはSony、Fujifilm、Canon、Nikon、Ricohとは提携していません。ブランド名は各所有者の商標です。
+xGRCはSony、Fujifilm、Canon、Nikon、Ricoh、Panasonic、GoProとは提携していません。ブランド名は各所有者の商標です。
 ```
-[1,834]
+[1,970]
 
 英語版と同じく、アプリ内の Bluetooth ログ、「カメラをスリープさせない」（Sony のジオタグ用
 オプション）、iPad のサイドバーは意図的に書いていません。**対応カメラの各行は「対応」より
@@ -184,14 +189,16 @@ xGRCはSony、Fujifilm、Canon、Nikon、Ricohとは提携していません。�
 
 ---
 
-## 新機能（4,000 字）— バージョン 1.0
-
-最初のバージョンの「新機能」はストアには表示されませんが、App Store Connect では入力を求められます。
+## 新機能（4,000 字）— バージョン 1.0.1
 
 ```
-xGRCの最初のリリースです。iPhone、iPad、Apple Watchで使える、BluetoothカメラリモコンとGPSジオタガーです。
+• Panasonic LUMIXに対応（シャッター、フォーカス、時間指定のバルブ、ジオタグ付け）
+• GoPro HERO9以降に、リモートシャッターとして対応
+• RICOH THETA X、A1に、360°写真のリモートシャッターとして対応
+• 設定 › 情報にGPLv3ライセンスを表示
+• Apple Watchのシートの閉じるボタンを見やすく改善
 ```
-[71]
+[179]
 
 ---
 

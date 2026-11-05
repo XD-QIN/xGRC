@@ -25,6 +25,8 @@ Muttersprachlerin und kein Muttersprachler hat ihn gelesen**. Vor der
 Einreichung gegenlesen lassen — Ton, Tippfehler, Fotografie-Begriffe — und danach
 jedes Feld neu messen. Siehe „Noch zu klären“.
 
+**Aktualisiert für 1.0.1** am 2026-11-05: Die Beschreibung nennt jetzt auch Panasonic LUMIX, GoPro HERO9 und neuer und RICOH THETA X / A1, und die Neuerungen sind die von 1.0.1. Auch diese Ergänzungen sind maschinell entworfen.
+
 ---
 
 ## Zuerst lesen — vier Dinge, an denen dieser Text scheitern kann
@@ -175,7 +177,7 @@ kamera,intervallometer,zeitraffer,bulb,langzeitbelichtung,spiegellos,exif,stando
 **Gegen Name und Untertitel geprüft**: keines wiederholt `xgrc`,
 `fernauslöser`, `geotag`, `auslöser`, `gps` oder `handgelenk`. `kamera` steht
 hier, weil der Name es nicht enthält. **Keine Markennamen** (Sony, Fujifilm,
-Canon, Nikon, Ricoh): häufiger Ablehnungsgrund; die Beschreibung nennt sie nur
+Canon, Nikon, Ricoh, Panasonic, GoPro): häufiger Ablehnungsgrund; die Beschreibung nennt sie nur
 als Kompatibilität.
 
 ---
@@ -186,7 +188,7 @@ Den ganzen Block einfügen. Die Absätze stehen absichtlich jeweils auf einer
 Zeile: App Store Connect übernimmt jeden Zeilenumbruch.
 
 ```
-xGRC macht dein iPhone, iPad und deine Apple Watch zur Bluetooth-Fernbedienung deiner Kamera – und zu ihrem GPS. Die App spricht direkt mit dem eingebauten Bluetooth von Sony-, Fujifilm-, Canon-, Nikon- und Ricoh-Kameras: kein Dongle, kein WLAN, kein Warten auf die App des Herstellers.
+xGRC macht dein iPhone, iPad und deine Apple Watch zur Bluetooth-Fernbedienung deiner Kamera – und zu ihrem GPS. Die App spricht direkt mit dem eingebauten Bluetooth von Sony-, Fujifilm-, Canon-, Nikon-, Ricoh-, Panasonic- und GoPro-Kameras: kein Dongle, kein WLAN, kein Warten auf die App des Herstellers.
 
 EINMAL TIPPEN FOKUSSIERT, ZWEIMAL LÖST AUS
 Der Auslöser funktioniert überall gleich. Tippe einmal zum Fokussieren, zweimal zum Auslösen. Mit „AF halten“ bleibt der Fokus gespeichert, während du auf den Moment wartest.
@@ -220,14 +222,17 @@ FUNKTIONIERT MIT
 • Canon EOS und PowerShot, mit Kopplung als Fernbedienung oder Smartphone
 • Nikon, im Fernbedienungsmodus (ML-L7)
 • Ricoh GR III, GR IIIx und GR IV
+• Panasonic LUMIX mit Bluetooth, etwa S5 und S5II
+• GoPro HERO9 und neuer, als Fernauslöser
+• RICOH THETA X und A1, als Fernauslöser für 360°-Fotos
 Was eine Kamera über Bluetooth kann, ist unterschiedlich: Fokus, Bulb und Geotagging gibt es nicht bei jeder Marke und in jedem Modus. Die vollständige Liste steht auf der GitHub-Seite des Projekts, verlinkt unter Info.
 
 PRIVAT VON GRUND AUF
 Kein Konto, keine Analyse, keine Werbung, keine Server. Dein Standort geht nur an deine Kamera, per Bluetooth, und in Tracks, die auf deinem Gerät bleiben, bis du sie exportierst oder löschst. xGRC ist Open Source unter der Lizenz GPLv3.
 
-xGRC steht in keiner Verbindung zu Sony, Fujifilm, Canon, Nikon oder Ricoh. Markennamen sind Marken ihrer jeweiligen Inhaber.
+xGRC steht in keiner Verbindung zu Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic oder GoPro. Markennamen sind Marken ihrer jeweiligen Inhaber.
 ```
-[3.499]
+[3.680]
 
 **Absichtlich weggelassen**, wie im Englischen: das Bluetooth-Protokoll in der
 App, „Kamera wach halten“ und die Seitenleiste auf dem iPad.
@@ -237,15 +242,16 @@ Geräteergebnissen erweitern, nicht beim Übersetzen.
 
 ---
 
-## Neuerungen (4.000 Zeichen) — Version 1.0
-
-Bei der ersten Version zeigt der Store die Neuerungen nicht an, App Store Connect
-verlangt sie trotzdem.
+## Neuerungen (4.000 Zeichen) — Version 1.0.1
 
 ```
-Die erste Version von xGRC: ein Bluetooth-Fernauslöser und GPS-Geotagger für Kameras, auf iPhone, iPad und Apple Watch.
+• Neu: Panasonic LUMIX mit Auslöser, Fokus, Bulb mit Timer und Geotagging
+• Neu: GoPro HERO9 und neuer als Fernauslöser
+• Neu: RICOH THETA X und A1 als Fernauslöser für 360°-Fotos
+• Einstellungen › Info zeigt jetzt die GPLv3-Lizenz
+• Besser sichtbare Schließen-Taste in Fenstern der Apple Watch
 ```
-[119]
+[294]
 
 ---
 

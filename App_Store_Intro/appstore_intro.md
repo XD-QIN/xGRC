@@ -31,10 +31,12 @@ have a native speaker read each before submitting. **Keep every file in
 step: a change here that touches a claim needs the same change in all of
 them.** Review notes, privacy answers and TestFlight text stay in English.
 
-**Written for 1.0**, the first release, on 2026-10-21 against
-the 1.0.0 source. The project
-is set to `MARKETING_VERSION = 1.0.0`, build 1, for the first archive. Re-read every claim against the archived commit before
-submitting (see [Copy notes](#copy-notes)).
+**Updated for 1.0.1** on 2026-11-05, against `main` after the 1.0.1 bump
+(`MARKETING_VERSION = 1.0.1`, build 1). 1.0.1 adds Panasonic LUMIX, GoPro
+HERO9 and later, and RICOH THETA X / A1, so the Description, the review notes
+and the TestFlight text name them, and What's New lists the release in one
+line per update. First written for 1.0 on 2026-10-21. Re-read every claim
+against the archived commit before submitting (see [Copy notes](#copy-notes)).
 
 **Still open before submitting:**
 
@@ -47,6 +49,10 @@ submitting (see [Copy notes](#copy-notes)).
    address.
 3. **The TESTED ON line in the review notes is a placeholder.** Fill it from
    the device test pass, with the camera bodies actually used.
+4. **The three 1.0.1 brands have not run on a real camera yet** (the README
+   says only Sony has). The Description lists them as compatible; if a
+   LUMIX, GoPro or THETA test fails before submitting, take that line and
+   its What's New line out of every language file.
 
 ---
 
@@ -123,7 +129,7 @@ Store Connect keeps every newline, so a wrapped paragraph would show on the
 store page as broken half-sentences.
 
 ```
-xGRC turns your iPhone, iPad and Apple Watch into a Bluetooth remote for your camera, and into its GPS. It talks straight to the Bluetooth built into Sony, Fujifilm, Canon, Nikon and Ricoh cameras: no dongle, no Wi-Fi, no maker app to wait for.
+xGRC turns your iPhone, iPad and Apple Watch into a Bluetooth remote for your camera, and into its GPS. It talks straight to the Bluetooth built into Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic and GoPro cameras: no dongle, no Wi-Fi, no maker app to wait for.
 
 ONE TAP FOCUSES, TWO TAPS SHOOT
 The shutter works the same everywhere. Tap once to focus, tap twice to shoot. Hold AF if you want focus locked while you wait for the moment.
@@ -157,14 +163,17 @@ WORKS WITH
 • Canon EOS and PowerShot, in Remote or Smartphone pairing
 • Nikon, in remote (ML-L7) mode
 • Ricoh GR III, GR IIIx and GR IV
+• Panasonic LUMIX with Bluetooth, such as the S5 and S5II
+• GoPro HERO9 and later, as a remote shutter
+• RICOH THETA X and A1, as a remote shutter for 360° photos
 What each camera can do over Bluetooth differs: focus, bulb and geotagging are not available on every brand or mode. The full list is on the project's GitHub page, linked from About.
 
 PRIVATE BY DESIGN
 No account, no analytics, no ads, no servers. Your location goes only to your camera, over Bluetooth, and into tracks that stay on your device until you export or delete them. xGRC is open source under the GPLv3 licence.
 
-xGRC is not affiliated with Sony, Fujifilm, Canon, Nikon or Ricoh. Brand names are trademarks of their owners.
+xGRC is not affiliated with Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic or GoPro. Brand names are trademarks of their owners.
 ```
-[3,036]
+[3,230]
 
 **What is left out on purpose:** the in-app Bluetooth transcript (a
 diagnostic, not a feature a shopper looks for), Keep camera awake (a Sony
@@ -172,8 +181,10 @@ geotagging option that keeps the camera's screen on), and the iPad's
 sidebar layout.
 
 **Every brand line is narrower than "supports".** The support matrix in the
-README marks Canon Smartphone mode as two sources, Nikon as one, and Ricoh as
-spec plus one implementation, and no feature is verified on every body. The
+README marks Canon Smartphone mode as two sources, Nikon as one, Ricoh as spec
+plus one implementation, LUMIX as an untested port, and GoPro and THETA as
+the makers' published specs with the shutter only; no feature is verified on
+every body. The
 WORKS WITH paragraph names the modes and says plainly that features differ.
 Widen it only from device results.
 
@@ -188,20 +199,23 @@ intervalometer,timelapse,bulb,trigger,mirrorless,exif,geotagging,location,photog
 
 Words in the name and subtitle (camera, remote, geotag, shutter, GPS, wrist)
 are already indexed, so they are not here. **No brand names**: Sony, Fujifilm,
-Canon, Nikon and Ricoh are trademarks, and keyword trademarks are a common
+Canon, Nikon, Ricoh, Panasonic and GoPro are trademarks, and keyword trademarks are a common
 rejection. The Description names them as compatibility, which is allowed.
 
 ---
 
-## What's New (4,000 characters) — version 1.0
+## What's New (4,000 characters) — version 1.0.1
 
-The first version's What's New is not shown on the store page, but App Store
-Connect still asks for it.
+One short line per update.
 
 ```
-The first release of xGRC: a Bluetooth camera remote and GPS geotagger for iPhone, iPad and Apple Watch.
+• New: Panasonic LUMIX, with shutter, focus, timed bulb and geotagging
+• New: GoPro HERO9 and later, as a remote shutter
+• New: RICOH THETA X and A1, as a remote shutter for 360° photos
+• Settings › About now shows the GPLv3 licence
+• Easier-to-see close button on Apple Watch sheets
 ```
-[104]
+[283]
 
 ---
 
@@ -247,7 +261,7 @@ are mostly motion graphics or footage of anything but the app.
 
 ## Notes for App Store Review
 
-[2,780 of 4,000.] This goes in **App Review Information → Notes** (4,000 characters). It exists
+[2,793 of 4,000.] This goes in **App Review Information → Notes** (4,000 characters). It exists
 to stop one rejection: **the app does nothing visible without a camera, and
 App Review has none.** The Demo camera that once answered this was removed
 from Settings, so the notes rely on a demo video. Record one on device (pair,
@@ -255,7 +269,7 @@ shoot, bulb, watch Double Tap, geotag) and put its link where marked; Apple
 asks for a video for hardware-dependent apps under guideline 2.1.
 
 ```
-xGRC is a Bluetooth remote and GPS geotagger for cameras with built-in Bluetooth (Sony, Fujifilm, Canon, Nikon, Ricoh). iPhone and iPad run iOS 17 or later; the Apple Watch app runs on its own on watchOS 10 or later.
+xGRC is a Bluetooth remote and GPS geotagger for cameras with built-in Bluetooth (Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic, GoPro). iPhone and iPad run iOS 17 or later; the Apple Watch app runs on its own on watchOS 10 or later.
 
 NO ACCOUNT OR LOGIN. Nothing needs credentials.
 
@@ -337,11 +351,12 @@ Check that every link returns 200 before submitting; App Review clicks them.
 ```
 Thank you for testing xGRC.
 
-xGRC is a Bluetooth remote and GPS geotagger for your camera, on iPhone, iPad and Apple Watch. It talks to the Bluetooth already in Sony, Fujifilm, Canon, Nikon and Ricoh cameras: one tap focuses, two taps shoot, a timed bulb closes by itself, and the release delay and intervalometer run from your phone or your wrist. Geotagging sends your location to the camera so every photo carries it. The watch app works without the iPhone, and on Series 9, Ultra 2 and later a Double Tap fires the shutter.
+xGRC is a Bluetooth remote and GPS geotagger for your camera, on iPhone, iPad and Apple Watch. It talks to the Bluetooth already in Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic and GoPro cameras: one tap focuses, two taps shoot, a timed bulb closes by itself, and the release delay and intervalometer run from your phone or your wrist. Geotagging sends your location to the camera so every photo carries it. The watch app works without the iPhone, and on Series 9, Ultra 2 and later a Double Tap fires the shutter.
 
 EXPECTED BEHAVIOUR, NOT BUGS
 • "Sent" instead of "Fired": some cameras do not confirm a shot over Bluetooth.
 • Sony bodies older than the α7 IV can use the remote or geotagging in one session, not both.
+• GoPro and RICOH THETA work as a remote shutter only: no focus, bulb or geotagging.
 • On the watch, shooting needs xGRC on screen. Set Settings > General > Return to Clock > xGRC to After 1 Hour for long sessions.
 
 WHAT WE MOST WANT TO HEAR
@@ -367,6 +382,7 @@ No account, nothing collected. Your location goes only to your camera.
 6. WATCH: Double Tap and Tap to shoot, with the screen awake and after the wrist drops.
 7. RECONNECT: switch the camera off and on. Does the session come back by itself?
 8. GPS TRACKS: after a geotag session, open Cameras > GPS tracks. Does the map match where you went, and does the exported CSV open in a spreadsheet?
+9. NEW IN 1.0.1: Panasonic LUMIX, GoPro HERO9 or later, RICOH THETA X or A1. Does it pair, does it shoot, and on LUMIX are photos geotagged? Tell us the model.
 ```
 
 ---

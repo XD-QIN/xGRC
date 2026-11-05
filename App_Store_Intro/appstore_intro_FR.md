@@ -27,6 +27,8 @@ restent en anglais** : voir [appstore_intro.md](appstore_intro.md).
 l’intérieur des guillemets « », comme dans l’app ; chacune compte pour un
 caractère. Vouvoiement partout, comme l’app.
 
+**Mis à jour pour la 1.0.1** le 2026-11-05 : la description cite désormais Panasonic LUMIX, GoPro HERO9 et ultérieurs et RICOH THETA X / A1, et les Nouveautés sont celles de la 1.0.1. Ces ajouts sont eux aussi rédigés par machine.
+
 ---
 
 ## Terminologie — tirée de `fr.json`
@@ -151,7 +153,7 @@ intervallomètre,timelapse,pose,bulb,hybride,exif,géomarquage,géolocalisation,
 
 Aucun mot du nom ou du sous-titre (`xGRC`, `télécommande`, `photo`, `GPS`,
 `déclencheur`, `poignet`). **Aucune marque** (Sony, Fujifilm, Canon, Nikon,
-Ricoh, ni Bluetooth) : motif de refus courant. `retardateur` est le mot que
+Ricoh, Panasonic, GoPro, ni Bluetooth) : motif de refus courant. `retardateur` est le mot que
 cherche un photographe français pour un déclenchement différé ; l’app dit
 « Délai de déclenchement ».
 
@@ -163,7 +165,7 @@ Coller le bloc entier. Les paragraphes sont volontairement écrits sur une seule
 ligne : App Store Connect conserve chaque retour à la ligne.
 
 ```
-xGRC fait de votre iPhone, iPad et Apple Watch une télécommande Bluetooth pour votre appareil photo, et son GPS. L’app parle directement au Bluetooth intégré des appareils Sony, Fujifilm, Canon, Nikon et Ricoh : sans dongle, sans Wi-Fi, sans attendre l’app du fabricant.
+xGRC fait de votre iPhone, iPad et Apple Watch une télécommande Bluetooth pour votre appareil photo, et son GPS. L’app parle directement au Bluetooth intégré des appareils Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic et GoPro : sans dongle, sans Wi-Fi, sans attendre l’app du fabricant.
 
 UN TOUCHER POUR LA MISE AU POINT, DEUX POUR DÉCLENCHER
 Le déclencheur fonctionne partout de la même façon. Touchez une fois pour faire la mise au point, deux fois pour déclencher. Activez Maintien AF pour garder la mise au point verrouillée en attendant le bon moment.
@@ -197,14 +199,17 @@ COMPATIBLE AVEC
 • Canon EOS et PowerShot, en jumelage Télécommande ou Smartphone
 • Nikon, en mode télécommande (ML-L7)
 • Ricoh GR III, GR IIIx et GR IV
+• Panasonic LUMIX avec Bluetooth, comme les S5 et S5II
+• GoPro HERO9 et ultérieurs, en déclenchement à distance
+• RICOH THETA X et A1, en déclenchement à distance pour les photos à 360°
 Ce que chaque appareil peut faire en Bluetooth varie : mise au point, pose B et géomarquage ne sont pas disponibles sur toutes les marques ni dans tous les modes. La liste complète est sur la page GitHub du projet, accessible depuis À propos.
 
 PRIVÉ PAR CONCEPTION
 Aucun compte, aucune mesure d’audience, aucune publicité, aucun serveur. Votre position ne va qu’à votre appareil photo, en Bluetooth, et dans des traces qui restent sur votre iPhone, iPad ou Apple Watch jusqu’à ce que vous les exportiez ou les supprimiez. xGRC est open source sous licence GPLv3.
 
-xGRC n’est affilié ni à Sony, ni à Fujifilm, ni à Canon, ni à Nikon, ni à Ricoh. Les noms de marque appartiennent à leurs propriétaires.
+xGRC n’est affilié ni à Sony, ni à Fujifilm, ni à Canon, ni à Nikon, ni à Ricoh, ni à Panasonic, ni à GoPro. Les noms de marque appartiennent à leurs propriétaires.
 ```
-[3 720]
+[3 947]
 
 Détails qui ne sont pas des coquilles :
 
@@ -220,15 +225,16 @@ Détails qui ne sont pas des coquilles :
 
 ---
 
-## Nouveautés (4 000 caractères) — version 1.0
-
-Les Nouveautés de la première version ne s’affichent pas sur la fiche, mais
-App Store Connect les demande.
+## Nouveautés (4 000 caractères) — version 1.0.1
 
 ```
-Première version de xGRC : une télécommande Bluetooth et un géomarqueur GPS pour appareil photo, sur iPhone, iPad et Apple Watch.
+• Nouveau : Panasonic LUMIX, avec déclencheur, mise au point, pose B minutée et géomarquage
+• Nouveau : GoPro HERO9 et ultérieurs, en déclenchement à distance
+• Nouveau : RICOH THETA X et A1, en déclenchement à distance pour les photos à 360°
+• Réglages › À propos affiche désormais la licence GPLv3
+• Bouton de fermeture plus lisible dans les fenêtres de l’Apple Watch
 ```
-[129]
+[369]
 
 ---
 

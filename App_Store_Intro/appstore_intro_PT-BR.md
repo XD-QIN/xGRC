@@ -24,6 +24,8 @@ tudo segue o inglês.
 **As notas para a revisão, as respostas de App Privacy e os textos do
 TestFlight ficam em inglês**: ver [appstore_intro.md](appstore_intro.md).
 
+**Atualizado para a 1.0.1** em 2026-11-05: a descrição agora cita também Panasonic LUMIX, GoPro HERO9 e posteriores e RICOH THETA X / A1, e as Novidades são as da 1.0.1. Estes acréscimos também são rascunho feito por máquina.
+
 ---
 
 ## Tabela de terminologia — tirada de `pt-BR.json`
@@ -147,7 +149,7 @@ intervalômetro,timelapse,bulb,disparador,mirrorless,exif,geomarcação,localiza
 
 Nenhuma palavra do nome ou do subtítulo (`xGRC`, `controle`, `remoto`, `GPS`,
 `obturador`, `pulso`). **Nenhuma marca** (Sony, Fujifilm, Canon, Nikon, Ricoh,
-nem Bluetooth): motivo comum de rejeição. `mirrorless` fica em inglês
+Panasonic, GoPro, nem Bluetooth): motivo comum de rejeição. `mirrorless` fica em inglês
 porque é assim que o fotógrafo brasileiro o digita.
 
 ---
@@ -158,7 +160,7 @@ Colar o bloco inteiro. Os parágrafos estão numa linha só de propósito: o App
 Store Connect mantém cada quebra de linha.
 
 ```
-O xGRC transforma o seu iPhone, iPad e Apple Watch num controle remoto Bluetooth para a sua câmera, e no GPS dela. Ele conversa direto com o Bluetooth embutido nas câmeras Sony, Fujifilm, Canon, Nikon e Ricoh: sem dongle, sem Wi-Fi, sem esperar pelo app do fabricante.
+O xGRC transforma o seu iPhone, iPad e Apple Watch num controle remoto Bluetooth para a sua câmera, e no GPS dela. Ele conversa direto com o Bluetooth embutido nas câmeras Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic e GoPro: sem dongle, sem Wi-Fi, sem esperar pelo app do fabricante.
 
 UM TOQUE FOCA, DOIS TOQUES DISPARAM
 O obturador funciona igual em todo lugar. Toque uma vez para focar, duas vezes para disparar. Ative Manter AF se quiser o foco travado enquanto espera o momento.
@@ -192,14 +194,17 @@ FUNCIONA COM
 • Canon EOS e PowerShot, no emparelhamento Remoto ou Smartphone
 • Nikon, no modo de controle remoto (ML-L7)
 • Ricoh GR III, GR IIIx e GR IV
+• Panasonic LUMIX com Bluetooth, como a S5 e a S5II
+• GoPro HERO9 e posteriores, como controle remoto do obturador
+• RICOH THETA X e A1, como controle remoto do obturador para fotos 360°
 O que cada câmera pode fazer por Bluetooth varia: foco, bulb e geomarcação não estão disponíveis em todas as marcas ou modos. A lista completa está na página do projeto no GitHub, com link em Sobre.
 
 PRIVADO DESDE A CONCEPÇÃO
 Sem conta, sem análises, sem anúncios, sem servidores. A sua localização vai só para a sua câmera, por Bluetooth, e para trilhas que ficam no seu dispositivo até você exportá-las ou excluí-las. O xGRC é de código aberto sob a licença GPLv3.
 
-O xGRC não é afiliado à Sony, Fujifilm, Canon, Nikon ou Ricoh. Os nomes de marca pertencem aos seus donos.
+O xGRC não é afiliado à Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic ou GoPro. Os nomes de marca pertencem aos seus donos.
 ```
-[3.278]
+[3.496]
 
 Detalhes que não são erros:
 
@@ -213,15 +218,16 @@ Detalhes que não são erros:
 
 ---
 
-## Novidades (4.000 caracteres) — versão 1.0
-
-As Novidades da primeira versão não aparecem na página da loja, mas o App
-Store Connect as pede.
+## Novidades (4.000 caracteres) — versão 1.0.1
 
 ```
-A primeira versão do xGRC: um controle remoto Bluetooth e geomarcador GPS para câmeras, no iPhone, iPad e Apple Watch.
+• Novo: Panasonic LUMIX, com obturador, foco, bulb com tempo e geomarcação
+• Novo: GoPro HERO9 e posteriores, como controle remoto do obturador
+• Novo: RICOH THETA X e A1, como controle remoto do obturador para fotos 360°
+• Ajustes › Sobre agora mostra a licença GPLv3
+• Botão de fechar mais visível nas janelas do Apple Watch
 ```
-[118]
+[326]
 
 ---
 
