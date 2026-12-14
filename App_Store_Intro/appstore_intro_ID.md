@@ -243,14 +243,14 @@ uji di perangkat.
 ## Yang Baru (4.000 karakter) — versi 1.0.2
 
 ```
-• Timelapse GoPro kini mengikuti interval yang Anda atur, dan rana langsung merespons lagi setelah Anda menghentikannya.
-• Penyambungan ulang lebih andal setelah Bluetooth dimatikan lalu dinyalakan.
-• Kamera yang dipasangkan di perangkat lain kini memberi tahu Anda dan meminta Anda memasangkannya lagi.
-• Tombol rana di Layar Terkunci tetap tersedia saat xGRC menunggu posisi GPS.
-• Jejak GPS yang sedang direkam tidak bisa lagi terhapus tanpa sengaja, dan daftar jejak terbuka lebih cepat.
-• Lebih banyak teks di aplikasi Apple Watch sudah diterjemahkan, dan frasa Siri kedua berfungsi di semua bahasa.
+• Timelapse GoPro mengikuti interval yang Anda atur
+• Penyambungan ulang lebih andal setelah Bluetooth dimatikan lalu dinyalakan
+• Pesan lebih jelas saat kamera perlu dipasangkan lagi
+• Rana di Layar Terkunci tetap tersedia saat menunggu GPS
+• Jejak GPS yang sedang direkam tidak bisa lagi terhapus tanpa sengaja
+• Lebih banyak teks diterjemahkan di Apple Watch, dan kedua frasa Siri di semua bahasa
 ```
-[604]
+[399]
 
 ---
 

@@ -208,20 +208,20 @@ rejection. The Description names them as compatibility, which is allowed.
 
 ## What's New (4,000 characters) — version 1.0.2
 
-Each line is a fix from the 2026-12-14 review
+One short line per update. Each is a fix from the 2026-12-14 review
 ([write-up](../Dev_Doc/12-14-26_full-review-fixes-and-1.0.2-01.md)). The
 Bluetooth off-and-on line is a code fix that no device has confirmed yet, so it
 says "more reliable" and nothing stronger.
 
 ```
-• GoPro timelapses now keep the interval you set, and the shutter answers right after you stop one.
-• Reconnecting is more reliable after Bluetooth is turned off and on.
-• A camera that was paired on another device now says so and asks you to pair it again.
-• The Lock Screen shutter button stays available while xGRC waits for a GPS fix.
-• The GPS track being recorded can no longer be deleted by mistake, and the track list opens faster.
-• More of the Apple Watch app is translated, and the second Siri phrase works in every language.
+• GoPro timelapses keep the interval you set
+• More reliable reconnect after Bluetooth is turned off and on
+• Clearer message when a camera must be paired again
+• Lock Screen shutter stays available while waiting for GPS
+• The GPS track being recorded can no longer be deleted by mistake
+• More Apple Watch text translated, and both Siri phrases in every language
 ```
-[536]
+[363]
 
 ---
 

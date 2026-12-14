@@ -245,14 +245,14 @@ Geräteergebnissen erweitern, nicht beim Übersetzen.
 ## Neuerungen (4.000 Zeichen) — Version 1.0.2
 
 ```
-• GoPro-Zeitraffer halten jetzt das eingestellte Intervall ein, und der Auslöser reagiert sofort wieder, wenn du einen stoppst.
-• Die Verbindung kommt zuverlässiger zurück, nachdem Bluetooth aus- und wieder eingeschaltet wurde.
-• Eine Kamera, die auf einem anderen Gerät gekoppelt wurde, sagt das jetzt und bittet dich, sie erneut zu koppeln.
-• Der Auslöser auf dem Sperrbildschirm bleibt verfügbar, während xGRC auf eine GPS-Position wartet.
-• Der GPS-Track, der gerade aufgezeichnet wird, lässt sich nicht mehr versehentlich löschen, und die Track-Liste öffnet schneller.
-• Mehr Texte der Apple Watch App sind übersetzt, und der zweite Siri-Satz funktioniert in jeder Sprache.
+• GoPro-Zeitraffer halten das eingestellte Intervall ein
+• Zuverlässigeres Wiederverbinden, nachdem Bluetooth aus- und eingeschaltet wurde
+• Klarerer Hinweis, wenn die Kamera erneut gekoppelt werden muss
+• Der Auslöser auf dem Sperrbildschirm bleibt verfügbar, während auf GPS gewartet wird
+• Der gerade aufgezeichnete GPS-Track kann nicht mehr versehentlich gelöscht werden
+• Mehr übersetzte Texte auf der Apple Watch und beide Siri-Sätze in jeder Sprache
 ```
-[678]
+[456]
 
 ---
 

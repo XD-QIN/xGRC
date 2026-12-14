@@ -252,15 +252,27 @@ solo con resultados de dispositivos reales, y en todos los idiomas a la vez.
 
 ## Novedades (4.000 caracteres) — versión 1.0.2
 
+**es (España)**
 ```
-• Los timelapses con GoPro ahora respetan el intervalo elegido, y el obturador vuelve a responder en cuanto detienes uno.
-• La reconexión funciona mejor después de apagar y encender el Bluetooth.
-• Una cámara emparejada en otro dispositivo ahora lo indica y te pide emparejarla de nuevo.
-• El botón del obturador de la pantalla bloqueada sigue disponible mientras xGRC espera una posición GPS.
-• La ruta GPS que se está grabando ya no se puede borrar por error, y la lista de rutas se abre más rápido.
-• Hay más textos traducidos en la app del Apple Watch, y la segunda frase de Siri funciona en todos los idiomas.
+• Los timelapses con GoPro respetan el intervalo elegido
+• Reconexión más fiable tras apagar y encender el Bluetooth
+• Aviso más claro cuando hay que emparejar la cámara de nuevo
+• El obturador de la pantalla bloqueada sigue disponible mientras se espera el GPS
+• La ruta GPS que se está grabando ya no se puede borrar por error
+• Más textos traducidos en el Apple Watch y las dos frases de Siri en todos los idiomas
 ```
-[614]
+[416]
+
+**es-419 (Latinoamérica)**
+```
+• Los timelapses con GoPro respetan el intervalo elegido
+• Reconexión más confiable tras apagar y encender el Bluetooth
+• Aviso más claro cuando hay que emparejar la cámara de nuevo
+• El obturador de la pantalla bloqueada sigue disponible mientras se espera el GPS
+• La ruta GPS que se está grabando ya no se puede borrar por error
+• Más textos traducidos en el Apple Watch y las dos frases de Siri en todos los idiomas
+```
+[419]
 
 ---
 
