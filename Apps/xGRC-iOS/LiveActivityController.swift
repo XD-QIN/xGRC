@@ -23,6 +23,12 @@ final class LiveActivityController {
         set { planner.idleStaleAfter = newValue }
     }
 
+    /// Settings › Send location, for the stale date while tagging.
+    var geotagInterval: TimeInterval {
+        get { planner.geotagInterval }
+        set { planner.geotagInterval = newValue }
+    }
+
     /// - Parameters:
     ///   - enabled: Settings › Live Activity.
     ///   - appActive: an activity can only be requested from the foreground.
@@ -41,6 +47,20 @@ final class LiveActivityController {
         }
         if let update = planner.offer(state, event: event, now: .now) { send(update) }
         scheduleFlush()
+    }
+
+    /// The app leaves the foreground while a timelapse runs with nothing to
+    /// keep it running (no geotag session): frames stop until xGRC is open
+    /// again, so what is shown is marked stale now instead of looking live
+    /// for hours. The next update, back in the foreground, makes it fresh.
+    func markStale() {
+        guard let activity, let latest else { return }
+        flushTask?.cancel()
+        flushTask = nil
+        planner.forgetLastSent()
+        let content = ActivityContent(state: latest, staleDate: Date())
+        nonisolated(unsafe) let updating = activity
+        Task { await updating.update(content) }
     }
 
     /// A new session starts (open, pair, retry): an *End session* before it

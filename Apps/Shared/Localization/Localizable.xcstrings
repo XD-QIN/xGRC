@@ -2785,78 +2785,78 @@
         }
       }
     },
-    "Already connected to this iPhone. The maker's app may hold the camera's lock while it runs.": {
+    "Already connected to %@. The maker's app may hold the camera's lock while it runs.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bereits mit diesem iPhone verbunden. Die App des Herstellers kann die Kamera belegen, solange sie läuft."
+            "value": "Bereits verbunden: %@. Die App des Herstellers kann die Kamera belegen, solange sie läuft."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ya está conectada a este iPhone. La app del fabricante puede tener bloqueada la cámara mientras se ejecuta."
+            "value": "Ya está conectada a %@. La app del fabricante puede tener bloqueada la cámara mientras se ejecuta."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ya está conectada a este iPhone. La app del fabricante puede tener bloqueada la cámara mientras se ejecuta."
+            "value": "Ya está conectada a %@. La app del fabricante puede tener bloqueada la cámara mientras se ejecuta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Déjà connecté à cet iPhone. L’app du fabricant peut monopoliser l’appareil tant qu’elle est ouverte."
+            "value": "Déjà connecté à %@. L’app du fabricant peut monopoliser l’appareil tant qu’elle est ouverte."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इस iPhone से पहले से कनेक्ट है। निर्माता का ऐप चलते समय कैमरे को अपने पास रोके रख सकता है।"
+            "value": "%@ से पहले से कनेक्ट है। निर्माता का ऐप चलते समय कैमरे को अपने पास रोके रख सकता है।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sudah terhubung ke iPhone ini. Aplikasi produsen mungkin menahan kunci kamera selama berjalan."
+            "value": "Sudah terhubung ke %@. Aplikasi produsen mungkin menahan kunci kamera selama berjalan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Già connessa a questo iPhone. L'app del produttore può tenere occupata la fotocamera mentre è in esecuzione."
+            "value": "Già connessa a %@. L'app del produttore può tenere occupata la fotocamera mentre è in esecuzione."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このiPhoneにすでに接続されています。メーカーのアプリが起動しているあいだは、そのアプリがカメラを占有している場合があります。"
+            "value": "%@にすでに接続されています。メーカーのアプリが起動しているあいだは、そのアプリがカメラを占有している場合があります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 iPhone에 이미 연결되어 있습니다. 제조사 앱이 실행 중이면 그 앱이 카메라를 점유하고 있을 수 있습니다."
+            "value": "%@에 이미 연결되어 있습니다. 제조사 앱이 실행 중이면 그 앱이 카메라를 점유하고 있을 수 있습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Já conectada a este iPhone. O app do fabricante pode reter a câmera enquanto estiver aberto."
+            "value": "Já conectada a %@. O app do fabricante pode reter a câmera enquanto estiver aberto."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已连接到这台 iPhone。厂商的 App 运行时可能会占用相机。"
+            "value": "已连接到%@。厂商的 App 运行时可能会占用相机。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "已連線到這支 iPhone。原廠 App 執行時可能會佔用相機。"
+            "value": "已連線到%@。原廠 App 執行時可能會佔用相機。"
           }
         }
       }
@@ -9333,6 +9333,82 @@
         }
       }
     },
+    "Frame %lld of %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufnahme %lld von %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotograma %lld de %lld"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuadro %lld de %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vue %lld sur %lld"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld में से फ़्रेम %1$lld"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame %lld dari %lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotogramma %lld di %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lldコマ中%1$lldコマ目"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld프레임 중 %1$lld번째"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quadro %lld de %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$lld 张，共 %2$lld 张"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$lld 張，共 %2$lld 張"
+          }
+        }
+      }
+    },
     "Frames": {
       "localizations": {
         "de": {
@@ -11459,6 +11535,82 @@
           "stringUnit": {
             "state": "translated",
             "value": "讓相機停留在配對畫面，如有提示請在相機上確認"
+          }
+        }
+      }
+    },
+    "Keep xGRC open while a timelapse runs. Frames stop when you leave the app, unless geotagging keeps it running.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass xGRC während eines Zeitraffers geöffnet. Die Aufnahmen stoppen, wenn du die App verlässt, außer das Geotagging hält sie am Laufen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén xGRC abierto mientras dure el timelapse. Los fotogramas se detienen al salir de la app, salvo que el geoetiquetado la mantenga activa."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén xGRC abierto mientras dure el timelapse. Los cuadros se detienen al salir de la app, salvo que el geoetiquetado la mantenga activa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardez xGRC ouvert pendant un timelapse. Les vues s’arrêtent quand vous quittez l’app, sauf si le géomarquage la maintient active."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टाइमलैप्स चलते समय xGRC को खुला रखें। ऐप छोड़ने पर फ़्रेम रुक जाते हैं, जब तक जियोटैगिंग उसे चालू न रखे।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biarkan xGRC terbuka selama timelapse berjalan. Frame berhenti saat Anda meninggalkan aplikasi, kecuali geotagging membuatnya tetap berjalan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni xGRC aperta durante un timelapse. Gli scatti si fermano quando esci dall'app, a meno che il geotagging la mantenga attiva."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイムラプス中はxGRCを開いたままにしてください。アプリを離れると撮影が止まります（ジオタグ付けがアプリを動かし続けている場合を除く）。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "타임랩스 중에는 xGRC를 열어 두세요. 앱을 벗어나면 촬영이 멈춥니다. 단, 지오태깅이 앱을 계속 실행 중이면 멈추지 않습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenha o xGRC aberto durante o timelapse. Os quadros param quando você sai do app, a menos que a geomarcação o mantenha em execução."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "延时摄影期间请保持 xGRC 打开。离开 App 后会停止拍摄，除非地理标记让它继续运行。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "縮時攝影期間請保持 xGRC 開啟。離開 App 後會停止拍攝，除非地理標記讓它繼續執行。"
           }
         }
       }
@@ -14813,78 +14965,78 @@
         }
       }
     },
-    "Open Bluetooth settings": {
+    "Open Settings": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bluetooth-Einstellungen öffnen"
+            "value": "Einstellungen öffnen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir ajustes de Bluetooth"
+            "value": "Abrir Ajustes"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir configuración de Bluetooth"
+            "value": "Abrir Configuración"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir les réglages Bluetooth"
+            "value": "Ouvrir Réglages"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bluetooth सेटिंग्स खोलें"
+            "value": "सेटिंग्स खोलें"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buka pengaturan Bluetooth"
+            "value": "Buka Pengaturan"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri le impostazioni Bluetooth"
+            "value": "Apri Impostazioni"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bluetooth設定を開く"
+            "value": "設定を開く"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bluetooth 설정 열기"
+            "value": "설정 열기"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir ajustes de Bluetooth"
+            "value": "Abrir Ajustes"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开蓝牙设置"
+            "value": "打开设置"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "開啟藍牙設定"
+            "value": "開啟設定"
           }
         }
       }
@@ -22957,6 +23109,82 @@
         }
       }
     },
+    "This device has no pairing for this camera. Forget the camera and pair it again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf diesem Gerät ist diese Kamera nicht gekoppelt. Vergiss die Kamera und kopple sie erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este dispositivo no tiene el emparejamiento de esta cámara. Olvida la cámara y vuelve a emparejarla."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este dispositivo no tiene el emparejamiento de esta cámara. Olvida la cámara y vuelve a emparejarla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun jumelage avec cet appareil photo n’est enregistré ici. Oubliez-le et jumelez à nouveau."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस डिवाइस पर इस कैमरे की पेयरिंग नहीं है। कैमरे को भूलें और फिर से पेयर करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat ini tidak memiliki pemasangan untuk kamera ini. Lupakan kamera dan pasangkan lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo dispositivo non ha l'abbinamento con questa fotocamera. Dimenticala e abbinala di nuovo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このデバイスにはこのカメラのペアリング情報がありません。登録を解除して、もう一度ペアリングしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 기기에는 이 카메라의 페어링 정보가 없습니다. 카메라를 지운 다음 다시 페어링하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este dispositivo não tem o emparelhamento desta câmera. Esqueça a câmera e emparelhe de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此设备上没有这台相机的配对记录。请忽略该相机后重新配对。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此裝置上沒有這台相機的配對記錄。請忘記該相機後重新配對。"
+          }
+        }
+      }
+    },
     "This track has no position to show.": {
       "localizations": {
         "de": {
@@ -23713,6 +23941,82 @@
           "stringUnit": {
             "state": "translated",
             "value": "請在相機上開啟 Location Info. Link"
+          }
+        }
+      }
+    },
+    "Turn on Location Logging in the camera's Bluetooth menu": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schalte Location Logging im Bluetooth-Menü der Kamera ein"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa Location Logging en el menú Bluetooth de la cámara"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa Location Logging en el menú Bluetooth de la cámara"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez Location Logging dans le menu Bluetooth de l’appareil"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैमरे के Bluetooth मेनू में Location Logging चालू करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyalakan Location Logging di menu Bluetooth kamera"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attiva Location Logging nel menu Bluetooth della fotocamera"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カメラのBluetoothメニューで「Location Logging」をオンにしてください"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카메라의 Bluetooth 메뉴에서 Location Logging을 켜세요"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ative Location Logging no menu Bluetooth da câmera"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在相机的蓝牙菜单中开启 Location Logging"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在相機的藍牙選單中開啟 Location Logging"
           }
         }
       }
@@ -25545,6 +25849,82 @@
         }
       }
     },
+    "the iPad": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "auf dem iPad"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "el iPad"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "el iPad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l’iPad"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sull'iPad"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad"
+          }
+        }
+      }
+    },
     "the iPhone": {
       "localizations": {
         "de": {
@@ -25769,6 +26149,82 @@
           "stringUnit": {
             "state": "translated",
             "value": "這台相機"
+          }
+        }
+      }
+    },
+    "this iPad": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dieses iPad"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "este iPad"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "este iPad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cet iPad"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस iPad"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad ini"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "questo iPad"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このiPad"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 iPad"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "este iPad"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台 iPad"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這台 iPad"
           }
         }
       }

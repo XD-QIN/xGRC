@@ -57,7 +57,7 @@ public struct IntervalometerSnapshot: Hashable, Sendable {
 /// Runs a timelapse through the sequencer's frame queue on an injected clock
 /// (architecture doc § Intervalometer rules): start-to-start intervals, overruns start
 /// the next frame at once, frames wait for *shutter ready* (at most interval
-/// + 5 s) on brands with a shutter ack, frames are missed while the link is
+/// + 5 s) on brands that report it (Sony), frames are missed while the link is
 /// down, and the run stops after 3 consecutive failures with the link up.
 public actor Intervalometer<C: Clock> where C.Duration == Duration {
     public static var maximumConsecutiveFailures: Int { 3 }
@@ -65,7 +65,8 @@ public actor Intervalometer<C: Clock> where C.Duration == Duration {
     private let sequencer: ShotSequencer<C>
     private let clock: C
     private let now: @Sendable () -> Date
-    private let confirmsShots: Bool
+    /// The camera reports *shutter ready*, so a frame waits for it.
+    private let waitsForReady: Bool
     private var snapshot = IntervalometerSnapshot()
     private let updates = Broadcaster<IntervalometerSnapshot>(replayLast: true)
     private var run: Task<Void, Never>?
@@ -76,8 +77,7 @@ public actor Intervalometer<C: Clock> where C.Duration == Duration {
         self.sequencer = sequencer
         self.clock = clock
         self.now = now
-        self.confirmsShots = ShotScript.confirmsShutter(sequencer.driver.shotScript.shootFromFocus
-            + sequencer.driver.shotScript.shootWithoutFocus)
+        self.waitsForReady = sequencer.driver.shotScript.reportsReady
         updates.yield(snapshot)
     }
 
@@ -152,13 +152,17 @@ public actor Intervalometer<C: Clock> where C.Duration == Duration {
             }
             snapshot.frame += 1
             next = next.advanced(by: plan.interval)
-            snapshot.nextFrameAt = now().addingTimeInterval(Double(clock.now.duration(to: next).components.seconds))
+            // To the fraction of a second: whole seconds alone would show the
+            // next frame up to a second early.
+            let untilNext = clock.now.duration(to: next)
+            snapshot.nextFrameAt = now().addingTimeInterval(
+                Double(untilNext.components.seconds) + Double(untilNext.components.attoseconds) / 1e18)
             publish()
 
             if linkReady {
                 let result = await sequencer.frame(
                     focus: plan.focusEachFrame, exposure: plan.exposure,
-                    readyTimeout: confirmsShots ? plan.interval + .seconds(5) : nil)
+                    readyTimeout: waitsForReady ? plan.interval + .seconds(5) : nil)
                 guard !Task.isCancelled else { return }
                 record(result)
                 if consecutiveFailures >= Self.maximumConsecutiveFailures {

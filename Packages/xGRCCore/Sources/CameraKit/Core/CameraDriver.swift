@@ -199,6 +199,9 @@ public enum CameraError: Error, Hashable, Sendable {
     case busy
     /// The camera's location link setting is off (Sony `0x9D`).
     case locationLinkOff
+    /// `updateLocation` sent nothing: the fix is no newer than the last one
+    /// the camera got (Fujifilm). Not a failure; the next fix goes out.
+    case locationUnchanged
     /// The brand or body has no such feature.
     case unsupported
     /// The camera no longer knows us; pair again.

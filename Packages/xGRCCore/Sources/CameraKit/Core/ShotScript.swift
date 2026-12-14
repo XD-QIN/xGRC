@@ -85,12 +85,18 @@ public struct ShotScript: Hashable, Sendable {
     /// one. The sequencer sends it only when the latch press is known to have
     /// gone out and, where the latch waits for a shutter ack, the ack came.
     public let unlatchToggles: Bool
+    /// The camera reports *shutter ready* after a shot (Sony `02 A0 00`).
+    /// Only then does a timelapse frame wait for it; a brand that never
+    /// sends it would hold every frame for the whole wait.
+    public let reportsReady: Bool
 
     public init(focusSupported: Bool, focusPress: [ShotStep], focusRelease: [ShotStep],
                 shootFromFocus: [ShotStep], shootWithoutFocus: [ShotStep], latch: [ShotStep],
                 unlatch: [ShotStep], releaseAll: [ShotStep], minimumWriteGap: Duration,
-                acknowledgesFocus: Bool = true, focusSettle: Duration = .zero, unlatchToggles: Bool = false) {
+                acknowledgesFocus: Bool = true, focusSettle: Duration = .zero, unlatchToggles: Bool = false,
+                reportsReady: Bool = false) {
         self.acknowledgesFocus = acknowledgesFocus
+        self.reportsReady = reportsReady
         self.unlatchToggles = unlatchToggles
         self.focusSettle = focusSettle
         self.focusSupported = focusSupported

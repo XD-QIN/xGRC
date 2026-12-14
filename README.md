@@ -9,7 +9,7 @@ It does two things:
 1. **Remote shutter.** Focus, shoot, timed bulb, release delay and intervalometer, from the phone, the iPad or the wrist.
 2. **GPS geotagging.** Streams the device's location and UTC time to the camera, which writes GPS EXIF into every photo. On iPhone it runs in the background and shows in the Dynamic Island; on Apple Watch it works with the phone left at home.
 
-> **Status:** code complete for Phases 1–5 (watch remote and geotag, watch polish, iPhone/iPad app, all five brands), proven against simulated cameras in package tests. Next is the on-device test pass (Phase 6), then beta and 1.0 (Phase 7). See the [phased plan](Dev_Doc/10-14-26_phased-plan-04.md).
+> **Status:** version 1.0.2. xGRC has been on the App Store since 1.0.0 (October 2026); 1.0.1 added Panasonic LUMIX, GoPro and RICOH THETA, and 1.0.2 carries the fixes of the [2026-12-14 review](Dev_Doc/12-14-26_full-review-fixes-and-1.0.2-01.md). Every driver is proven against a simulated camera in the package tests; on real bodies only Sony has been used so far, and the device test list in the [phased plan](Dev_Doc/10-14-26_phased-plan-04.md) is still open for the other brands.
 
 ## Why
 
@@ -27,7 +27,7 @@ Every camera maker ships a phone app. They are heavy, slow to connect, drain the
 - **Shortcuts and Controls:** Shoot, Focus, Start and Stop geotagging.
 - **Auto reconnect** (on by default): reconnects when the link drops and reopens the last session at launch; **auto disconnect** after an idle timeout (default 15 minutes).
 - **Light, dark or system appearance** on iPhone and iPad.
-- **Thirteen languages**, the same as xMosaique: English (the default), Chinese (Simplified and Traditional), Spanish (Spain and Latin America), Portuguese (Brazil), French, German, Italian, Japanese, Korean, Hindi and Indonesian, chosen in Settings › Language on each device.
+- **Thirteen languages**: English (the default), Chinese (Simplified and Traditional), Spanish (Spain and Latin America), Portuguese (Brazil), French, German, Italian, Japanese, Korean, Hindi and Indonesian, chosen in Settings › Language on each device.
 
 The full feature and UI definition is in the [product spec](Dev_Doc/10-14-26_product-spec-01.md#features).
 
@@ -114,6 +114,7 @@ Everything beyond this overview lives in [`Dev_Doc/`](Dev_Doc):
 | [GoPro and RICOH THETA support](Dev_Doc/11-03-26_gopro-and-theta-support-02.md) | Two remote-only brands built from the makers' own published Bluetooth specs, which bodies are left out and why, and the device test |
 | [Version 1.0.1](Dev_Doc/11-04-26_version-1.0.1-01.md) | The 1.0.1 (build 1) version bump for the device test build of the LUMIX, GoPro and THETA support |
 | [App Store copy for 1.0.1](Dev_Doc/11-05-26_app-store-copy-1.0.1-01.md) | The new brands in the store Description, the one-line-per-update What's New, in all thirteen localizations |
+| [Full review fixes and 1.0.2](Dev_Doc/12-14-26_full-review-fixes-and-1.0.2-01.md) | Every finding of the 2026-12-14 review of 1.0.1, what was fixed and how, what stays open for a device test, and the 1.0.2 (build 1) version bump |
 
 Code comments cite these as *product spec §*, *architecture doc §* and *protocol reference §* followed by the section name. The design-system boards are indexed in [`Design/README.md`](Design/README.md).
 
@@ -122,6 +123,10 @@ Code comments cite these as *product spec §*, *architecture doc §* and *protoc
 ## Acknowledgements
 
 The camera protocols were reverse-engineered by the open-source community. xGRC builds on [gkoh/furble](https://github.com/gkoh/furble) above all, and on the projects listed in the [protocol reference's References](Dev_Doc/10-14-26_ble-protocol-reference-03.md#references). furble is MIT-licensed and is referenced, not copied; the Panasonic LUMIX driver is a Swift port of the protocol in furble's pull request #282, credited in the code and the docs. The GoPro and RICOH THETA drivers follow the makers' published specifications (Open GoPro; the THETA Bluetooth API) and their MIT-licensed SDKs, written from the documented facts without copying SDK code.
+
+## Contributing
+
+Issues and pull requests are welcome, most of all device results for a camera body. By opening a pull request you agree that your contribution is licensed under the GNU General Public License, version 3 or any later version, and that the maintainer may also distribute it as part of xGRC through Apple's App Store.
 
 ## Legal
 

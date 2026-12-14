@@ -182,7 +182,7 @@ The same values are mirrored in the `FakeCamera` tests in Phase 1.
 - Interval is **start-to-start**; if a frame overruns, the next starts at once and the overrun is logged.
 - Release delay never applies to intervalometer frames; use *initial wait*.
 - Frames send the full press only, with no AF, unless *AF each frame* is on (then each frame runs the focus step with its 2 s timeout).
-- On cameras with a shutter ack, the next frame waits for *shutter ready*, at most interval + 5 s, so a slow card write delays a frame instead of dropping it.
+- On cameras that report *shutter ready* (Sony; `ShotScript.reportsReady`), the next frame waits for it, at most interval + 5 s, so a slow card write delays a frame instead of dropping it. A camera that confirms the shutter but never reports ready (GoPro) is not waited for, and Stop ends a wait in progress (fixed 2026-12-14; before that every GoPro frame ran 5 s late).
 - While disconnected the run pauses and frames are skipped (counted *missed*), not failed; it stops with a haptic after 3 consecutive failures with the link up.
 - Counter = *sent* (all presses, including assumed) and *confirmed* (acknowledged); reset on session start.
 - Shutter-open time above 1 s is executed as bulb (`latch`, hold, `unlatch`: press, hold, release on most brands; press, wait, press again on Sony and Nikon, whose bulb toggles); on a non-Bulb camera that is a burst in continuous drive, or two photos on a toggling brand, and the sheet says so.
@@ -282,6 +282,9 @@ furble's protocol work is the foundation of this project. Its *application* logi
 | Canon Smartphone mode | ✖ not exposed | ⚠ **research**: CanonBLEIntervalometer subscribes to `00030031-…` "trigger state notifications" after writing `00 01`/`00 02`; xGRC subscribes in Phase 5 and decodes it from a Phase 6 capture | ✅ `00040003-…` indication `0x02` = enabled, `0x03` = request | Phase 6 | Timed press, *assumed* |
 | Canon Remote (BR-E1) | ✖ | ✖ one-way protocol by design | n/a (no GPS) | BR-E1 has no return channel | Timed press, *assumed* |
 | Nikon Remote (ML-L7) | ✖ | ⚠ indications arrive on `00002084-…`; furble logs them undecoded | n/a (no GPS) | Phase 6 decodes them | Timed press, *assumed* |
+| Panasonic LUMIX | ✖ | ✖ (the ready notifications `locationReady` / `clockReady` gate the clock and GPS writes; they are not shot acks) | ✖ | furble PR #282, lux-lat-long-log | Held press, *assumed* |
+| GoPro (HERO9 and later) | ✖ no half-press | ✅ the command response to Set Shutter (`01`, status `00`); no *ready* report | n/a (no location command) | Open GoPro BLE spec | An error status or no response in 3 s: *unconfirmed* |
+| Ricoh THETA X / A1 | ✖ | ✖ state notifications are logged undecoded | n/a (no BLE location write) | THETA Bluetooth API | *assumed* |
 | Nikon Smart | ✖ unknown | ✖ unknown | ⚠ furble defines an unused constant `GEO = 00 01` with no characteristic attached; meaning unknown | post-1.0 capture | Timed press, *assumed* |
 
 Rules that follow from the table:
@@ -289,7 +292,7 @@ Rules that follow from the table:
 - `DriverCapabilities` must declare `ackFocus` / `ackShutter` / `ackLocation` truthfully; the UI, the haptics and the intervalometer read them. A driver that claims an ack it cannot deliver fails its transcript tests.
 - The shot counter shows two numbers wherever they can differ: *confirmed* and *sent*.
 - Every "research" cell above is a phase exit criterion: the brand's driver is not called done until the ack source is either implemented or documented as absent after a capture of the official app.
-- As built in Phase 5, only Sony claims acks. Ricoh's capture and AF status, Canon's `00030031` and Nikon's `2084` are subscribed and logged into the transcript, and those drivers report *assumed* until a Phase 6 capture decodes them ([Phase 5 doc](10-15-26_phase-5-other-brands-05.md#decisions-and-defaults), decisions 2 and 4).
+- As built in Phase 5, only Sony claims acks; since 1.0.1 GoPro also confirms the shutter (see its row). Ricoh's capture and AF status, Canon's `00030031` and Nikon's `2084` are subscribed and logged into the transcript, and those drivers report *assumed* until a Phase 6 capture decodes them ([Phase 5 doc](10-15-26_phase-5-other-brands-05.md#decisions-and-defaults), decisions 2 and 4).
 
 ---
 
@@ -324,7 +327,7 @@ These are documented behaviours (Apple documentation unless stated); each has a 
 
 ## Budgets
 
-Measured in the Phase 6 device test pass and recorded in `docs/support/`.
+Measured in the Phase 6 device test pass and recorded in a `Dev_Doc/` write-up of that pass (the `docs/support/` folder planned here was never created; all docs live in `Dev_Doc/`).
 
 | Budget | Target |
 |---|---|
@@ -347,7 +350,7 @@ Measured in the Phase 6 device test pass and recorded in `docs/support/`.
 - **`BLEKit` tests** in the simulator over CoreBluetoothMock (restoration, error mapping, queueing, cancellation rule, notification-vs-read disambiguation). Not written yet; Phase 1 tests drivers and the sequencer over `FakeCamera`.
 - **Running the tests.** `cd Packages/xGRCCore && swift test` runs the driver, sequencer, geotag and session tests (swift-testing) on a Mac or on Linux; `DesignKit` and the Core Bluetooth, Core Location and Keychain code are compiled only on Apple platforms.
 - **The real camera is the test rig.** Every platform question (link lifetime, wake-up budget, pairing dialog, haptics, Double Tap) is answered by installing the app on the real watch and reading the transcript it logs. A hardware simulator is not planned; if one is ever wanted, a Mac `CBPeripheralManager` can emulate only service-UUID brands (Canon, Ricoh) because it cannot set manufacturer data, and an ESP32 would be needed for Sony, Fujifilm and Nikon.
-- **Support records** in `docs/support/`: one file per body with transcripts, firmware version, pairing dialog type, negotiated interval, Sony remote/geotag coexistence, and EXIF proof. Bodies the developer does not own are covered by TestFlight testers' reports (transcripts cannot be exported).
+- **Support records** in `Dev_Doc/` (one write-up per device test round): for each body with transcripts, firmware version, pairing dialog type, negotiated interval, Sony remote/geotag coexistence, and EXIF proof. Bodies the developer does not own are covered by TestFlight testers' reports (transcripts cannot be exported).
 - **Battery & runtime** noted in the Phase 6 device test pass against the Budgets table: watch battery percentage before and after a timed walk is enough.
 
 ---

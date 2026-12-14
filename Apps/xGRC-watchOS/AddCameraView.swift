@@ -113,10 +113,11 @@ struct PairingView: View {
 
     private func label(for step: PairingStep) -> String {
         switch step {
-        case .connecting: "Connecting…"
+        // `String(localized:)`: a plain literal returned as `String` is not translated.
+        case .connecting: String(localized: "Connecting…")
         case .bonding: BrandText.bonding(driverID: camera.match.driverID)
-        case .registering: "Registering…"
-        case .done: "Paired"
+        case .registering: String(localized: "Registering…")
+        case .done: String(localized: "Paired")
         }
     }
 }

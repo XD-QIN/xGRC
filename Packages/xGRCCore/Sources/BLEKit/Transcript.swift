@@ -62,7 +62,9 @@ public struct TranscriptHeader: Codable, Hashable, Sendable {
 /// has no transcript export since 2026-10-16). JSON Lines export stays for
 /// tests and development builds (architecture doc § Testing strategy).
 public actor TranscriptLogger {
-    public static let defaultCapacity = 20_000
+    /// Nothing in the shipped app reads the buffer back, so it is kept small:
+    /// the last few minutes of traffic, a few hundred kilobytes at most.
+    public static let defaultCapacity = 2_000
 
     private var header: TranscriptHeader
     private var entries: [TranscriptEntry] = []

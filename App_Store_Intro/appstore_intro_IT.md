@@ -236,6 +236,20 @@ solo in base ai risultati sui dispositivi, non in traduzione.
 
 ---
 
+## Novità (4.000 caratteri) — versione 1.0.2
+
+```
+• I timelapse con GoPro ora rispettano l'intervallo impostato, e lo scatto risponde subito dopo averne fermato uno.
+• La riconnessione è più affidabile dopo aver spento e riacceso il Bluetooth.
+• Una fotocamera abbinata su un altro dispositivo ora lo dice e ti chiede di abbinarla di nuovo.
+• Il pulsante di scatto nella schermata di blocco resta disponibile mentre xGRC attende una posizione GPS.
+• La traccia GPS in registrazione non può più essere eliminata per errore, e l'elenco delle tracce si apre più in fretta.
+• Più testi dell'app per Apple Watch sono tradotti, e la seconda frase di Siri funziona in ogni lingua.
+```
+[623]
+
+---
+
 ## Novità (4.000 caratteri) — versione 1.0.1
 
 ```

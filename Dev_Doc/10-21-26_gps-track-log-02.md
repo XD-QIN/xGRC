@@ -55,8 +55,8 @@ under its own name.
 | | iPhone and iPad | Apple Watch |
 |---|---|---|
 | Entry | *GPS tracks* on the camera list (the sidebar on iPad) | *GPS tracks* on the camera list |
-| List | Name, point count and duration; *Recording* on the current session's track. Swipe or Edit to delete; long-press to export | Name, *Recording* on the current track |
-| Open | The map: a blue dot (`MapCircle`) per fix and an orange one (`Annotation`, the same size at every zoom) per shot, the camera fitted to the track, the summary and a GPS / Shot key below, *Export CSV* in the toolbar | Point and shot counts and duration, *Share CSV*, *Delete* |
+| List | Name, point count and duration; *Recording* on the current session's track. Swipe or Edit to delete (not the track being recorded, since 1.0.2); long-press to export | Name, *Recording* on the current track |
+| Open | The map: a blue dot (`MapCircle`) per fix and an orange one (`Annotation`, the same size at every zoom) per shot, the camera fitted to the track, the summary and a GPS / Shot key below, *Export CSV* in the toolbar | Point and shot counts and duration, *Share CSV*, *Delete* (*Recording* instead, on the current track) |
 
 **The map is iPhone and iPad only**, by decision (2026-10-21). Dots are sized
 to the track, 1/500 of its extent between 1.5 m and 60 m, so they read as

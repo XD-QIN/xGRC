@@ -7,7 +7,7 @@ each field; counts for the supplied copy are given in brackets.
 app, which runs on its own (`WKRunsIndependentlyOfCompanionApp`), so people can
 install either or both. The listing has to sell all three.
 
-**Thirteen languages, like xMosaique.** The app ships English plus twelve
+**Thirteen languages.** The app ships English plus twelve
 more (`Apps/Shared/Localization/Localizable.xcstrings`), chosen in
 Settings › Language and English by default. The translated copy lives beside
 this file, one document per language, ten files for twelve App Store Connect
@@ -31,8 +31,9 @@ have a native speaker read each before submitting. **Keep every file in
 step: a change here that touches a claim needs the same change in all of
 them.** Review notes, privacy answers and TestFlight text stay in English.
 
-**Updated for 1.0.1** on 2026-11-05, against `main` after the 1.0.1 bump
-(`MARKETING_VERSION = 1.0.1`, build 1). 1.0.1 adds Panasonic LUMIX, GoPro
+**Updated for 1.0.2** on 2026-12-14 (`MARKETING_VERSION = 1.0.2`, build 1):
+What's New has the 1.0.2 text, a fixes release with no new feature, so the
+Description is unchanged. Before that, updated for 1.0.1 on 2026-11-05. 1.0.1 adds Panasonic LUMIX, GoPro
 HERO9 and later, and RICOH THETA X / A1, so the Description, the review notes
 and the TestFlight text name them, and What's New lists the release in one
 line per update. First written for 1.0 on 2026-10-21. Re-read every claim
@@ -44,9 +45,10 @@ against the archived commit before submitting (see [Copy notes](#copy-notes)).
    2026-10-16, so a reviewer cannot connect anything. The review notes below
    ask for a demo video; record it on device and add its link (see
    [Notes for App Store Review](#notes-for-app-store-review)).
-2. **The privacy policy is a draft** with `[CONTACT EMAIL]` unfilled
-   (`privacy-policy.md`), and the Support URL needs a page with a contact
-   address.
+2. **The hosted legal pages must match the repository.** `privacy-policy.md`
+   and `user-agreement.md` were finalised on 2026-12-14 (no draft banner,
+   contact through https://xdqin.com/contact/); the pages at xdqin.com have to
+   carry the same text before the next submission.
 3. **The TESTED ON line in the review notes is a placeholder.** Fill it from
    the device test pass, with the camera bodies actually used.
 4. **The three 1.0.1 brands have not run on a real camera yet** (the README
@@ -201,6 +203,25 @@ Words in the name and subtitle (camera, remote, geotag, shutter, GPS, wrist)
 are already indexed, so they are not here. **No brand names**: Sony, Fujifilm,
 Canon, Nikon, Ricoh, Panasonic and GoPro are trademarks, and keyword trademarks are a common
 rejection. The Description names them as compatibility, which is allowed.
+
+---
+
+## What's New (4,000 characters) — version 1.0.2
+
+Each line is a fix from the 2026-12-14 review
+([write-up](../Dev_Doc/12-14-26_full-review-fixes-and-1.0.2-01.md)). The
+Bluetooth off-and-on line is a code fix that no device has confirmed yet, so it
+says "more reliable" and nothing stronger.
+
+```
+• GoPro timelapses now keep the interval you set, and the shutter answers right after you stop one.
+• Reconnecting is more reliable after Bluetooth is turned off and on.
+• A camera that was paired on another device now says so and asks you to pair it again.
+• The Lock Screen shutter button stays available while xGRC waits for a GPS fix.
+• The GPS track being recorded can no longer be deleted by mistake, and the track list opens faster.
+• More of the Apple Watch app is translated, and the second Siri phrase works in every language.
+```
+[536]
 
 ---
 

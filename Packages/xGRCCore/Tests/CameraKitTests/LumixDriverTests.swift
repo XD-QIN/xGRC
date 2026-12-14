@@ -82,6 +82,16 @@ struct LumixTests {
         #expect(await camera.writes(to: Lumix.clock).isEmpty)
     }
 
+    @Test("A remote-only session does not wait for the ready notifications")
+    func remoteOnlySkipsTheWait() async throws {
+        let camera = SimulatedPeripheral.lumix(sendsReady: false)
+        let driver = LumixDriver(transport: camera, readyWindow: .seconds(30))
+        await driver.setFeatures(remote: true, geotag: false)
+        let started = ContinuousClock.now
+        try await driver.reconnect(identity: .bondOnly, client: .generate())
+        #expect(started.duration(to: .now) < .seconds(5))
+    }
+
     @Test("Without ready notifications the connect goes on after the wait")
     func noReady() async throws {
         let camera = SimulatedPeripheral.lumix(sendsReady: false)

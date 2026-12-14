@@ -117,6 +117,8 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
     private struct Waiter {
         let matches: @Sendable (CameraEvent) -> Bool
         let since: Int
+        /// A timelapse frame's wait for *shutter ready*: `cancelFrameHold()` ends it.
+        var endsWithFrame = false
         let continuation: CheckedContinuation<(at: C.Instant, event: CameraEvent)?, Never>
     }
 
@@ -739,7 +741,10 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
         }
         let confirms = ShotScript.confirmsShutter(steps)
         var ready: [ShotStep] = []
-        if let readyTimeout, confirms {
+        // Only a camera that reports *shutter ready* (Sony) is waited for: a
+        // brand that confirms the shutter but never reports ready (GoPro)
+        // would hold every frame for the whole timeout.
+        if let readyTimeout, confirms, script.reportsReady {
             ready = [.awaitAck(.ready, timeout: readyTimeout, optional: true)]
         }
         let frameSteps = steps
@@ -759,6 +764,9 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
     public func cancelFrameHold() {
         frameStops += 1
         frameHold?.cancel()
+        // A frame waiting for *shutter ready* would keep the queue, and so
+        // the shutter button, busy for the rest of its wait.
+        for (id, waiter) in waiters where waiter.endsWithFrame { expireWaiter(id) }
     }
 
     /// A stop came after this frame was queued.
@@ -786,12 +794,17 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
                 let close = await closeBulb()
                 if close.failedWrites > 0 {
                     outcome.error = close.ignoredError ?? CameraError.transport(.disconnected(.other(code: 0)))
-                } else if !ready.isEmpty {
+                } else if !ready.isEmpty, !stopped(token) {
                     _ = await run(ready, since: close.mark)
                 }
             }
         } else {
-            outcome = await run(steps + ready, cleanup: .releaseAll)
+            outcome = await run(steps, cleanup: .releaseAll)
+            // The ready wait is its own step list, so a stop that came
+            // during the shot skips it.
+            if outcome.error == nil, !ready.isEmpty, !stopped(token) {
+                _ = await run(ready, since: outcome.mark)
+            }
         }
         return frameFinished(outcome, confirms: confirms)
     }
@@ -1182,11 +1195,13 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
 
     /// The instant the first matching event arrived after `since`, or `nil` on timeout.
     private func waitForAck(_ kind: AckKind, since mark: Int, timeout: Duration) async -> C.Instant? {
-        await waitForEvent(since: mark, timeout: timeout) { kind.isSatisfied(by: $0) }?.at
+        await waitForEvent(since: mark, timeout: timeout, endsWithFrame: kind == .ready) {
+            kind.isSatisfied(by: $0)
+        }?.at
     }
 
     /// The first event after `since` that `matches`, and when it arrived, or `nil` on timeout.
-    private func waitForEvent(since mark: Int, timeout: Duration,
+    private func waitForEvent(since mark: Int, timeout: Duration, endsWithFrame: Bool = false,
                               where matches: @escaping @Sendable (CameraEvent) -> Bool) async
         -> (at: C.Instant, event: CameraEvent)? {
         if let hit = recentEvents.first(where: { $0.seq > mark && matches($0.event) }) {
@@ -1206,7 +1221,8 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
         defer { expiry.cancel() }
         return await withTaskCancellationHandler {
             await withCheckedContinuation { continuation in
-                waiters[id] = Waiter(matches: matches, since: mark, continuation: continuation)
+                waiters[id] = Waiter(matches: matches, since: mark, endsWithFrame: endsWithFrame,
+                                     continuation: continuation)
             }
         } onCancel: {
             Task { [weak self] in await self?.expireWaiter(id) }

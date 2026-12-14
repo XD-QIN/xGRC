@@ -19,7 +19,7 @@ struct TrackListView: View {
             }
             ForEach(tracks) { track in
                 NavigationLink {
-                    TrackDetailView(track: track) { Task { await reload() } }
+                    TrackDetailView(track: track, isRecording: track == recording) { Task { await reload() } }
                 } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(track.name)
@@ -49,6 +49,9 @@ private struct TrackDetailView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let track: TrackFile
+    /// The session is still writing this track: deleting it would silently
+    /// stop recording for the rest of the session.
+    let isRecording: Bool
     let deleted: () -> Void
     @State private var summary: TrackSummary?
     @State private var confirmDelete = false
@@ -64,18 +67,28 @@ private struct TrackDetailView: View {
                     .foregroundStyle(Tally.Palette.textSecondary)
             }
             ShareLink(item: track.url) { Label("Share CSV", systemImage: "square.and.arrow.up") }
-            Button("Delete", role: .destructive) { confirmDelete = true }
+            if isRecording {
+                Text("Recording")
+                    .tallyText(.footnote)
+                    .foregroundStyle(Tally.Palette.location)
+            } else {
+                Button("Delete", role: .destructive) { confirmDelete = true }
+            }
         }
         .navigationTitle("Track")
         .confirmationDialog("Delete this track?", isPresented: $confirmDelete) {
             Button("Delete", role: .destructive) {
                 Task {
                     try? await model.coordinator.stores.tracks.delete(track)
+                    TrackSummaryCache.forget(track)
                     deleted()
                     dismiss()
                 }
             }
         }
-        .task(id: track) { summary = TrackSummary(await model.coordinator.stores.tracks.rows(of: track)) }
+        .task(id: track) {
+            summary = await TrackSummaryCache.summary(of: track, isRecording: isRecording,
+                                                      in: model.coordinator.stores.tracks)
+        }
     }
 }

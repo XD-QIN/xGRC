@@ -190,12 +190,17 @@ public actor SessionCoordinator {
             let task = Task {
                 await withTaskGroup(of: Void.self) { group in
                     group.addTask {
+                        // A scan reports each camera several times a second:
+                        // one transcript entry per camera is enough.
+                        var logged: Set<UUID> = []
                         for await advertisement in real {
                             guard let match = registry.match(advertisement) else { continue }
-                            await logger.log(TranscriptEntry(
-                                t: await logger.elapsed(), op: .scan,
-                                bytes: advertisement.manufacturerData?.hexString,
-                                note: "\(match.displayName) rssi \(advertisement.rssi) \(match.details)"))
+                            if logged.insert(advertisement.peripheralID).inserted {
+                                await logger.log(TranscriptEntry(
+                                    t: await logger.elapsed(), op: .scan,
+                                    bytes: advertisement.manufacturerData?.hexString,
+                                    note: "\(match.displayName) rssi \(advertisement.rssi) \(match.details)"))
+                            }
                             continuation.yield(DiscoveredCamera(advertisement: advertisement, match: match, isDemo: false))
                         }
                     }
@@ -267,10 +272,17 @@ public actor SessionCoordinator {
                                   peripheralID: camera.advertisement.peripheralID,
                                   isDemo: camera.isDemo, lastConnectedAt: Date())
             try identities.setCameraIdentity(identity, for: record.id)
+            // Pairing a camera that is already saved replaces its record. The
+            // old record's identity goes with it, or it stays in the Keychain
+            // with nothing pointing at it.
+            let replaced = await stores.cameras.load().filter {
+                $0.peripheralID == record.peripheralID && $0.id != record.id
+            }
             try await stores.cameras.update { records in
                 records.removeAll { $0.peripheralID == record.peripheralID }
                 records.append(record)
             }
+            for old in replaced { try? identities.setCameraIdentity(nil, for: old.id) }
         } catch {
             // Nothing holds the link yet: drop it, so the camera is free.
             await central.cancelConnection(camera.advertisement.peripheralID)
@@ -681,8 +693,12 @@ public actor SessionCoordinator {
         // End session overtook must not leave a camera for the next launch to
         // resume. An end during this write queues its own clear after it.
         _ = try? await stores.settings.update { $0.lastActiveCameraID = session.record.id }
+        let reconnects = await stores.settings.load().autoReconnect
+        // An End session during the awaits above already tore this session
+        // down: nothing more is set up for it.
+        guard generation == installing, self.session === session else { return false }
         wantsGeotag = mode == .geotagOnly
-        autoReconnect = await stores.settings.load().autoReconnect
+        autoReconnect = reconnects
         if autoDisconnect == nil { await startAutoDisconnect(for: session.record.id) }
         let record = session.record
         let shutterUpdates = self.shutterUpdates
@@ -696,6 +712,18 @@ public actor SessionCoordinator {
         // The session's GPS track starts now; its file appears with the first fix.
         let tracks = stores.tracks
         await tracks.begin(startedAt: Date())
+        guard generation == installing, self.session === session else {
+            // Ended during the two awaits above. Unless a newer session is
+            // already on its way, take back the timer and the track that
+            // were started for this one.
+            if self.session == nil, activating == nil {
+                autoDisconnectTask?.cancel()
+                autoDisconnectTask = nil
+                autoDisconnect = nil
+                await tracks.finish()
+            }
+            return false
+        }
         let fixes = session.geotagFixes()
         let logger = self.logger
         forwarders = [

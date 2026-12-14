@@ -8,6 +8,8 @@ import Security
 public protocol SecretStore: Sendable {
     func data(for account: String) throws -> Data?
     func set(_ data: Data?, for account: String) throws
+    /// Deletes every secret of this store.
+    func removeAll() throws
 }
 
 public enum SecretStoreError: Error, Hashable, Sendable {
@@ -31,6 +33,12 @@ public final class InMemorySecretStore: SecretStore, @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         values[account] = data
+    }
+
+    public func removeAll() throws {
+        lock.lock()
+        defer { lock.unlock() }
+        values.removeAll()
     }
 }
 
@@ -76,6 +84,18 @@ public struct KeychainSecretStore: SecretStore {
             status = SecItemAdd(add as CFDictionary, nil)
         }
         guard status == errSecSuccess else { throw SecretStoreError.keychain(status: status) }
+    }
+
+    public func removeAll() throws {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrSynchronizable as String: false,
+        ]
+        let status = SecItemDelete(query as CFDictionary)
+        guard status == errSecSuccess || status == errSecItemNotFound else {
+            throw SecretStoreError.keychain(status: status)
+        }
     }
 
     private func baseQuery(_ account: String) -> [String: Any] {

@@ -76,7 +76,8 @@ public final class CoreBluetoothCentral: NSObject, BluetoothCentral, @unchecked 
         let transport: CoreBluetoothTransport = try await perform { pending in
             guard self.state == .poweredOn else { throw GATTError.bluetoothUnavailable(self.state) }
             guard let peripheral = self.peripheral(for: peripheralID) else {
-                throw GATTError.disconnected(.connectionFailed)
+                // Not "the camera disconnected": a retry would fail the same way.
+                throw GATTError.unknownPeripheral
             }
             let transport = self.transport(for: peripheral)
             if peripheral.state == .connected {
@@ -134,6 +135,7 @@ public final class CoreBluetoothCentral: NSObject, BluetoothCentral, @unchecked 
             // `.disconnected` while the OS auto-reconnect is still pending,
             // and only this call stops it, so an ended session cannot
             // reconnect to the camera later.
+            self.transports[peripheralID]?.connectionCancelled()
             if let peripheral = self.peripheral(for: peripheralID) {
                 self.manager.cancelPeripheralConnection(peripheral)
             }
@@ -207,7 +209,11 @@ public final class CoreBluetoothCentral: NSObject, BluetoothCentral, @unchecked 
     }
 
     private func transport(for peripheral: CBPeripheral) -> CoreBluetoothTransport {
-        if let existing = transports[peripheral.identifier] { return existing }
+        if let existing = transports[peripheral.identifier] {
+            // After a Bluetooth reset the peripheral is a new object.
+            existing.adopt(peripheral)
+            return existing
+        }
         let transport = CoreBluetoothTransport(peripheral: peripheral, central: self)
         transports[peripheral.identifier] = transport
         return transport
@@ -244,10 +250,16 @@ extension CoreBluetoothCentral: CBCentralManagerDelegate {
             // Core Bluetooth reports no disconnect when the radio goes off,
             // and drops the pending connects with it: every live link is
             // reported down, so its session queues a new connect that waits
-            // for Bluetooth to come back (Control Center off and on).
-            for transport in transports.values where transport.isConnected {
+            // for Bluetooth to come back (Control Center off and on). So is
+            // a link that had already dropped and was waiting on the system's
+            // own reconnect: that pending connect is gone too, and nothing
+            // else would tell its session.
+            for transport in transports.values where transport.isConnected || transport.awaitsSystemReconnect {
                 transport.didDisconnect(error: GATTError.disconnected(.connectionFailed), isReconnecting: false)
             }
+            // A reset invalidates every `CBPeripheral`; they are retrieved
+            // again by identifier on the next connect.
+            if state == .resetting { known.removeAll() }
         }
         updateScanning()
         states.yield(state)

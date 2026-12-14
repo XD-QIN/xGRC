@@ -315,7 +315,8 @@ public actor FujifilmDriver: CameraDriver {
     public func updateLocation(_ fix: GeoFix, time: Date, zone: TimeZone) async throws {
         guard locationActive else { throw CameraError.unsupported }
         let stamp = Int64(time.timeIntervalSince1970.rounded(.down))
-        if let lastStamp, stamp <= lastStamp { return }
+        // Nothing goes out, so it must not be counted as a push.
+        if let lastStamp, stamp <= lastStamp { throw CameraError.locationUnchanged }
         try await link.send(ShotWrite(Fujifilm.locationPacket(fix, time: time), to: Fujifilm.geotagPacket))
         lastStamp = stamp
     }

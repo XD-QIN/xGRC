@@ -321,7 +321,7 @@ public final class DemoCentral: BluetoothCentral {
     }
 
     public func connect(_ peripheralID: UUID, autoReconnect: Bool, timeout: Duration?) async throws -> any GATTTransport {
-        guard peripheralID == Self.peripheralID else { throw GATTError.disconnected(.connectionFailed) }
+        guard peripheralID == Self.peripheralID else { throw GATTError.unknownPeripheral }
         await camera.connectLink()
         return camera
     }

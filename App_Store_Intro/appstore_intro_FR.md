@@ -225,6 +225,20 @@ Détails qui ne sont pas des coquilles :
 
 ---
 
+## Nouveautés (4 000 caractères) — version 1.0.2
+
+```
+• Les timelapses GoPro respectent maintenant l’intervalle réglé, et le déclencheur répond dès que vous en arrêtez un.
+• La reconnexion est plus fiable après avoir désactivé puis réactivé le Bluetooth.
+• Un appareil photo dont le jumelage n’est pas sur cet iPhone, iPad ou Apple Watch le signale maintenant et vous demande de le jumeler à nouveau.
+• Le déclencheur de l’écran verrouillé reste disponible pendant que xGRC attend une position GPS.
+• La trace GPS en cours d’enregistrement ne peut plus être supprimée par erreur, et la liste des traces s’ouvre plus vite.
+• Davantage de textes de l’app Apple Watch sont traduits, et la seconde phrase Siri fonctionne dans toutes les langues.
+```
+[687]
+
+---
+
 ## Nouveautés (4 000 caractères) — version 1.0.1
 
 ```

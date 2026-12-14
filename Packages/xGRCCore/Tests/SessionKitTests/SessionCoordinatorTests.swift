@@ -85,6 +85,30 @@ struct SessionCoordinatorTests {
         await coordinator.endSession()
     }
 
+    @Test("A saved camera this device has never seen (a restored backup) says to pair again, not that it disconnected")
+    func unknownPeripheral() async throws {
+        let record = CameraRecord(driverID: SonyDriver.descriptor.id, name: "ILCE-7CM2", modelCode: nil,
+                                  peripheralID: UUID())
+        await #expect(throws: GATTError.unknownPeripheral) { try await coordinator.activate(record) }
+        #expect(await link()
+                == .failed("This device has no pairing for this camera. Forget the camera and pair it again."))
+        await coordinator.endSession()
+    }
+
+    @Test("Pairing a saved camera again replaces its record and removes the old identity")
+    func pairAgainLeavesNoOrphan() async throws {
+        let found = try #require(await firstDemoCamera())
+        let first = try await coordinator.pair(found) { _ in }
+        await coordinator.endSession()
+        let second = try await coordinator.pair(found) { _ in }
+        await coordinator.endSession()
+        #expect(first.id != second.id)
+        #expect(await coordinator.cameras().map(\.id) == [second.id])
+        let identities = IdentityStore(secrets: stores.secrets)
+        #expect(try identities.cameraIdentity(for: first.id) == nil)
+        #expect(try identities.cameraIdentity(for: second.id) != nil)
+    }
+
     @Test("Forget removes the record and its identity")
     func forget() async throws {
         let found = try #require(await firstDemoCamera())

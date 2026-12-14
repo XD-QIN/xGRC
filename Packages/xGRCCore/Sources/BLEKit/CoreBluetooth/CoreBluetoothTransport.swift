@@ -10,7 +10,7 @@ import Foundation
 /// A read on a subscribed characteristic is refused because its value would
 /// arrive on the same callback as a notification.
 final class CoreBluetoothTransport: NSObject, GATTTransport, @unchecked Sendable {
-    let peripheral: CBPeripheral
+    private(set) var peripheral: CBPeripheral
     private weak var central: CoreBluetoothCentral?
     private let queue: DispatchQueue
     private let links = Broadcaster<LinkEvent>()
@@ -18,7 +18,15 @@ final class CoreBluetoothTransport: NSObject, GATTTransport, @unchecked Sendable
     // Queue-confined state.
     private var characteristics: [GATTCharacteristicID: CBCharacteristic] = [:]
     private var discovery: Pending<[GATTService]>?
-    private var servicesAwaitingCharacteristics = 0
+    /// `didDiscoverServices` callbacks still to come, one per discovery
+    /// started. Only the newest discovery's callback counts: an older one
+    /// would otherwise finish the new discovery with its own services.
+    private var serviceCallbacksDue = 0
+    /// The newest discovery has had its services callback.
+    private var servicesDiscovered = false
+    /// Its services whose characteristics have not arrived yet. A set, so a
+    /// late callback from an older discovery cannot be counted twice.
+    private var servicesAwaitingCharacteristics: Set<CBUUID> = []
     private var reads: [GATTCharacteristicID: [Pending<Data>]] = [:]
     private var writes: [GATTCharacteristicID: [Pending<Void>]] = [:]
     private var notifyChanges: [GATTCharacteristicID: [Pending<Void>]] = [:]
@@ -28,6 +36,10 @@ final class CoreBluetoothTransport: NSObject, GATTTransport, @unchecked Sendable
     /// Connected as far as this transport has heard: set on connect, cleared
     /// on disconnect. The central reads it when Bluetooth goes off.
     private(set) var isConnected = false
+    /// The link dropped and the system is reconnecting by itself. Core
+    /// Bluetooth forgets that pending connect when the radio goes off and
+    /// reports nothing, so the central reads this then too.
+    private(set) var awaitsSystemReconnect = false
 
     init(peripheral: CBPeripheral, central: CoreBluetoothCentral) {
         self.peripheral = peripheral
@@ -44,6 +56,9 @@ final class CoreBluetoothTransport: NSObject, GATTTransport, @unchecked Sendable
             try self.requireConnected()
             self.discovery?.fail(CancellationError())
             self.discovery = pending
+            self.serviceCallbacksDue += 1
+            self.servicesDiscovered = false
+            self.servicesAwaitingCharacteristics = []
             self.peripheral.discoverServices(services.isEmpty ? nil : services.map(CBUUID.init(foundation:)))
         }
     }
@@ -109,6 +124,10 @@ final class CoreBluetoothTransport: NSObject, GATTTransport, @unchecked Sendable
                 let characteristic = try self.characteristic(chr)
                 self.subscriptions[chr]?.continuation.finish()
                 self.subscriptions[chr] = (token, continuation)
+                // A read that timed out keeps its slot for the late answer.
+                // If that answer never comes, the slot would take this
+                // subscription's first notification instead.
+                self.reads[chr]?.removeAll { $0.isFinished }
                 self.notifyChanges[chr, default: []].append(pending)
                 self.peripheral.setNotifyValue(true, for: characteristic)
             }
@@ -159,10 +178,30 @@ final class CoreBluetoothTransport: NSObject, GATTTransport, @unchecked Sendable
     /// another app) when a connect was asked for.
     func markConnected() {
         isConnected = true
+        awaitsSystemReconnect = false
+    }
+
+    /// The central retrieved a new object for this peripheral (after a
+    /// Bluetooth reset the old one is no longer valid). Its services are
+    /// discovered again by the driver's reconnect.
+    func adopt(_ peripheral: CBPeripheral) {
+        guard peripheral !== self.peripheral else { return }
+        self.peripheral = peripheral
+        characteristics = [:]
+        serviceCallbacksDue = 0
+        servicesDiscovered = false
+        servicesAwaitingCharacteristics = []
+        peripheral.delegate = self
+    }
+
+    /// The session cancelled the connection, and with it a pending system reconnect.
+    func connectionCancelled() {
+        awaitsSystemReconnect = false
     }
 
     func didConnect(isReconnect: Bool) {
         isConnected = true
+        awaitsSystemReconnect = false
         peripheral.delegate = self
         if isReconnect { links.yield(.reconnected) }
     }
@@ -172,6 +211,7 @@ final class CoreBluetoothTransport: NSObject, GATTTransport, @unchecked Sendable
     /// which nobody awaits, becomes a disconnect so the session queues a
     /// new pending connect. A caller awaiting `connect` gets the error itself.
     func didFailToConnect(error: GATTError, hadWaiters: Bool) {
+        awaitsSystemReconnect = false
         if error == .peerRemovedPairing {
             links.yield(.bondRemoved)
             return
@@ -184,6 +224,7 @@ final class CoreBluetoothTransport: NSObject, GATTTransport, @unchecked Sendable
 
     func didDisconnect(error: Error?, isReconnecting: Bool) {
         isConnected = false
+        awaitsSystemReconnect = isReconnecting
         let mapped = error.map(GATTError.init(coreBluetooth:))
         let reason: LinkReason
         switch mapped {
@@ -232,6 +273,10 @@ final class CoreBluetoothTransport: NSObject, GATTTransport, @unchecked Sendable
     private func failAll(_ error: GATTError) {
         discovery?.fail(error)
         discovery = nil
+        // No callback of a discovery in flight arrives after a disconnect.
+        serviceCallbacksDue = 0
+        servicesDiscovered = false
+        servicesAwaitingCharacteristics = []
         for pending in reads.values.flatMap({ $0 }) { pending.fail(error) }
         for pending in writes.values.flatMap({ $0 }) { pending.fail(error) }
         for pending in notifyChanges.values.flatMap({ $0 }) { pending.fail(error) }
@@ -247,7 +292,7 @@ final class CoreBluetoothTransport: NSObject, GATTTransport, @unchecked Sendable
     }
 
     private func finishDiscoveryIfDone() {
-        guard servicesAwaitingCharacteristics == 0, let discovery else { return }
+        guard servicesDiscovered, servicesAwaitingCharacteristics.isEmpty, let discovery else { return }
         self.discovery = nil
         let services = (peripheral.services ?? []).map { service in
             let serviceUUID = service.uuid.foundationUUID
@@ -264,13 +309,17 @@ final class CoreBluetoothTransport: NSObject, GATTTransport, @unchecked Sendable
 
 extension CoreBluetoothTransport: CBPeripheralDelegate {
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
+        serviceCallbacksDue = max(0, serviceCallbacksDue - 1)
+        // An older discovery's answer: the newest one's is still to come.
+        guard serviceCallbacksDue == 0 else { return }
         if let error {
             discovery?.fail(GATTError(coreBluetooth: error))
             discovery = nil
             return
         }
         let services = peripheral.services ?? []
-        servicesAwaitingCharacteristics = services.count
+        servicesDiscovered = true
+        servicesAwaitingCharacteristics = Set(services.map(\.uuid))
         for service in services {
             peripheral.discoverCharacteristics(nil, for: service)
         }
@@ -281,7 +330,7 @@ extension CoreBluetoothTransport: CBPeripheralDelegate {
         for characteristic in service.characteristics ?? [] {
             if let id = id(of: characteristic) { characteristics[id] = characteristic }
         }
-        servicesAwaitingCharacteristics = max(0, servicesAwaitingCharacteristics - 1)
+        servicesAwaitingCharacteristics.remove(service.uuid)
         finishDiscoveryIfDone()
     }
 

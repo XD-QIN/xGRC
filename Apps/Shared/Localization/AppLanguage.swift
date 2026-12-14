@@ -53,11 +53,18 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     private static let storageKey = "xgrc.language"
 
     /// The App Group's defaults, so the extensions read the same choice.
-    private static var defaults: UserDefaults {
-        guard let id = Bundle.main.object(forInfoDictionaryKey: "XGRCAppGroup") as? String, !id.isEmpty,
-              let shared = UserDefaults(suiteName: id) else { return .standard }
-        return shared
+    /// Built once: `current` is read for every `String(localized:)`.
+    private static var defaults: UserDefaults { sharedDefaults.value }
+
+    private struct SharedDefaults: @unchecked Sendable {
+        let value: UserDefaults
     }
+
+    private static let sharedDefaults: SharedDefaults = {
+        guard let id = Bundle.main.object(forInfoDictionaryKey: "XGRCAppGroup") as? String, !id.isEmpty,
+              let shared = UserDefaults(suiteName: id) else { return SharedDefaults(value: .standard) }
+        return SharedDefaults(value: shared)
+    }()
 
     /// The chosen language; English until one is picked.
     static var current: AppLanguage {

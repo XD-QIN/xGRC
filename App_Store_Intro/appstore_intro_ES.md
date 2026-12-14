@@ -250,6 +250,20 @@ solo con resultados de dispositivos reales, y en todos los idiomas a la vez.
 
 ---
 
+## Novedades (4.000 caracteres) — versión 1.0.2
+
+```
+• Los timelapses con GoPro ahora respetan el intervalo elegido, y el obturador vuelve a responder en cuanto detienes uno.
+• La reconexión funciona mejor después de apagar y encender el Bluetooth.
+• Una cámara emparejada en otro dispositivo ahora lo indica y te pide emparejarla de nuevo.
+• El botón del obturador de la pantalla bloqueada sigue disponible mientras xGRC espera una posición GPS.
+• La ruta GPS que se está grabando ya no se puede borrar por error, y la lista de rutas se abre más rápido.
+• Hay más textos traducidos en la app del Apple Watch, y la segunda frase de Siri funciona en todos los idiomas.
+```
+[614]
+
+---
+
 ## Novedades (4.000 caracteres) — versión 1.0.1
 
 Solo cambia el nombre de Ajustes: *Ajustes* en España, *Configuración* en Latinoamérica, como en la app.

@@ -2,6 +2,8 @@
 
 Companion to the [product spec](10-14-26_product-spec-01.md), the [architecture doc](10-14-26_architecture-02.md) and the [protocol reference](10-14-26_ble-protocol-reference-03.md); the overview is in the [README](../README.md). This file holds the order of work, what each phase must produce, and how we know a phase is done.
 
+> **Where the project stands (2026-12-14).** Phases 1–5 were built as planned. The project then did not follow Phases 6 and 7 to the letter: 1.0.0 went to the App Store in October 2026 without TestFlight, 1.0.1 (Panasonic LUMIX, GoPro and RICOH THETA) followed on 2026-11-05, and 1.0.2 carries the fixes of the [2026-12-14 review](12-14-26_full-review-fixes-and-1.0.2-01.md). Only Sony has been used on a real body by the maintainer. The Phase 6 device test list below is still the list to run, brand by brand, as bodies become available; its open items are tracked in the review docs of 2026-10-19 and 2026-12-14. The rest of this file is kept as the original plan.
+
 **Assumptions this plan is written for**
 
 - One developer. A Mac with Xcode, an Apple Developer account, one iPhone, one Apple Watch (Series 9 / Ultra 2 or newer for Double Tap; anything from Series 6 for the background link), and the camera or cameras already owned.
@@ -23,7 +25,7 @@ Companion to the [product spec](10-14-26_product-spec-01.md), the [architecture 
 | 7 | Beta and 1.0 | TestFlight, store submission with a demo video for reviewers |
 | after | Research | Nikon SnapBridge mode, GPX export, extra brands |
 
-**Done when, for each build phase (1–5):** the work items are written; package tests for everything that needs no hardware pass; the phase's file (`phase_N.md`) lists what was built and adds its device tests to the Phase 6 list. No phase waits for a device test.
+**Done when, for each build phase (1–5):** the work items are written; package tests for everything that needs no hardware pass; the phase's file (`Dev_Doc/10-15-26_phase-N-….md`) lists what was built and adds its device tests to the Phase 6 list. No phase waits for a device test.
 
 ---
 
@@ -261,7 +263,7 @@ Each phase's file holds the detailed steps; this is the order to run them.
 ## After 1.0
 
 - Nikon SnapBridge mode: capture SnapBridge on an iPhone during pairing; if it uses the External Accessory picker, mark the mode permanently out of scope in the product spec; otherwise compare with nsg's Android trace and decide.
-- GPX export, Sony AF-ON focus option, optional watch-name sync, macOS Catalyst, further brands (GoPro has an open BLE spec).
+- GPX export, Sony AF-ON focus option, optional watch-name sync, macOS Catalyst, further brands (GoPro, RICOH THETA and Panasonic LUMIX were added in 1.0.1).
 - If a hardware simulator ever becomes worth it (for regression tests without a camera), a Mac peripheral covers Canon and Ricoh and an ESP32 would be needed for the others.
 
 ---

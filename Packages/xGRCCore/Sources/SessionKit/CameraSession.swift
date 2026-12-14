@@ -40,6 +40,9 @@ func describeFailure(_ error: Error) -> String {
         "This camera or its current Bluetooth setting is not supported"
     case GATTError.timeout, CameraError.transport(.timeout):
         "The camera did not answer in time"
+    case GATTError.unknownPeripheral, CameraError.transport(.unknownPeripheral):
+        // A camera saved on another device, restored from a backup.
+        "This device has no pairing for this camera. Forget the camera and pair it again."
     case GATTError.disconnected, CameraError.transport(.disconnected):
         "The camera disconnected"
     case SessionError.unknownDriver:
@@ -501,6 +504,10 @@ public actor CameraSession {
                 guard !isEnded else { return }
                 if let terminal = Self.terminalState(for: error) {
                     set(terminal)
+                    // This registration cancelled the out-of-range timer. The
+                    // drop that failed it may have been reported before it
+                    // began, so nothing else would start the timer again.
+                    if terminal == .reconnecting { startWindow() }
                     return
                 }
                 guard attempt < Self.registrationBackoff.count else {
@@ -523,6 +530,7 @@ public actor CameraSession {
         case CameraError.transport(.timeout), GATTError.timeout:
             // Dropped, so the link event queues a fresh connect.
             set(.reconnecting)
+            startWindow()
             await central.cancelConnection(record.peripheralID)
         default:
             set(.pairAgain)

@@ -32,6 +32,8 @@ struct IntervalometerSheet: View {
                                        value: plan.initialWaitSeconds == 0 ? String(localized: "Now")
                                                                            : Self.seconds(plan.initialWaitSeconds))
                     }
+                } footer: {
+                    Text("Keep xGRC open while a timelapse runs. Frames stop when you leave the app, unless geotagging keeps it running.")
                 }
                 Section {
                     Toggle("Set shutter-open time", isOn: $useExposure)
@@ -73,9 +75,7 @@ struct IntervalometerSheet: View {
     }
 
     static func seconds(_ value: Double) -> String {
-        let whole = Int(value.rounded())
-        if whole < 60 { return "\(whole) s" }
-        return whole % 60 == 0 ? "\(whole / 60) min" : "\(whole / 60) min \(whole % 60) s"
+        SettingText.duration(Int(value.rounded()))
     }
 }
 
