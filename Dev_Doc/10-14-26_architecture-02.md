@@ -362,7 +362,8 @@ Created in Phase 1, except the targets marked with their phase. The Xcode projec
 ```
 xGRC/
 ├── README.md                      ← overview, build quick-start, links into Dev_Doc
-├── LICENSE                        ← GNU General Public License v3.0
+├── LICENSE                        ← Apache License 2.0 (GPLv3 from 2026-10-21 to 2026-12-15)
+├── NOTICE                         ← copyright and third-party notices (furble MIT, LUMIX port)
 ├── privacy-policy.md             ← privacy policy (hosted at xdqin.com/xGRC/privacy-policy)
 ├── user-agreement.md             ← user agreement (hosted at xdqin.com/xGRC/user-agreement)
 ├── Dev_Doc/                       ← developer docs, named MM-DD-YY_what-was-done-NN.md (see README § Developer docs)

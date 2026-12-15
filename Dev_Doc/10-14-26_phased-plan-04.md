@@ -100,7 +100,7 @@ Goal: the watch app is complete and pleasant to use.
 
 Goal: the same package on the phone, with the Dynamic Island.
 
-**Progress:** code complete; see [Phase 4 doc](10-15-26_phase-4-iphone-ipad-app-04.md). AccessorySetupKit is built but off until Phase 6. The licence is GPLv3 (`LICENSE`; Apache 2.0 until 2026-10-21), and the privacy policy and user agreement are drafted at the root for hosting at https://xdqin.com/xGRC/privacy-policy and https://xdqin.com/xGRC/user-agreement (all decided 2026-10-15; open items in [Phase 4 doc § Known gaps](10-15-26_phase-4-iphone-ipad-app-04.md#known-gaps)).
+**Progress:** code complete; see [Phase 4 doc](10-15-26_phase-4-iphone-ipad-app-04.md). AccessorySetupKit is built but off until Phase 6. The licence is Apache 2.0 (`LICENSE` and `NOTICE`; Apache 2.0 until 2026-10-21, GPLv3 from then until 2026-12-15), and the privacy policy and user agreement are drafted at the root for hosting at https://xdqin.com/xGRC/privacy-policy and https://xdqin.com/xGRC/user-agreement (all decided 2026-10-15; open items in [Phase 4 doc § Known gaps](10-15-26_phase-4-iphone-ipad-app-04.md#known-gaps)).
 
 ### Build
 
@@ -110,7 +110,7 @@ Goal: the same package on the phone, with the Dynamic Island.
 - Controls (iOS 18) using the same intent, "Open xGRC" control when no session on iOS 18–25, `supportedModes` on iOS 26; App Intents Shoot / Focus / Start / Stop with result dialogs.
 - AccessorySetupKit pairing on iOS 18+ for brands that tolerate it (Sony); Core Bluetooth pairing otherwise and on iOS 17.
 - Add-camera detection of a bond made by the maker's app; the Forget checklist with its side-effect copy.
-- Privacy manifests in all four executables; privacy policy URL (done: https://xdqin.com/xGRC/privacy-policy); licence (done: GPLv3, changed from Apache 2.0 on 2026-10-21).
+- Privacy manifests in all four executables; privacy policy URL (done: https://xdqin.com/xGRC/privacy-policy); licence (done: Apache 2.0; GPLv3 from 2026-10-21, back to Apache 2.0 on 2026-12-15).
 
 ---
 

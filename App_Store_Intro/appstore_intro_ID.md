@@ -224,7 +224,7 @@ BEKERJA DENGAN
 Kemampuan setiap kamera melalui Bluetooth berbeda-beda: fokus, bulb, dan geotagging tidak tersedia di setiap merek atau mode. Daftar lengkapnya ada di halaman GitHub proyek, yang ditautkan dari Tentang.
 
 PRIVAT SEJAK DIRANCANG
-Tanpa akun, tanpa analitik, tanpa iklan, tanpa server. Lokasi Anda hanya dikirim ke kamera Anda, melalui Bluetooth, dan ke jejak yang tetap tersimpan di perangkat Anda sampai Anda mengekspor atau menghapusnya. xGRC adalah open source dengan lisensi GPLv3.
+Tanpa akun, tanpa analitik, tanpa iklan, tanpa server. Lokasi Anda hanya dikirim ke kamera Anda, melalui Bluetooth, dan ke jejak yang tetap tersimpan di perangkat Anda sampai Anda mengekspor atau menghapusnya. xGRC adalah open source dengan lisensi Apache 2.0.
 
 xGRC tidak berafiliasi dengan Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic, atau GoPro. Nama merek adalah merek dagang pemiliknya masing-masing.
 ```
@@ -249,8 +249,9 @@ uji di perangkat.
 • Rana di Layar Terkunci tetap tersedia saat menunggu GPS
 • Jejak GPS yang sedang direkam tidak bisa lagi terhapus tanpa sengaja
 • Lebih banyak teks diterjemahkan di Apple Watch, dan kedua frasa Siri di semua bahasa
+• xGRC kini berlisensi Apache 2.0
 ```
-[399]
+[433]
 
 ---
 

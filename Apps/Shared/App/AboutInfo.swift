@@ -38,26 +38,32 @@ enum AboutInfo {
     // MARK: - License
 
     /// Beside the License row.
-    static let licenseName = "GPLv3"
+    static let licenseName = "Apache 2.0"
 
-    /// Below the GitHub link: what the GPL means for commercial use.
+    /// Below the GitHub link: what the license allows.
     static var openSourceNote: String {
-        String(localized: "xGRC is open source under the GNU GPL v3. You may use it commercially, but if you distribute xGRC or a work based on it, you must license it under GPLv3 and make its complete source code available. xGRC comes with no warranty.")
+        String(localized: "xGRC is open source under the Apache License 2.0. You may use, change and distribute it, also commercially, as long as you keep the license and notices with it and mark the files you change. xGRC comes with no warranty.")
     }
 
     /// Where the license is published, in case the bundled copy is missing.
-    static let licenseURL = URL(string: "https://www.gnu.org/licenses/gpl-3.0.html")!
+    static let licenseURL = URL(string: "https://www.apache.org/licenses/LICENSE-2.0")!
 
     /// The repository's LICENSE, which project.yml copies into both apps, as
     /// paragraphs with the hard line breaks taken out so the text wraps to the
-    /// screen. In English: the only version of the GPL that binds.
-    static let licenseParagraphs: [String] = {
-        guard let url = Bundle.main.url(forResource: "LICENSE", withExtension: nil),
+    /// screen. In English: the only version of the license that binds.
+    static let licenseParagraphs: [String] = paragraphs(ofResource: "LICENSE")
+
+    /// The repository's NOTICE (copyright and third-party notices, such as
+    /// furble's MIT license for the LUMIX port), shown below the license.
+    static let noticeParagraphs: [String] = paragraphs(ofResource: "NOTICE")
+
+    private static func paragraphs(ofResource name: String) -> [String] {
+        guard let url = Bundle.main.url(forResource: name, withExtension: nil),
               let text = try? String(contentsOf: url, encoding: .utf8) else { return [] }
         return text.components(separatedBy: "\n\n").compactMap { paragraph in
             let lines = paragraph.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }
             let joined = lines.filter { !$0.isEmpty }.joined(separator: " ")
             return joined.isEmpty ? nil : joined
         }
-    }()
+    }
 }

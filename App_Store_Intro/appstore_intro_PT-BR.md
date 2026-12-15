@@ -200,7 +200,7 @@ FUNCIONA COM
 O que cada câmera pode fazer por Bluetooth varia: foco, bulb e geomarcação não estão disponíveis em todas as marcas ou modos. A lista completa está na página do projeto no GitHub, com link em Sobre.
 
 PRIVADO DESDE A CONCEPÇÃO
-Sem conta, sem análises, sem anúncios, sem servidores. A sua localização vai só para a sua câmera, por Bluetooth, e para trilhas que ficam no seu dispositivo até você exportá-las ou excluí-las. O xGRC é de código aberto sob a licença GPLv3.
+Sem conta, sem análises, sem anúncios, sem servidores. A sua localização vai só para a sua câmera, por Bluetooth, e para trilhas que ficam no seu dispositivo até você exportá-las ou excluí-las. O xGRC é de código aberto sob a licença Apache 2.0.
 
 O xGRC não é afiliado à Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic ou GoPro. Os nomes de marca pertencem aos seus donos.
 ```
@@ -227,8 +227,9 @@ Detalhes que não são erros:
 • O obturador da Tela Bloqueada continua disponível enquanto espera o GPS
 • A trilha GPS em gravação não pode mais ser apagada por engano
 • Mais textos traduzidos no Apple Watch e as duas frases da Siri em todos os idiomas
+• O xGRC agora usa a licença Apache 2.0
 ```
-[406]
+[446]
 
 ---
 

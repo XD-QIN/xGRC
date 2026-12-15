@@ -1,6 +1,6 @@
 # xGRC User Agreement
 
-*Last updated: 14 December 2026*
+*Last updated: 15 December 2026*
 
 Published at <https://xdqin.com/xGRC/user-agreement>.
 
@@ -14,7 +14,7 @@ xGRC controls supported cameras over Bluetooth Low Energy (focus, shutter, timed
 
 We grant you a personal, non-exclusive, non-transferable, revocable licence to use the app on Apple devices you own or control, as allowed by the App Store terms.
 
-The app's source code is published under the [GNU General Public License, version 3](https://www.gnu.org/licenses/gpl-3.0.html). Your rights to the source code come from that licence, and nothing in this agreement limits them. This agreement covers your use of the app as distributed.
+The app's source code is published under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0). Your rights to the source code come from that licence, and nothing in this agreement limits them. This agreement covers your use of the app as distributed.
 
 ## 3. Cameras and compatibility
 

@@ -188,7 +188,7 @@ COMPATIBLE CON
 Lo que cada cámara puede hacer por Bluetooth varía: el enfoque, el bulb y el geoetiquetado no están disponibles en todas las marcas ni en todos los modos. La lista completa está en la página de GitHub del proyecto, enlazada desde Acerca de.
 
 PRIVADA POR DISEÑO
-Sin cuenta, sin analíticas, sin anuncios, sin servidores. Tu ubicación solo va a tu cámara, por Bluetooth, y a rutas que se quedan en tu dispositivo hasta que las exportes o las elimines. xGRC es de código abierto, con licencia GPLv3.
+Sin cuenta, sin analíticas, sin anuncios, sin servidores. Tu ubicación solo va a tu cámara, por Bluetooth, y a rutas que se quedan en tu dispositivo hasta que las exportes o las elimines. xGRC es de código abierto, con licencia Apache 2.0.
 
 xGRC no está afiliada a Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic ni GoPro. Las marcas pertenecen a sus respectivos titulares.
 ```
@@ -236,7 +236,7 @@ COMPATIBLE CON
 Lo que cada cámara puede hacer por Bluetooth varía: el enfoque, el bulb y el geoetiquetado no están disponibles en todas las marcas ni en todos los modos. La lista completa está en la página de GitHub del proyecto, enlazada desde Acerca de.
 
 PRIVADA POR DISEÑO
-Sin cuenta, sin analíticas, sin anuncios, sin servidores. Tu ubicación solo va a tu cámara, por Bluetooth, y a rutas que se quedan en tu dispositivo hasta que las exportes o las elimines. xGRC es de código abierto, con licencia GPLv3.
+Sin cuenta, sin analíticas, sin anuncios, sin servidores. Tu ubicación solo va a tu cámara, por Bluetooth, y a rutas que se quedan en tu dispositivo hasta que las exportes o las elimines. xGRC es de código abierto, con licencia Apache 2.0.
 
 xGRC no está afiliada a Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic ni GoPro. Las marcas pertenecen a sus respectivos titulares.
 ```
@@ -260,8 +260,9 @@ solo con resultados de dispositivos reales, y en todos los idiomas a la vez.
 • El obturador de la pantalla bloqueada sigue disponible mientras se espera el GPS
 • La ruta GPS que se está grabando ya no se puede borrar por error
 • Más textos traducidos en el Apple Watch y las dos frases de Siri en todos los idiomas
+• xGRC ahora tiene licencia Apache 2.0
 ```
-[416]
+[455]
 
 **es-419 (Latinoamérica)**
 ```
@@ -271,8 +272,9 @@ solo con resultados de dispositivos reales, y en todos los idiomas a la vez.
 • El obturador de la pantalla bloqueada sigue disponible mientras se espera el GPS
 • La ruta GPS que se está grabando ya no se puede borrar por error
 • Más textos traducidos en el Apple Watch y las dos frases de Siri en todos los idiomas
+• xGRC ahora tiene licencia Apache 2.0
 ```
-[419]
+[458]
 
 ---
 

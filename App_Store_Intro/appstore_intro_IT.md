@@ -222,7 +222,7 @@ FUNZIONA CON
 Ciò che ogni fotocamera può fare via Bluetooth cambia: messa a fuoco, posa B e geotagging non sono disponibili su ogni marca o modalità. L'elenco completo è sulla pagina GitHub del progetto, collegata da Informazioni.
 
 PRIVATA PER PROGETTO
-Nessun account, nessuna analisi, nessuna pubblicità, nessun server. La tua posizione va solo alla tua fotocamera, via Bluetooth, e nelle tracce che restano sul tuo dispositivo finché non le esporti o le elimini. xGRC è open source con licenza GPLv3.
+Nessun account, nessuna analisi, nessuna pubblicità, nessun server. La tua posizione va solo alla tua fotocamera, via Bluetooth, e nelle tracce che restano sul tuo dispositivo finché non le esporti o le elimini. xGRC è open source con licenza Apache 2.0.
 
 xGRC non è affiliata a Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic o GoPro. I nomi dei marchi appartengono ai rispettivi proprietari.
 ```
@@ -245,8 +245,9 @@ solo in base ai risultati sui dispositivi, non in traduzione.
 • Lo scatto dalla schermata di blocco resta disponibile in attesa del GPS
 • La traccia GPS in registrazione non può più essere eliminata per errore
 • Più testi tradotti su Apple Watch ed entrambe le frasi di Siri in ogni lingua
+• xGRC ora è distribuito con licenza Apache 2.0
 ```
-[422]
+[470]
 
 ---
 

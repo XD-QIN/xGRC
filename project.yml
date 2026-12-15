@@ -43,8 +43,10 @@ targets:
       - path: Apps/Shared/Intents
       - path: Apps/Shared/Localization
       - path: Apps/Shared/LiveActivity
-      # Settings › About › License shows it.
+      # Settings › About › License shows both.
       - path: LICENSE
+        buildPhase: resources
+      - path: NOTICE
         buildPhase: resources
     dependencies:
       - package: xGRCCore
@@ -153,6 +155,8 @@ targets:
       - path: Apps/Shared/Intents
       - path: Apps/Shared/Localization
       - path: LICENSE
+        buildPhase: resources
+      - path: NOTICE
         buildPhase: resources
     dependencies:
       - package: xGRCCore

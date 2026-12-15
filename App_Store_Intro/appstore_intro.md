@@ -32,8 +32,10 @@ step: a change here that touches a claim needs the same change in all of
 them.** Review notes, privacy answers and TestFlight text stay in English.
 
 **Updated for 1.0.2** on 2026-12-14 (`MARKETING_VERSION = 1.0.2`, build 1):
-What's New has the 1.0.2 text, a fixes release with no new feature, so the
-Description is unchanged. Before that, updated for 1.0.1 on 2026-11-05. 1.0.1 adds Panasonic LUMIX, GoPro
+What's New has the 1.0.2 text, a fixes release with no new feature. On
+2026-12-15 the licence moved from GPLv3 to Apache 2.0, so What's New gained a
+licence line and the Description's licence sentence (and the review notes)
+changed in every language; nothing else in the Description changed. Before that, updated for 1.0.1 on 2026-11-05. 1.0.1 adds Panasonic LUMIX, GoPro
 HERO9 and later, and RICOH THETA X / A1, so the Description, the review notes
 and the TestFlight text name them, and What's New lists the release in one
 line per update. First written for 1.0 on 2026-10-21. Re-read every claim
@@ -171,7 +173,7 @@ WORKS WITH
 What each camera can do over Bluetooth differs: focus, bulb and geotagging are not available on every brand or mode. The full list is on the project's GitHub page, linked from About.
 
 PRIVATE BY DESIGN
-No account, no analytics, no ads, no servers. Your location goes only to your camera, over Bluetooth, and into tracks that stay on your device until you export or delete them. xGRC is open source under the GPLv3 licence.
+No account, no analytics, no ads, no servers. Your location goes only to your camera, over Bluetooth, and into tracks that stay on your device until you export or delete them. xGRC is open source under the Apache 2.0 licence.
 
 xGRC is not affiliated with Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic or GoPro. Brand names are trademarks of their owners.
 ```
@@ -220,8 +222,9 @@ says "more reliable" and nothing stronger.
 • Lock Screen shutter stays available while waiting for GPS
 • The GPS track being recorded can no longer be deleted by mistake
 • More Apple Watch text translated, and both Siri phrases in every language
+• xGRC is now licensed under Apache 2.0
 ```
-[363]
+[403]
 
 ---
 
@@ -323,7 +326,7 @@ No backend, analytics, advertising or third-party SDKs; the App Privacy answer i
 [iPhone model and iOS version, Apple Watch model and watchOS version, camera bodies]
 
 --- THIRD-PARTY MATERIAL ---
-Not affiliated with any camera maker. The Bluetooth protocols follow open-source community work (furble, MIT), credited in the app's GitHub repository. Open source under GPLv3.
+Not affiliated with any camera maker. The Bluetooth protocols follow open-source community work (furble, MIT), credited in the app's GitHub repository. Open source under the Apache License 2.0.
 ```
 
 ---

@@ -205,7 +205,7 @@ COMPATIBLE AVEC
 Ce que chaque appareil peut faire en Bluetooth varie : mise au point, pose B et géomarquage ne sont pas disponibles sur toutes les marques ni dans tous les modes. La liste complète est sur la page GitHub du projet, accessible depuis À propos.
 
 PRIVÉ PAR CONCEPTION
-Aucun compte, aucune mesure d’audience, aucune publicité, aucun serveur. Votre position ne va qu’à votre appareil photo, en Bluetooth, et dans des traces qui restent sur votre iPhone, iPad ou Apple Watch jusqu’à ce que vous les exportiez ou les supprimiez. xGRC est open source sous licence GPLv3.
+Aucun compte, aucune mesure d’audience, aucune publicité, aucun serveur. Votre position ne va qu’à votre appareil photo, en Bluetooth, et dans des traces qui restent sur votre iPhone, iPad ou Apple Watch jusqu’à ce que vous les exportiez ou les supprimiez. xGRC est open source sous licence Apache 2.0.
 
 xGRC n’est affilié ni à Sony, ni à Fujifilm, ni à Canon, ni à Nikon, ni à Ricoh, ni à Panasonic, ni à GoPro. Les noms de marque appartiennent à leurs propriétaires.
 ```
@@ -234,8 +234,9 @@ Détails qui ne sont pas des coquilles :
 • Le déclencheur de l’écran verrouillé reste disponible en attendant le GPS
 • La trace GPS en cours d’enregistrement ne peut plus être supprimée par erreur
 • Davantage de textes traduits sur Apple Watch, et les deux phrases Siri dans toutes les langues
+• xGRC est désormais sous licence Apache 2.0
 ```
-[451]
+[496]
 
 ---
 

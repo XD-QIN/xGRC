@@ -83,7 +83,8 @@ xGRC/
 ├── AppStorePreview/      App Store screenshots and the tools that make them
 ├── App_Store_Intro/      App Store listing copy and review notes
 ├── project.yml           XcodeGen spec
-├── LICENSE               GNU General Public License v3.0
+├── LICENSE               Apache License 2.0
+├── NOTICE                copyright and third-party notices (furble's MIT licence)
 ├── privacy-policy.md     privacy policy (hosted at xdqin.com/xGRC/privacy-policy)
 └── user-agreement.md     user agreement (hosted at xdqin.com/xGRC/user-agreement)
 ```
@@ -106,15 +107,16 @@ Everything beyond this overview lives in [`Dev_Doc/`](Dev_Doc):
 | [GPS track log](Dev_Doc/10-21-26_gps-track-log-02.md) | Per-session GPS tracks: recording, the CSV format, the map and export |
 | [Localization](Dev_Doc/10-21-26_localization-03.md) | The thirteen languages, the in-app language setting, the string catalogs and how to add a string |
 | [Full review fixes](Dev_Doc/10-19-26_full-project-review-fixes-01.md) | Every finding of the 2026-10-19 code review, its outcome, and the device test checklist |
-| [Open-source release](Dev_Doc/10-21-26_open-source-gplv3-04.md) | The move to GPLv3, the fresh public history and what was kept out of it |
+| [Open-source release](Dev_Doc/10-21-26_open-source-gplv3-04.md) | The 2026-10-21 move to GPLv3 (since replaced by Apache 2.0), the fresh public history and what was kept out of it |
 | [App icon background](Dev_Doc/10-23-26_watch-icon-light-background-01.md) | Why the watch and iPhone icons moved to a lighter slate ground, the options considered and the App Store checks |
-| [In-app license](Dev_Doc/10-28-26_in-app-license-01.md) | The License screen and the commercial-use note in Settings › About, on the phone and the watch |
+| [In-app license](Dev_Doc/10-28-26_in-app-license-01.md) | The License screen and the open-source note in Settings › About, on the phone and the watch |
 | [Watch sheet close button](Dev_Doc/10-29-26_watch-sheet-close-button-01.md) | Why the watch sheets' close button was white on white, and the replacement |
 | [Panasonic LUMIX support](Dev_Doc/11-03-26_panasonic-lumix-support-01.md) | The LUMIX driver ported from furble's pull request, where the sources disagree, and what the device test must check |
 | [GoPro and RICOH THETA support](Dev_Doc/11-03-26_gopro-and-theta-support-02.md) | Two remote-only brands built from the makers' own published Bluetooth specs, which bodies are left out and why, and the device test |
 | [Version 1.0.1](Dev_Doc/11-04-26_version-1.0.1-01.md) | The 1.0.1 (build 1) version bump for the device test build of the LUMIX, GoPro and THETA support |
 | [App Store copy for 1.0.1](Dev_Doc/11-05-26_app-store-copy-1.0.1-01.md) | The new brands in the store Description, the one-line-per-update What's New, in all thirteen localizations |
 | [Full review fixes and 1.0.2](Dev_Doc/12-14-26_full-review-fixes-and-1.0.2-01.md) | Every finding of the 2026-12-14 review of 1.0.1, what was fixed and how, what stays open for a device test, and the 1.0.2 (build 1) version bump |
+| [Apache 2.0 license](Dev_Doc/12-15-26_apache-2.0-license-01.md) | The move from GPLv3 to Apache 2.0: what changed in the repo, the app, the store copy and the legal pages, and the third-party check |
 
 Code comments cite these as *product spec §*, *architecture doc §* and *protocol reference §* followed by the section name. The design-system boards are indexed in [`Design/README.md`](Design/README.md).
 
@@ -122,11 +124,11 @@ Code comments cite these as *product spec §*, *architecture doc §* and *protoc
 
 ## Acknowledgements
 
-The camera protocols were reverse-engineered by the open-source community. xGRC builds on [gkoh/furble](https://github.com/gkoh/furble) above all, and on the projects listed in the [protocol reference's References](Dev_Doc/10-14-26_ble-protocol-reference-03.md#references). furble is MIT-licensed and is referenced, not copied; the Panasonic LUMIX driver is a Swift port of the protocol in furble's pull request #282, credited in the code and the docs. The GoPro and RICOH THETA drivers follow the makers' published specifications (Open GoPro; the THETA Bluetooth API) and their MIT-licensed SDKs, written from the documented facts without copying SDK code.
+The camera protocols were reverse-engineered by the open-source community. xGRC builds on [gkoh/furble](https://github.com/gkoh/furble) above all, and on the projects listed in the [protocol reference's References](Dev_Doc/10-14-26_ble-protocol-reference-03.md#references). furble is MIT-licensed and is referenced, not copied; the Panasonic LUMIX driver is a Swift port of the protocol in furble's pull request #282, credited in the code and the docs, with furble's MIT notice in [NOTICE](NOTICE). The GoPro and RICOH THETA drivers follow the makers' published specifications (Open GoPro; the THETA Bluetooth API) and their MIT-licensed SDKs, written from the documented facts without copying SDK code.
 
 ## Contributing
 
-Issues and pull requests are welcome, most of all device results for a camera body. By opening a pull request you agree that your contribution is licensed under the GNU General Public License, version 3 or any later version, and that the maintainer may also distribute it as part of xGRC through Apple's App Store.
+Issues and pull requests are welcome, most of all device results for a camera body. By opening a pull request you agree that your contribution is licensed under the Apache License 2.0, as section 5 of that license sets out.
 
 ## Legal
 
@@ -137,4 +139,4 @@ xGRC is not affiliated with, endorsed by, or supported by Sony, Fujifilm, Canon,
 
 ## License
 
-xGRC is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the [LICENSE](LICENSE) file for details. Commercial use is allowed, but anyone who distributes xGRC or a work based on it must license it under GPLv3 and make its complete source code available.
+xGRC is licensed under the [Apache License, Version 2.0](LICENSE). You may use, change and distribute it, also commercially, as long as you keep the license and the [NOTICE](NOTICE) file with it and mark the files you change. It is distributed on an "AS IS" basis, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND. Releases up to 1.0.1 were published under GPLv3; from 1.0.2 on, xGRC is Apache 2.0.
