@@ -33,10 +33,29 @@ struct TrackSummary: Equatable {
     static func duration(_ seconds: TimeInterval) -> String {
         let total = Int(seconds.rounded())
         switch total {
-        case ..<60: return "\(total) s"
+        case ..<60: return String(localized: "\(total) s")
         case ..<3600: return String(localized: "\(total / 60) min")
         default: return String(localized: "\(total / 3600) h \(total % 3600 / 60) min")
         }
+    }
+}
+
+/// Summaries of finished tracks, so the track list does not read and parse
+/// every CSV again each time a row appears. A finished track never changes;
+/// the one being recorded is always read.
+@MainActor
+enum TrackSummaryCache {
+    private static var summaries: [TrackFile: TrackSummary] = [:]
+
+    static func summary(of track: TrackFile, isRecording: Bool, in store: TrackStore) async -> TrackSummary {
+        if !isRecording, let known = summaries[track] { return known }
+        let summary = TrackSummary(await store.rows(of: track))
+        if !isRecording { summaries[track] = summary }
+        return summary
+    }
+
+    static func forget(_ track: TrackFile) {
+        summaries[track] = nil
     }
 }
 

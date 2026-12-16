@@ -20,6 +20,8 @@ naskah bahasa Inggris dan sebelas terjemahan lainnya selalu berjalan bersama.
 kode 1.0.0. Sebelum mengirim,
 cocokkan ulang setiap klaim dengan commit yang diarsipkan.
 
+**Diperbarui untuk 1.0.1** pada 2026-11-05: Deskripsi kini juga menyebut Panasonic LUMIX, GoPro HERO9 dan yang lebih baru, serta RICOH THETA X / A1, dan Yang Baru adalah untuk 1.0.1. Tambahan ini juga draf mesin.
+
 ---
 
 ## Baca ini dulu — tiga hal
@@ -29,7 +31,7 @@ cocokkan ulang setiap klaim dengan commit yang diarsipkan.
 release delay, «bulb», «intervalometer», «timelapse», «geotag» dan «geotagging»
 tetap sebagai kata serapan. Merek, nama produk, dan singkatan tetap dalam bentuk
 aslinya: Bluetooth, GPS, CSV, AF, BULB, iPhone, iPad, Apple Watch, Dynamic Island,
-Digital Crown, Sony, Fujifilm, Canon, Nikon, Ricoh.
+Digital Crown, Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic, GoPro.
 
 **2. Nama menu kamera tidak diterjemahkan.** Bluetooth Rmt Ctrl, Location Info.
 Link, Store Location Info., Pairing Registration, Self-timer: 10 s/remote —
@@ -171,7 +173,7 @@ intervalometer,timelapse,bulb,pemicu,mirrorless,exif,geotagging,lokasi,fotografi
 
 **Campuran Inggris dan Indonesia, disengaja**: banyak fotografer Indonesia mencari
 dengan istilah Inggris («shutter», «mirrorless», «dslr»). **Tanpa nama merek** —
-Sony, Fujifilm, Canon, Nikon, dan Ricoh adalah merek dagang; di Deskripsi mereka
+Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic, dan GoPro adalah merek dagang; di Deskripsi mereka
 hanya disebut sebagai kompatibilitas. Kata dari nama dan subjudul tidak diulang.
 
 ---
@@ -182,7 +184,7 @@ Tempel blok ini apa adanya. Setiap paragraf sengaja satu baris panjang — App S
 Connect mempertahankan setiap baris baru.
 
 ```
-xGRC mengubah iPhone, iPad, dan Apple Watch Anda menjadi remote Bluetooth untuk kamera, sekaligus GPS-nya. xGRC berkomunikasi langsung dengan Bluetooth bawaan kamera Sony, Fujifilm, Canon, Nikon, dan Ricoh: tanpa dongle, tanpa Wi-Fi, tanpa menunggu aplikasi produsen.
+xGRC mengubah iPhone, iPad, dan Apple Watch Anda menjadi remote Bluetooth untuk kamera, sekaligus GPS-nya. xGRC berkomunikasi langsung dengan Bluetooth bawaan kamera Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic, dan GoPro: tanpa dongle, tanpa Wi-Fi, tanpa menunggu aplikasi produsen.
 
 SATU KETUKAN UNTUK FOKUS, DUA KETUKAN UNTUK MEMOTRET
 Rana bekerja sama di mana pun. Ketuk sekali untuk fokus, ketuk dua kali untuk memotret. Gunakan Tahan AF jika Anda ingin fokus terkunci sambil menunggu momen yang tepat.
@@ -216,14 +218,17 @@ BEKERJA DENGAN
 • Canon EOS dan PowerShot, dalam pemasangan Remote atau Smartphone
 • Nikon, dalam mode remote (ML-L7)
 • Ricoh GR III, GR IIIx, dan GR IV
+• Panasonic LUMIX dengan Bluetooth, seperti S5 dan S5II
+• GoPro HERO9 dan yang lebih baru, sebagai remote rana
+• RICOH THETA X dan A1, sebagai remote rana untuk foto 360°
 Kemampuan setiap kamera melalui Bluetooth berbeda-beda: fokus, bulb, dan geotagging tidak tersedia di setiap merek atau mode. Daftar lengkapnya ada di halaman GitHub proyek, yang ditautkan dari Tentang.
 
 PRIVAT SEJAK DIRANCANG
-Tanpa akun, tanpa analitik, tanpa iklan, tanpa server. Lokasi Anda hanya dikirim ke kamera Anda, melalui Bluetooth, dan ke jejak yang tetap tersimpan di perangkat Anda sampai Anda mengekspor atau menghapusnya. xGRC adalah open source dengan lisensi GPLv3.
+Tanpa akun, tanpa analitik, tanpa iklan, tanpa server. Lokasi Anda hanya dikirim ke kamera Anda, melalui Bluetooth, dan ke jejak yang tetap tersimpan di perangkat Anda sampai Anda mengekspor atau menghapusnya. xGRC adalah open source dengan lisensi Apache 2.0.
 
-xGRC tidak berafiliasi dengan Sony, Fujifilm, Canon, Nikon, atau Ricoh. Nama merek adalah merek dagang pemiliknya masing-masing.
+xGRC tidak berafiliasi dengan Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic, atau GoPro. Nama merek adalah merek dagang pemiliknya masing-masing.
 ```
-[3,436]
+[3.638]
 
 **Sengaja tidak disebut** (seperti versi Inggris): transkrip Bluetooth di dalam
 aplikasi, «Jaga kamera tetap aktif» (opsi geotagging Sony), dan tata letak bilah
@@ -235,15 +240,31 @@ uji di perangkat.
 
 ---
 
-## Yang Baru (4.000 karakter) — versi 1.0
-
-Yang Baru untuk versi pertama tidak tampil di halaman toko, tetapi App Store Connect
-tetap memintanya.
+## Yang Baru (4.000 karakter) — versi 1.0.2
 
 ```
-Rilis pertama xGRC: remote kamera Bluetooth dan geotagger GPS untuk iPhone, iPad, dan Apple Watch.
+• Timelapse GoPro mengikuti interval yang Anda atur
+• Penyambungan ulang lebih andal setelah Bluetooth dimatikan lalu dinyalakan
+• Pesan lebih jelas saat kamera perlu dipasangkan lagi
+• Rana di Layar Terkunci tetap tersedia saat menunggu GPS
+• Jejak GPS yang sedang direkam tidak bisa lagi terhapus tanpa sengaja
+• Lebih banyak teks diterjemahkan di Apple Watch, dan kedua frasa Siri di semua bahasa
+• xGRC kini berlisensi Apache 2.0
 ```
-[98]
+[433]
+
+---
+
+## Yang Baru (4.000 karakter) — versi 1.0.1
+
+```
+• Baru: Panasonic LUMIX, dengan rana, fokus, bulb berwaktu, dan geotagging
+• Baru: GoPro HERO9 dan yang lebih baru, sebagai remote rana
+• Baru: RICOH THETA X dan A1, sebagai remote rana untuk foto 360°
+• Pengaturan › Tentang kini menampilkan lisensi GPLv3
+• Tombol tutup yang lebih jelas di lembar Apple Watch
+```
+[309]
 
 ---
 

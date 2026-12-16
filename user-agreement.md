@@ -1,8 +1,8 @@
 # xGRC User Agreement
 
-*Last updated: 15 October 2026*
+*Last updated: 15 December 2026*
 
-> **Draft.** The bracketed fields must be filled in and the text should be checked by someone qualified before App Store submission. It is published at <https://xdqin.com/xGRC/user-agreement>.
+Published at <https://xdqin.com/xGRC/user-agreement>.
 
 This agreement is between you and the independent developer of xGRC ("we", "us"). By installing or using the xGRC app on iPhone, iPad or Apple Watch, you agree to it. If you do not agree, do not use the app.
 
@@ -14,7 +14,7 @@ xGRC controls supported cameras over Bluetooth Low Energy (focus, shutter, timed
 
 We grant you a personal, non-exclusive, non-transferable, revocable licence to use the app on Apple devices you own or control, as allowed by the App Store terms.
 
-The app's source code is published under the [GNU General Public License, version 3](https://www.gnu.org/licenses/gpl-3.0.html). Your rights to the source code come from that licence, and nothing in this agreement limits them. This agreement covers your use of the app as distributed.
+The app's source code is published under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0). Your rights to the source code come from that licence, and nothing in this agreement limits them. This agreement covers your use of the app as distributed.
 
 ## 3. Cameras and compatibility
 
@@ -65,7 +65,7 @@ You can end this agreement at any time by deleting the app. We may end it if you
 
 ## 9. Governing law
 
-This agreement is governed by the laws of [GOVERNING LAW JURISDICTION], without regard to its conflict-of-law rules, except where the law of your country of residence requires otherwise.
+This agreement is governed by the laws of the place where the developer resides, without regard to its conflict-of-law rules, except where the law of your country of residence requires otherwise.
 
 ## 10. Changes
 
@@ -73,4 +73,4 @@ We may update this agreement. The current version is always at the address above
 
 ## 11. Contact
 
-Questions about this agreement: [CONTACT EMAIL].
+Questions about this agreement can be sent through the contact page at <https://xdqin.com/contact/>.

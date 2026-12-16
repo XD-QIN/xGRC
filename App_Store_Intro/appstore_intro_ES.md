@@ -28,6 +28,8 @@ que releer cada afirmación contra el commit archivado, como dice el inglés.
 TestFlight se quedan en inglés**: están en
 [appstore_intro.md](appstore_intro.md) y se pegan tal cual.
 
+**Actualizado para 1.0.1** el 2026-11-05: la descripción ya nombra Panasonic LUMIX, GoPro HERO9 y posteriores y RICOH THETA X / A1, y las Novedades son las de 1.0.1. Estos añadidos también son un borrador hecho a máquina.
+
 ---
 
 ## Tabla de terminología — tomada de `es.json` y `es-419.json`
@@ -133,7 +135,7 @@ intervalómetro,timelapse,bulb,cámara,geoetiqueta,mirrorless,exif,ubicación,fo
 No repiten palabras del nombre ni del subtítulo (`xGRC`, `disparador`,
 `remoto`, `GPS`, `obturador`, `muñeca`), que Apple ya indexa. `cámara` sí va,
 porque el nombre en español no la lleva. **Sin marcas**: Sony, Fujifilm,
-Canon, Nikon y Ricoh solo aparecen en la descripción, como compatibilidad. La
+Canon, Nikon, Ricoh, Panasonic y GoPro solo aparecen en la descripción, como compatibilidad. La
 única diferencia es `mando` / `control`, cómo se busca un mando a distancia a
 cada lado del Atlántico.
 
@@ -146,7 +148,7 @@ Store Connect conserva cada salto de línea.
 
 **es (España)**
 ```
-xGRC convierte tu iPhone, iPad y Apple Watch en un disparador remoto Bluetooth para tu cámara, y en su GPS. Se comunica directamente con el Bluetooth integrado de las cámaras Sony, Fujifilm, Canon, Nikon y Ricoh: sin adaptador, sin Wi-Fi, sin esperar a la app del fabricante.
+xGRC convierte tu iPhone, iPad y Apple Watch en un disparador remoto Bluetooth para tu cámara, y en su GPS. Se comunica directamente con el Bluetooth integrado de las cámaras Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic y GoPro: sin adaptador, sin Wi-Fi, sin esperar a la app del fabricante.
 
 UN TOQUE ENFOCA, DOS DISPARAN
 El obturador funciona igual en todas partes. Toca una vez para enfocar y dos para disparar. Activa Mantener AF si quieres el enfoque bloqueado mientras esperas el momento.
@@ -180,18 +182,21 @@ COMPATIBLE CON
 • Canon EOS y PowerShot, con emparejamiento Remoto o Smartphone
 • Nikon, en modo remoto (ML-L7)
 • Ricoh GR III, GR IIIx y GR IV
+• Panasonic LUMIX con Bluetooth, como la S5 y la S5II
+• GoPro HERO9 y posteriores, como disparador remoto
+• RICOH THETA X y A1, como disparador remoto para fotos 360°
 Lo que cada cámara puede hacer por Bluetooth varía: el enfoque, el bulb y el geoetiquetado no están disponibles en todas las marcas ni en todos los modos. La lista completa está en la página de GitHub del proyecto, enlazada desde Acerca de.
 
 PRIVADA POR DISEÑO
-Sin cuenta, sin analíticas, sin anuncios, sin servidores. Tu ubicación solo va a tu cámara, por Bluetooth, y a rutas que se quedan en tu dispositivo hasta que las exportes o las elimines. xGRC es de código abierto, con licencia GPLv3.
+Sin cuenta, sin analíticas, sin anuncios, sin servidores. Tu ubicación solo va a tu cámara, por Bluetooth, y a rutas que se quedan en tu dispositivo hasta que las exportes o las elimines. xGRC es de código abierto, con licencia Apache 2.0.
 
-xGRC no está afiliada a Sony, Fujifilm, Canon, Nikon ni Ricoh. Las marcas pertenecen a sus respectivos titulares.
+xGRC no está afiliada a Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic ni GoPro. Las marcas pertenecen a sus respectivos titulares.
 ```
-[3.405]
+[3.603]
 
 **es-419 (Latinoamérica)**
 ```
-xGRC convierte tu iPhone, iPad y Apple Watch en un disparador remoto Bluetooth para tu cámara, y en su GPS. Se comunica directamente con el Bluetooth integrado de las cámaras Sony, Fujifilm, Canon, Nikon y Ricoh: sin adaptador, sin Wi-Fi, sin esperar a la app del fabricante.
+xGRC convierte tu iPhone, iPad y Apple Watch en un disparador remoto Bluetooth para tu cámara, y en su GPS. Se comunica directamente con el Bluetooth integrado de las cámaras Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic y GoPro: sin adaptador, sin Wi-Fi, sin esperar a la app del fabricante.
 
 UN TOQUE ENFOCA, DOS DISPARAN
 El obturador funciona igual en todas partes. Toca una vez para enfocar y dos para disparar. Activa Mantener AF si quieres el enfoque bloqueado mientras esperas el momento.
@@ -225,14 +230,17 @@ COMPATIBLE CON
 • Canon EOS y PowerShot, con emparejamiento Remoto o Smartphone
 • Nikon, en modo remoto (ML-L7)
 • Ricoh GR III, GR IIIx y GR IV
+• Panasonic LUMIX con Bluetooth, como la S5 y la S5II
+• GoPro HERO9 y posteriores, como disparador remoto
+• RICOH THETA X y A1, como disparador remoto para fotos 360°
 Lo que cada cámara puede hacer por Bluetooth varía: el enfoque, el bulb y el geoetiquetado no están disponibles en todas las marcas ni en todos los modos. La lista completa está en la página de GitHub del proyecto, enlazada desde Acerca de.
 
 PRIVADA POR DISEÑO
-Sin cuenta, sin analíticas, sin anuncios, sin servidores. Tu ubicación solo va a tu cámara, por Bluetooth, y a rutas que se quedan en tu dispositivo hasta que las exportes o las elimines. xGRC es de código abierto, con licencia GPLv3.
+Sin cuenta, sin analíticas, sin anuncios, sin servidores. Tu ubicación solo va a tu cámara, por Bluetooth, y a rutas que se quedan en tu dispositivo hasta que las exportes o las elimines. xGRC es de código abierto, con licencia Apache 2.0.
 
-xGRC no está afiliada a Sony, Fujifilm, Canon, Nikon ni Ricoh. Las marcas pertenecen a sus respectivos titulares.
+xGRC no está afiliada a Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic ni GoPro. Las marcas pertenecen a sus respectivos titulares.
 ```
-[3.426]
+[3.624]
 
 **Lo mismo que el inglés deja fuera, aquí también:** la transcripción
 Bluetooth de la app, Mantener la cámara activa y la barra lateral del iPad.
@@ -242,15 +250,57 @@ solo con resultados de dispositivos reales, y en todos los idiomas a la vez.
 
 ---
 
-## Novedades (4.000 caracteres) — versión 1.0
+## Novedades (4.000 caracteres) — versión 1.0.2
 
-**Las dos fichas, igual.** La primera versión no muestra las Novedades en la
-tienda, pero App Store Connect las pide.
+**es (España)**
+```
+• Los timelapses con GoPro respetan el intervalo elegido
+• Reconexión más fiable tras apagar y encender el Bluetooth
+• Aviso más claro cuando hay que emparejar la cámara de nuevo
+• El obturador de la pantalla bloqueada sigue disponible mientras se espera el GPS
+• La ruta GPS que se está grabando ya no se puede borrar por error
+• Más textos traducidos en el Apple Watch y las dos frases de Siri en todos los idiomas
+• xGRC ahora tiene licencia Apache 2.0
+```
+[455]
 
+**es-419 (Latinoamérica)**
 ```
-La primera versión de xGRC: disparador remoto Bluetooth y geoetiquetador GPS para iPhone, iPad y Apple Watch.
+• Los timelapses con GoPro respetan el intervalo elegido
+• Reconexión más confiable tras apagar y encender el Bluetooth
+• Aviso más claro cuando hay que emparejar la cámara de nuevo
+• El obturador de la pantalla bloqueada sigue disponible mientras se espera el GPS
+• La ruta GPS que se está grabando ya no se puede borrar por error
+• Más textos traducidos en el Apple Watch y las dos frases de Siri en todos los idiomas
+• xGRC ahora tiene licencia Apache 2.0
 ```
-[109]
+[458]
+
+---
+
+## Novedades (4.000 caracteres) — versión 1.0.1
+
+Solo cambia el nombre de Ajustes: *Ajustes* en España, *Configuración* en Latinoamérica, como en la app.
+
+**es (España)**
+```
+• Nuevo: Panasonic LUMIX, con obturador, enfoque, bulb temporizado y geoetiquetado
+• Nuevo: GoPro HERO9 y posteriores, como disparador remoto
+• Nuevo: RICOH THETA X y A1, como disparador remoto para fotos 360°
+• Ajustes › Acerca de ahora muestra la licencia GPLv3
+• Botón de cerrar más visible en las ventanas del Apple Watch
+```
+[325]
+
+**es-419 (Latinoamérica)**
+```
+• Nuevo: Panasonic LUMIX, con obturador, enfoque, bulb temporizado y geoetiquetado
+• Nuevo: GoPro HERO9 y posteriores, como disparador remoto
+• Nuevo: RICOH THETA X y A1, como disparador remoto para fotos 360°
+• Configuración › Acerca de ahora muestra la licencia GPLv3
+• Botón de cerrar más visible en las ventanas del Apple Watch
+```
+[331]
 
 ---
 

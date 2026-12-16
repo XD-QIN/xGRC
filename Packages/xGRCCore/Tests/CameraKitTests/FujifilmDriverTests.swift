@@ -141,7 +141,10 @@ struct FujifilmDriverTests {
         #expect(await iterator.next() == .locationRequested)
 
         try await driver.updateLocation(tokyoFix, time: goldenTime, zone: .current)
-        try await driver.updateLocation(tokyoFix, time: goldenTime.addingTimeInterval(0.5), zone: .current)
+        // Not newer: nothing goes out, and the driver says so instead of reporting a push.
+        await #expect(throws: CameraError.locationUnchanged) {
+            try await driver.updateLocation(tokyoFix, time: goldenTime.addingTimeInterval(0.5), zone: .current)
+        }
         try await driver.updateLocation(tokyoFix, time: goldenTime.addingTimeInterval(10), zone: .current)
         let packets = await camera.writes(to: Fujifilm.geotagPacket)
         #expect(packets.count == 2)

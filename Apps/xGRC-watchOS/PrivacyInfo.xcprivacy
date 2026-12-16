@@ -4,7 +4,9 @@
      user's own camera over Bluetooth, and Bluetooth transcripts stay in
      memory on the device (there is no export). Elapsed-time measurement
      (shot latency, timeouts, auto disconnect: ContinuousClock in the shared
-     code) uses the system boot time category. -->
+     code) uses the system boot time category. The language chosen in
+     Settings (AppLanguage) is kept in UserDefaults: the App Group's suite, so
+     the widgets read it too (1C8F.1), and the app's own (CA92.1). -->
 <plist version="1.0">
 <dict>
 	<key>NSPrivacyTracking</key>
@@ -21,6 +23,15 @@
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>35F9.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+				<string>1C8F.1</string>
 			</array>
 		</dict>
 	</array>

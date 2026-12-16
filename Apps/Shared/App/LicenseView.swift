@@ -1,13 +1,17 @@
 import DesignKit
 import SwiftUI
 
-/// Settings › About › License: the full GNU GPL v3, in English. A lazy stack
-/// of paragraphs, so the watch only lays out what is on screen.
+/// Settings › About › License: the full Apache License 2.0, then the NOTICE
+/// file, in English. A lazy stack of paragraphs, so the watch only lays out
+/// what is on screen.
 struct LicenseView: View {
+    /// The license, then the notices, as one list of paragraphs.
+    private var paragraphs: [String] { AboutInfo.licenseParagraphs + AboutInfo.noticeParagraphs }
+
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 10) {
-                ForEach(Array(AboutInfo.licenseParagraphs.enumerated()), id: \.offset) { _, paragraph in
+                ForEach(Array(paragraphs.enumerated()), id: \.offset) { _, paragraph in
                     Text(verbatim: paragraph)
                         .tallyText(.footnote)
                         .foregroundStyle(Tally.Palette.textPrimary)
@@ -15,7 +19,7 @@ struct LicenseView: View {
                 }
                 if AboutInfo.licenseParagraphs.isEmpty {
                     Link(destination: AboutInfo.licenseURL) {
-                        Text(verbatim: "gnu.org/licenses/gpl-3.0")
+                        Text(verbatim: "apache.org/licenses/LICENSE-2.0")
                     }
                 }
             }

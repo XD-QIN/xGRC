@@ -110,6 +110,10 @@ public enum GATTError: Error, Hashable, Sendable {
     /// The camera deleted our bond.
     case peerRemovedPairing
     case disconnected(LinkReason)
+    /// This device has no record of the peripheral: the saved identifier
+    /// came with a backup from another device, or the system forgot the
+    /// camera. Connecting again cannot help; the camera must be paired again.
+    case unknownPeripheral
     case timeout
     /// The driver asked for a characteristic the camera does not have.
     case characteristicNotFound(GATTCharacteristicID)

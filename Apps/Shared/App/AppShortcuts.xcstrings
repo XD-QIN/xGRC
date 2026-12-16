@@ -5,9 +5,11 @@
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Mit ${applicationName} fokussieren"
+            "values" : [
+              "Mit ${applicationName} fokussieren"
+            ]
           }
         },
         "en" : {
@@ -19,69 +21,91 @@
           }
         },
         "es" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Enfoca con ${applicationName}"
+            "values" : [
+              "Enfoca con ${applicationName}"
+            ]
           }
         },
         "es-419" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Enfoca con ${applicationName}"
+            "values" : [
+              "Enfoca con ${applicationName}"
+            ]
           }
         },
         "fr" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Faire la mise au point avec ${applicationName}"
+            "values" : [
+              "Faire la mise au point avec ${applicationName}"
+            ]
           }
         },
         "hi" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "${applicationName} से फ़ोकस करें"
+            "values" : [
+              "${applicationName} से फ़ोकस करें"
+            ]
           }
         },
         "id" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Fokus dengan ${applicationName}"
+            "values" : [
+              "Fokus dengan ${applicationName}"
+            ]
           }
         },
         "it" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Metti a fuoco con ${applicationName}"
+            "values" : [
+              "Metti a fuoco con ${applicationName}"
+            ]
           }
         },
         "ja" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "${applicationName}でフォーカス"
+            "values" : [
+              "${applicationName}でフォーカス"
+            ]
           }
         },
         "ko" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "${applicationName}에서 초점 맞추기"
+            "values" : [
+              "${applicationName}에서 초점 맞추기"
+            ]
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Focar com ${applicationName}"
+            "values" : [
+              "Focar com ${applicationName}"
+            ]
           }
         },
         "zh-Hans" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "用 ${applicationName} 对焦"
+            "values" : [
+              "用 ${applicationName} 对焦"
+            ]
           }
         },
         "zh-Hant" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "用 ${applicationName} 對焦"
+            "values" : [
+              "用 ${applicationName} 對焦"
+            ]
           }
         }
       }
@@ -90,9 +114,12 @@
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Mit ${applicationName} auslösen"
+            "values" : [
+              "Mit ${applicationName} auslösen",
+              "Mit ${applicationName} ein Foto aufnehmen"
+            ]
           }
         },
         "en" : {
@@ -105,69 +132,102 @@
           }
         },
         "es" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Dispara con ${applicationName}"
+            "values" : [
+              "Dispara con ${applicationName}",
+              "Haz una foto con ${applicationName}"
+            ]
           }
         },
         "es-419" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Dispara con ${applicationName}"
+            "values" : [
+              "Dispara con ${applicationName}",
+              "Toma una foto con ${applicationName}"
+            ]
           }
         },
         "fr" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Déclencher avec ${applicationName}"
+            "values" : [
+              "Déclencher avec ${applicationName}",
+              "Prendre une photo avec ${applicationName}"
+            ]
           }
         },
         "hi" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "${applicationName} से शूट करें"
+            "values" : [
+              "${applicationName} से शूट करें",
+              "${applicationName} से फ़ोटो लें"
+            ]
           }
         },
         "id" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Potret dengan ${applicationName}"
+            "values" : [
+              "Potret dengan ${applicationName}",
+              "Ambil foto dengan ${applicationName}"
+            ]
           }
         },
         "it" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Scatta con ${applicationName}"
+            "values" : [
+              "Scatta con ${applicationName}",
+              "Scatta una foto con ${applicationName}"
+            ]
           }
         },
         "ja" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "${applicationName}で撮影"
+            "values" : [
+              "${applicationName}で撮影",
+              "${applicationName}で写真を撮る"
+            ]
           }
         },
         "ko" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "${applicationName}에서 촬영"
+            "values" : [
+              "${applicationName}에서 촬영",
+              "${applicationName}에서 사진 찍기"
+            ]
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Disparar com ${applicationName}"
+            "values" : [
+              "Disparar com ${applicationName}",
+              "Tirar uma foto com ${applicationName}"
+            ]
           }
         },
         "zh-Hans" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "用 ${applicationName} 拍摄"
+            "values" : [
+              "用 ${applicationName} 拍摄",
+              "用 ${applicationName} 拍照"
+            ]
           }
         },
         "zh-Hant" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "用 ${applicationName} 拍攝"
+            "values" : [
+              "用 ${applicationName} 拍攝",
+              "用 ${applicationName} 拍照"
+            ]
           }
         }
       }
@@ -176,9 +236,11 @@
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Geotagging mit ${applicationName} starten"
+            "values" : [
+              "Geotagging mit ${applicationName} starten"
+            ]
           }
         },
         "en" : {
@@ -190,69 +252,91 @@
           }
         },
         "es" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Inicia el geoetiquetado con ${applicationName}"
+            "values" : [
+              "Inicia el geoetiquetado con ${applicationName}"
+            ]
           }
         },
         "es-419" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Inicia el geoetiquetado con ${applicationName}"
+            "values" : [
+              "Inicia el geoetiquetado con ${applicationName}"
+            ]
           }
         },
         "fr" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Lancer le géomarquage avec ${applicationName}"
+            "values" : [
+              "Lancer le géomarquage avec ${applicationName}"
+            ]
           }
         },
         "hi" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "${applicationName} से जियोटैगिंग शुरू करें"
+            "values" : [
+              "${applicationName} से जियोटैगिंग शुरू करें"
+            ]
           }
         },
         "id" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Mulai geotagging dengan ${applicationName}"
+            "values" : [
+              "Mulai geotagging dengan ${applicationName}"
+            ]
           }
         },
         "it" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Avvia il geotagging con ${applicationName}"
+            "values" : [
+              "Avvia il geotagging con ${applicationName}"
+            ]
           }
         },
         "ja" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "${applicationName}でジオタグ付けを開始"
+            "values" : [
+              "${applicationName}でジオタグ付けを開始"
+            ]
           }
         },
         "ko" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "${applicationName}에서 지오태깅 시작"
+            "values" : [
+              "${applicationName}에서 지오태깅 시작"
+            ]
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Iniciar geomarcação com ${applicationName}"
+            "values" : [
+              "Iniciar geomarcação com ${applicationName}"
+            ]
           }
         },
         "zh-Hans" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "用 ${applicationName} 开始地理标记"
+            "values" : [
+              "用 ${applicationName} 开始地理标记"
+            ]
           }
         },
         "zh-Hant" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "用 ${applicationName} 開始地理標記"
+            "values" : [
+              "用 ${applicationName} 開始地理標記"
+            ]
           }
         }
       }
@@ -261,9 +345,11 @@
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Geotagging mit ${applicationName} stoppen"
+            "values" : [
+              "Geotagging mit ${applicationName} stoppen"
+            ]
           }
         },
         "en" : {
@@ -275,146 +361,91 @@
           }
         },
         "es" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Detén el geoetiquetado con ${applicationName}"
+            "values" : [
+              "Detén el geoetiquetado con ${applicationName}"
+            ]
           }
         },
         "es-419" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Detén el geoetiquetado con ${applicationName}"
+            "values" : [
+              "Detén el geoetiquetado con ${applicationName}"
+            ]
           }
         },
         "fr" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Arrêter le géomarquage avec ${applicationName}"
+            "values" : [
+              "Arrêter le géomarquage avec ${applicationName}"
+            ]
           }
         },
         "hi" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "${applicationName} से जियोटैगिंग रोकें"
+            "values" : [
+              "${applicationName} से जियोटैगिंग रोकें"
+            ]
           }
         },
         "id" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Hentikan geotagging dengan ${applicationName}"
+            "values" : [
+              "Hentikan geotagging dengan ${applicationName}"
+            ]
           }
         },
         "it" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Interrompi il geotagging con ${applicationName}"
+            "values" : [
+              "Interrompi il geotagging con ${applicationName}"
+            ]
           }
         },
         "ja" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "${applicationName}でジオタグ付けを停止"
+            "values" : [
+              "${applicationName}でジオタグ付けを停止"
+            ]
           }
         },
         "ko" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "${applicationName}에서 지오태깅 중지"
+            "values" : [
+              "${applicationName}에서 지오태깅 중지"
+            ]
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "Parar geomarcação com ${applicationName}"
+            "values" : [
+              "Parar geomarcação com ${applicationName}"
+            ]
           }
         },
         "zh-Hans" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "用 ${applicationName} 停止地理标记"
+            "values" : [
+              "用 ${applicationName} 停止地理标记"
+            ]
           }
         },
         "zh-Hant" : {
-          "stringUnit" : {
+          "stringSet" : {
             "state" : "translated",
-            "value" : "用 ${applicationName} 停止地理標記"
-          }
-        }
-      }
-    },
-    "Take a photo with ${applicationName}" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mit ${applicationName} ein Foto aufnehmen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haz una foto con ${applicationName}"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toma una foto con ${applicationName}"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prendre une photo avec ${applicationName}"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} से फ़ोटो लें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ambil foto dengan ${applicationName}"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scatta una foto con ${applicationName}"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で写真を撮る"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 사진 찍기"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tirar uma foto com ${applicationName}"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用 ${applicationName} 拍照"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用 ${applicationName} 拍照"
+            "values" : [
+              "用 ${applicationName} 停止地理標記"
+            ]
           }
         }
       }

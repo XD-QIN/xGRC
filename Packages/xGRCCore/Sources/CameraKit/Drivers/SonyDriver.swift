@@ -273,7 +273,8 @@ public actor SonyDriver: CameraDriver {
             unlatch: [halfDown, closeDown, fullUp, halfUp],
             releaseAll: [fullUp, halfUp],
             minimumWriteGap: .zero,
-            unlatchToggles: true
+            unlatchToggles: true,
+            reportsReady: true
         )
     }()
 

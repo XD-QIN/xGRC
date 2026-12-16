@@ -202,9 +202,9 @@ struct ShutterSettings: View {
                 get: { model.settings.afHold },
                 set: { value in model.updateSettings { $0.afHold = value } }))
                 .tint(Tally.Palette.confirmed)
-            CrownRow(title: "Focus hold", value: "\(model.settings.focusGraceSeconds) s") {
+            CrownRow(title: "Focus hold", value: SettingText.duration(model.settings.focusGraceSeconds)) {
                 CrownChoice(title: "Focus hold", options: Array(1...10), current: model.settings.focusGraceSeconds,
-                            label: { "\($0) s" },
+                            label: SettingText.duration,
                             footnote: "How long a single tap keeps focus held.") { value in
                     model.updateSettings { $0.focusGraceSeconds = value }
                 }

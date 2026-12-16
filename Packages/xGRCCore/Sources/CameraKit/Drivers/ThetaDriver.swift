@@ -64,7 +64,10 @@ public actor ThetaDriver: CameraDriver {
 
     public static func matches(_ advertisement: Advertisement) -> CameraMatch? {
         let byService = advertisement.serviceUUIDs.contains(Theta.controlService)
-        guard byService || advertisement.localName.map(Theta.nameMatches) == true else { return nil }
+        // The name alone is a weak sign (any device named with eight digits),
+        // so it must at least be connectable, which beacons and tags are not.
+        let byName = advertisement.isConnectable && advertisement.localName.map(Theta.nameMatches) == true
+        guard byService || byName else { return nil }
         let name = advertisement.localName.map { "THETA \($0)" } ?? "RICOH THETA"
         return CameraMatch(driverID: descriptor.id, displayName: name, modelCode: nil, isPairable: true)
     }

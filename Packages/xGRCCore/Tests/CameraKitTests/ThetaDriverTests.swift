@@ -25,6 +25,10 @@ struct ThetaTests {
         for name in ["1400123", "140012345", "abc12345678", "THETA"] {
             #expect(ThetaDriver.matches(advertisement(name)) == nil, "\(name)")
         }
+        // A beacon or tag that happens to be named with eight digits cannot be connected to.
+        let beacon = Advertisement(peripheralID: UUID(), localName: "14001234", rssi: -50, manufacturerData: nil,
+                                   serviceUUIDs: [], isConnectable: false)
+        #expect(ThetaDriver.matches(beacon) == nil)
     }
 
     @Test("Connect puts the camera in still mode (remote only); a shot is one takePicture command")

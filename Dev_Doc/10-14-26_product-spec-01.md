@@ -42,7 +42,7 @@ These are settled and the rest of the document must agree with them.
 - Controlling several cameras at once (decision 1). furble's "Multi-Connect" is deliberately not carried over.
 - HealthKit, workouts, Fitness integration (decision 6).
 - Acting as a BLE **peripheral** (e.g. emulating a Bluetooth keyboard volume button to trigger a phone camera). Not needed for real cameras.
-- Olympus/OM System, Panasonic, Leica, Hasselblad, Sigma, GoPro, DJI, Pentax K-series. No verified public implementation exists for these (Pentax has only a specification); GoPro has an open BLE spec and could be added later.
+- Olympus/OM System, Leica, Hasselblad, Sigma, DJI, Pentax K-series. No verified public implementation exists for these (Pentax has only a specification). Panasonic LUMIX, GoPro and RICOH THETA were out of scope for 1.0 and were added in 1.0.1 (see the support matrix).
 - Cross-device sync of any kind in 1.0. A best-effort WatchConnectivity sync of camera *names* (never bonds or secrets) may come later as a separate optional module.
 
 ---
@@ -118,7 +118,7 @@ Third-party apps already do parts of this; they set user expectations and de-ris
 | Asdoos/SonyGpsApp, narumiruna/sony-geotag, whc2001/ILCE7M3ExternalGps, steven801212/sony-alpha-esp32-gps | Sony location-link implementations the protocol section is checked against. |
 | asteppke/ESP32-Canon-BLE-Remote, pklaus/canoremote, RReverser/eos-remote-web | Canon BR-E1 emulation. |
 
-Differentiators xGRC commits to: five brands behind one driver interface, acknowledged shooting with truthful counters, a watch app that needs no phone and geotags on its own, no subscription, and an in-app transcript of every packet for checking a camera's behaviour.
+Differentiators xGRC commits to: seven camera makers (nine drivers) behind one driver interface, acknowledged shooting with truthful counters, a watch app that needs no phone and geotags on its own, no subscription and no account. (The in-app transcript export planned here was removed on 2026-10-16; see Diagnostics above.)
 
 ---
 

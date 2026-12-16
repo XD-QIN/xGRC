@@ -50,8 +50,17 @@ enum SettingText {
         count == 1 ? String(localized: "1 push") : String(localized: "\(count) pushes")
     }
 
+    /// "5 s", "2 min" or "2 min 30 s", in the chosen language.
+    static func duration(_ seconds: Int) -> String {
+        switch seconds {
+        case ..<60: String(localized: "\(seconds) s")
+        case _ where seconds % 60 == 0: String(localized: "\(seconds / 60) min")
+        default: String(localized: "\(seconds / 60) min \(seconds % 60) s")
+        }
+    }
+
     static func delay(_ seconds: Int) -> String {
-        seconds == 0 ? String(localized: "Off") : "\(seconds) s"
+        seconds == 0 ? String(localized: "Off") : duration(seconds)
     }
 
     /// The longest bulb time, "99 min 59 s".
@@ -65,11 +74,6 @@ enum SettingText {
     }
 
     static func bulb(_ seconds: Int) -> String {
-        switch seconds {
-        case ...0: String(localized: "Off")
-        case ..<60: "\(seconds) s"
-        case _ where seconds % 60 == 0: String(localized: "\(seconds / 60) min")
-        default: String(localized: "\(seconds / 60) min \(seconds % 60) s")
-        }
+        seconds <= 0 ? String(localized: "Off") : duration(seconds)
     }
 }

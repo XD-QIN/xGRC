@@ -77,11 +77,12 @@ public enum ActivityEvent: Hashable, Sendable {
 /// status changes go out at once, counter and push changes at most every
 /// 10 s; alerts only on a countdown release and on failures, never per
 /// timelapse frame; always a `staleDate`, so the system greys the activity
-/// out if updates stop (the app was killed): a minute while geotagging,
-/// else the auto-disconnect time; a fresh activity before the 8-hour limit.
+/// out if updates stop (the app was killed): a minute while fixes are being
+/// tagged, else the auto-disconnect time; a fresh activity before the
+/// 8-hour limit.
 public struct ActivityPlanner: Sendable {
     public static let minimumInterval: TimeInterval = 10
-    /// Updates are expected every few seconds while geotagging.
+    /// Updates are expected every few seconds while fixes are being tagged.
     public static let staleAfter: TimeInterval = 60
     /// The system ends an activity at 8 h; it is replaced a little before.
     public static let restartAfter: TimeInterval = 8 * 3600 - 10 * 60
@@ -97,6 +98,10 @@ public struct ActivityPlanner: Sendable {
     public static func idleStaleAfter(autoDisconnectMinutes minutes: Int) -> TimeInterval {
         minutes > 0 ? TimeInterval(minutes) * 60 : longestActivity
     }
+
+    /// Settings › Send location: while tagging, an update follows every
+    /// push at the latest, so the activity stays fresh for two of them.
+    public var geotagInterval: TimeInterval = 5
 
     public private(set) var startedAt: Date?
     private var lastSent: ActivityState?
@@ -115,6 +120,15 @@ public struct ActivityPlanner: Sendable {
 
     public mutating func ended() {
         startedAt = nil
+        lastSent = nil
+        lastSentAt = nil
+        pending = nil
+    }
+
+    /// What is shown was replaced outside the planner (marked stale as the
+    /// app left the foreground): the next state offered goes out, even if it
+    /// equals the last one sent.
+    public mutating func forgetLastSent() {
         lastSent = nil
         lastSentAt = nil
         pending = nil
@@ -165,7 +179,12 @@ public struct ActivityPlanner: Sendable {
     }
 
     private func staleDate(for state: ActivityState, now: Date) -> Date {
-        if state.geotag != .off { return now.addingTimeInterval(Self.staleAfter) }
+        // Only while fixes flow. Waiting for a fix, paused, no fix and failed
+        // send nothing new, so the minute rule would dim the activity and
+        // hide its shutter although the remote still works.
+        if state.geotag == .tagging {
+            return now.addingTimeInterval(max(Self.staleAfter, 2 * geotagInterval + Self.minimumInterval))
+        }
         // A timelapse frame may be far apart; it blocks auto disconnect anyway.
         if state.timelapseRunning { return now.addingTimeInterval(Self.longestActivity) }
         let busyUntil = [state.countdownEnds, state.bulbEnds].compactMap { $0 }.max() ?? now

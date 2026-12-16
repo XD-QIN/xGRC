@@ -60,16 +60,33 @@ enum BrandText {
         #if os(watchOS)
         String(localized: "this watch")
         #else
-        String(localized: "this iPhone")
+        isPad ? String(localized: "this iPad") : String(localized: "this iPhone")
         #endif
     }
+
+    #if !os(watchOS)
+    /// The iPhone app also runs on iPad, where "this iPhone" would be wrong.
+    /// Read from the hardware model: `UIDevice` is main-actor only, and this
+    /// wording is also needed off the main actor.
+    private static let isPad: Bool = {
+        if let simulated = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] {
+            return simulated.hasPrefix("iPad")
+        }
+        var system = utsname()
+        uname(&system)
+        let machine = withUnsafeBytes(of: &system.machine) { raw in
+            String(decoding: raw.prefix(while: { $0 != 0 }), as: UTF8.self)
+        }
+        return machine.hasPrefix("iPad")
+    }()
+    #endif
 
     /// The pairing step where the user has to act, per brand.
     static func bonding(driverID: String) -> String {
         #if os(watchOS)
         let device = String(localized: "the watch")
         #else
-        let device = String(localized: "the iPhone")
+        let device = isPad ? String(localized: "the iPad") : String(localized: "the iPhone")
         #endif
         switch driverID {
         case FujifilmDriver.descriptor.id:
@@ -94,6 +111,8 @@ enum BrandText {
             String(localized: "Turn on Store Location Info. on the camera")
         case FujifilmDriver.descriptor.id?:
             String(localized: "Turn on Location sync in the camera's Bluetooth settings")
+        case LumixDriver.descriptor.id?:
+            String(localized: "Turn on Location Logging in the camera's Bluetooth menu")
         default:
             String(localized: "Turn on Location Info. Link on the camera")
         }

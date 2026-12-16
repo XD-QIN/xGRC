@@ -349,6 +349,9 @@ public actor GeoTagStreamer<C: Clock> where C.Duration == Duration {
             return true
         } catch CameraError.transport(.disconnected) {
             linkLost()
+        } catch CameraError.locationUnchanged {
+            // Nothing was sent and nothing failed: a pull-model camera's
+            // request stays open for the next fix.
         } catch CameraError.locationLinkOff {
             update {
                 $0.failedPushes += 1
@@ -411,6 +414,9 @@ public actor GeoTagStreamer<C: Clock> where C.Duration == Duration {
         running = false
         cancelTasks()
         await source.stop()
+        // Gives up the camera's location link too (Sony's lock), as `stop()`
+        // does, so the maker's app or another device can take it.
+        await driver.stopLocationLink()
         update { $0.status = .failed(failure) }
     }
 

@@ -1,5 +1,5 @@
 import Foundation
-import Persistence
+@testable import Persistence
 import Testing
 
 /// One bad saved field or record must not cost every setting or camera.
@@ -71,5 +71,21 @@ struct PersistenceTests {
         #expect(saved.count == 1)
         let backup = try String(contentsOf: directory.appendingPathComponent(try #require(saved.first)), encoding: .utf8)
         #expect(backup == "{ this is not json")
+    }
+
+    @Test("A first launch after an install forgets pairing keys an earlier install left in the Keychain")
+    func freshInstallForgetsOldSecrets() throws {
+        let secrets = InMemorySecretStore()
+        try secrets.set(Data([1]), for: "camera-old")
+        try secrets.set(Data([2]), for: "client-identity")
+        try Stores.forgetSecretsOfAnEarlierInstall(directory: directory, secrets: secrets)
+        #expect(try secrets.data(for: "camera-old") == nil)
+        #expect(try secrets.data(for: "client-identity") == nil)
+        #expect(FileManager.default.fileExists(atPath: directory.path))
+
+        // The folder is there now (as after any later launch, or a restored backup): keys stay.
+        try secrets.set(Data([3]), for: "camera-new")
+        try Stores.forgetSecretsOfAnEarlierInstall(directory: directory, secrets: secrets)
+        #expect(try secrets.data(for: "camera-new") == Data([3]))
     }
 }

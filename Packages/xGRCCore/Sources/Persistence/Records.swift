@@ -339,6 +339,19 @@ public struct Stores: Sendable {
         #else
         let secrets: any SecretStore = InMemorySecretStore()
         #endif
-        return Stores(directory: base.appendingPathComponent("xGRC", isDirectory: true), secrets: secrets)
+        let directory = base.appendingPathComponent("xGRC", isDirectory: true)
+        try? forgetSecretsOfAnEarlierInstall(directory: directory, secrets: secrets)
+        return Stores(directory: directory, secrets: secrets)
+    }
+
+    /// The system keeps an app's Keychain items when the app is deleted. With
+    /// no store folder yet, this is a first launch after an install: pairing
+    /// keys found now belong to an earlier install whose camera list is gone,
+    /// so they are deleted and the folder is created to mark the launch.
+    /// (A restored backup brings the folder with it and is left alone.)
+    static func forgetSecretsOfAnEarlierInstall(directory: URL, secrets: any SecretStore) throws {
+        guard !FileManager.default.fileExists(atPath: directory.path) else { return }
+        try secrets.removeAll()
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     }
 }

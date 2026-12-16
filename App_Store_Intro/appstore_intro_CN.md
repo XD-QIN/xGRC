@@ -16,6 +16,8 @@
 **审核备注、App 隐私问卷答案和 TestFlight 文字保持英文，不翻译**，见
 [appstore_intro.md](appstore_intro.md)。
 
+**已为 1.0.1 更新**（2026-11-05）：描述加入 Panasonic LUMIX、GoPro HERO9 及更新机型和 RICOH THETA X / A1，“新功能”改为 1.0.1 的内容。新增部分同样是机器初稿，简体、繁体都要审读。
+
 ---
 
 ## 先读这一段 — 四件会让文案出错的事
@@ -31,7 +33,7 @@
 **3. 相机菜单名保持英文。** `Bluetooth Rmt Ctrl`、`Location Info. Link`、
 `Pairing Registration`、`Store Location Info.`、`Self-timer: 10 s/remote` 等是相机自己的
 菜单标签；各厂商中文菜单的确切写法未经核对，App 与文案都保留英文原文。品牌名（Sony、
-Fujifilm、Canon、Nikon、Ricoh）同样不译。
+Fujifilm、Canon、Nikon、Ricoh、Panasonic、GoPro）同样不译。
 
 **4. 中国大陆上架需要 ICP 备案。** zh-Hans 本地化面向所有系统语言为简体中文的用户，不等于
 在中国大陆 App Store 上架；若发行地区包含中国大陆，Apple 要求提供 ICP 备案号。请在
@@ -158,7 +160,7 @@ xGRC - 相機遙控與地理標記
 ```
 [58]
 
-与英文一致：**不出现品牌名**（Sony、Fujifilm、Canon、Nikon、Ricoh 及其中文名），不重复名称
+与英文一致：**不出现品牌名**（Sony、Fujifilm、Canon、Nikon、Ricoh、Panasonic、GoPro 及其中文名），不重复名称
 与副标题里的词。`快门线`（英文的 trigger）和 `延迟快门`（英文的 release）虽含「快门」，但
 是独立的搜索词。`单反／單眼` 对应英文的 dslr，`无反`、`微单` 对应 mirrorless。中文按字计，
 两份都还有余量。
@@ -172,7 +174,7 @@ xGRC - 相機遙控與地理標記
 
 **简体 zh-Hans**
 ```
-xGRC 把你的 iPhone、iPad 和 Apple Watch 变成相机的蓝牙遥控器，也变成它的 GPS。它直接连接 Sony、Fujifilm、Canon、Nikon 和 Ricoh 相机内置的蓝牙：不需要外接配件，不需要 Wi-Fi，也不必等待厂商 App。
+xGRC 把你的 iPhone、iPad 和 Apple Watch 变成相机的蓝牙遥控器，也变成它的 GPS。它直接连接 Sony、Fujifilm、Canon、Nikon、Ricoh、Panasonic 和 GoPro 相机内置的蓝牙：不需要外接配件，不需要 Wi-Fi，也不必等待厂商 App。
 
 轻点一下对焦，轻点两下拍摄
 快门在哪里都一样用：轻点一下对焦，轻点两下拍摄。想在等待时机时锁定对焦，就打开 AF 保持。
@@ -206,18 +208,21 @@ xGRC 把设备的位置和时间发送给相机，相机将它们写入拍摄的
 • Canon EOS 与 PowerShot，遥控或智能手机配对方式
 • Nikon，遥控（ML-L7）模式
 • Ricoh GR III、GR IIIx 与 GR IV
+• 带蓝牙的 Panasonic LUMIX，如 S5 与 S5II
+• GoPro HERO9 及更新机型，作为遥控快门
+• RICOH THETA X 与 A1，作为 360° 照片的遥控快门
 每台相机通过蓝牙能做的事各不相同：对焦、B 门和地理标记并非所有品牌或模式都支持。完整列表见项目的 GitHub 页面，可从“关于”打开。
 
 隐私从设计开始
-没有账号，没有分析，没有广告，没有服务器。你的位置只通过蓝牙发送到你的相机，以及保存在你设备上的轨迹中，直到你导出或删除它们。xGRC 以 GPLv3 许可证开源。
+没有账号，没有分析，没有广告，没有服务器。你的位置只通过蓝牙发送到你的相机，以及保存在你设备上的轨迹中，直到你导出或删除它们。xGRC 以 Apache 2.0 许可证开源。
 
-xGRC 与 Sony、Fujifilm、Canon、Nikon 和 Ricoh 均无关联。品牌名称是其各自所有者的商标。
+xGRC 与 Sony、Fujifilm、Canon、Nikon、Ricoh、Panasonic 和 GoPro 均无关联。品牌名称是其各自所有者的商标。
 ```
-[1,351]
+[1,477]
 
 **繁體 zh-Hant**
 ```
-xGRC 把你的 iPhone、iPad 和 Apple Watch 變成相機的藍牙遙控器，也變成它的 GPS。它直接連線 Sony、Fujifilm、Canon、Nikon 和 Ricoh 相機內建的藍牙：不需要外接配件，不需要 Wi-Fi，也不必等待原廠 App。
+xGRC 把你的 iPhone、iPad 和 Apple Watch 變成相機的藍牙遙控器，也變成它的 GPS。它直接連線 Sony、Fujifilm、Canon、Nikon、Ricoh、Panasonic 和 GoPro 相機內建的藍牙：不需要外接配件，不需要 Wi-Fi，也不必等待原廠 App。
 
 輕點一下對焦，輕點兩下拍攝
 快門在哪裡都一樣用：輕點一下對焦，輕點兩下拍攝。想在等待時機時鎖定對焦，就開啟 AF 保持。
@@ -251,14 +256,17 @@ xGRC 把裝置的位置和時間傳送給相機，相機將它們寫入拍攝的
 • Canon EOS 與 PowerShot，遙控或智慧型手機配對方式
 • Nikon，遙控（ML-L7）模式
 • Ricoh GR III、GR IIIx 與 GR IV
+• 具備藍牙的 Panasonic LUMIX，如 S5 與 S5II
+• GoPro HERO9 及更新機型，作為遙控快門
+• RICOH THETA X 與 A1，作為 360° 照片的遙控快門
 每台相機透過藍牙能做的事各不相同：對焦、B 快門和地理標記並非所有品牌或模式都支援。完整列表見專案的 GitHub 頁面，可從「關於」開啟。
 
 隱私從設計開始
-沒有帳號，沒有分析，沒有廣告，沒有伺服器。你的位置只透過藍牙傳送到你的相機，以及保存在你裝置上的軌跡中，直到你匯出或刪除它們。xGRC 以 GPLv3 授權條款開放原始碼。
+沒有帳號，沒有分析，沒有廣告，沒有伺服器。你的位置只透過藍牙傳送到你的相機，以及保存在你裝置上的軌跡中，直到你匯出或刪除它們。xGRC 以 Apache 2.0 授權條款開放原始碼。
 
-xGRC 與 Sony、Fujifilm、Canon、Nikon 和 Ricoh 均無關聯。品牌名稱是其各自所有者的商標。
+xGRC 與 Sony、Fujifilm、Canon、Nikon、Ricoh、Panasonic 和 GoPro 均無關聯。品牌名稱是其各自所有者的商標。
 ```
-[1,365]
+[1,492]
 
 与英文一样，**有意未写进描述**：App 内的蓝牙记录（诊断工具）、“保持相机唤醒”（Sony 地理
 标记的选项）以及 iPad 的侧边栏布局。**每一条品牌说明都比“支持”更窄**：「支持的相机」一节
@@ -266,21 +274,55 @@ xGRC 與 Sony、Fujifilm、Canon、Nikon 和 Ricoh 均無關聯。品牌名稱�
 
 ---
 
-## 新功能 (4,000 字) — 版本 1.0
-
-首个版本的「新功能」不会显示在商店页面上，但 App Store Connect 仍要求填写。
+## 新功能 (4,000 字) — 版本 1.0.2
 
 **简体 zh-Hans**
 ```
-xGRC 首个版本：适用于 iPhone、iPad 和 Apple Watch 的蓝牙相机遥控器与 GPS 地理标记工具。
+• GoPro 延时摄影按设定的间隔拍摄
+• 关闭再打开蓝牙后，重新连接更可靠
+• 相机需要重新配对时，提示更清楚
+• 等待 GPS 定位时，锁定屏幕上的快门仍可使用
+• 正在记录的 GPS 轨迹不会再被误删
+• Apple Watch 上更多文字已翻译，两条 Siri 短语支持所有语言
+• xGRC 现采用 Apache 2.0 许可证
 ```
-[61]
+[170]
 
 **繁體 zh-Hant**
 ```
-xGRC 首個版本：適用於 iPhone、iPad 和 Apple Watch 的藍牙相機遙控器與 GPS 地理標記工具。
+• GoPro 縮時攝影依設定的間隔拍攝
+• 關閉再開啟藍牙後，重新連線更可靠
+• 相機需要重新配對時，提示更清楚
+• 等待 GPS 定位時，鎖定畫面上的快門仍可使用
+• 正在記錄的 GPS 軌跡不會再被誤刪
+• Apple Watch 上更多文字已翻譯，兩句 Siri 語句支援所有語言
+• xGRC 現採用 Apache 2.0 授權條款
 ```
-[61]
+[171]
+
+---
+
+## 新功能 (4,000 字) — 版本 1.0.1
+
+**简体 zh-Hans**
+```
+• 支持 Panasonic LUMIX（快门、对焦、定时 B 门和地理标记）
+• 支持 GoPro HERO9 及更新机型作为遥控快门
+• 支持 RICOH THETA X 与 A1 作为 360° 照片的遥控快门
+• “设置 › 关于”现可查看 GPLv3 许可证
+• Apple Watch 弹出页面的关闭按钮更清晰
+```
+[161]
+
+**繁體 zh-Hant**
+```
+• 支援 Panasonic LUMIX（快門、對焦、定時 B 快門和地理標記）
+• 支援 GoPro HERO9 及更新機型作為遙控快門
+• 支援 RICOH THETA X 與 A1 作為 360° 照片的遙控快門
+• 「設定 › 關於」現可查看 GPLv3 授權條款
+• Apple Watch 彈出頁面的關閉按鈕更清晰
+```
+[163]
 
 ---
 

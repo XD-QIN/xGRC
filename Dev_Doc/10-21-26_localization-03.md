@@ -27,6 +27,9 @@ Every translation is a machine draft until a native speaker has read it.
 - **System-drawn text** (the Bluetooth and Location permission prompts, Siri
   phrases) follows `AppleLanguages`, which is set at the same time and takes
   effect the next time xGRC starts. The footer under the list says so.
+  xGRC writes `AppleLanguages` at every launch, so the language chosen in the
+  app wins over a per-app language set in the system Settings. That is the
+  design: the app's own picker is the one place to choose.
 
 ## Where the strings are
 

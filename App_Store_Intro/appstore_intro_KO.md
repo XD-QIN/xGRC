@@ -19,6 +19,8 @@ iPhone·iPad 앱과 단독으로 실행되는 Apple Watch 앱이 같은 App Stor
 **영어 그대로 두는 것:** 심사 메모(App Review Information → Notes), App Privacy 답변,
 TestFlight 문구는 번역하지 않습니다. 원문은 [appstore_intro.md](appstore_intro.md)를 참고하세요.
 
+**1.0.1용으로 업데이트**(2026-11-05): 설명에 Panasonic LUMIX, GoPro HERO9 이상, RICOH THETA X / A1을 추가하고 '새로운 기능'을 1.0.1 내용으로 바꿨습니다. 추가한 부분도 기계 번역 기반 초안입니다.
+
 ---
 
 ## 용어 대조표 — 앱 자체의 한국어 문자열(`ko.json`)에서
@@ -119,7 +121,7 @@ iPhone, iPad, Apple Watch로 카메라 셔터를 누르세요. 시간 지정 벌
 [68]
 
 이름과 부제목의 단어(카메라, 리모컨, 지오태그, 셔터, GPS, 손목)는 넣지 않았습니다.
-**브랜드 이름은 넣지 않습니다**(Sony, Fujifilm, Canon, Nikon, Ricoh와 그 한국어 표기).
+**브랜드 이름은 넣지 않습니다**(Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic, GoPro와 그 한국어 표기).
 키워드 칸의 상표는 흔한 리젝트 사유입니다. 설명에서는 호환성으로 이름을 밝히며, 이는
 허용됩니다.
 
@@ -132,7 +134,7 @@ App Store Connect는 줄바꿈을 모두 그대로 보존하므로, 손으로 �
 문장이 중간에 끊겨 보입니다. 제목 앞의 ■는 영어판의 대문자 제목에 해당합니다.
 
 ```
-xGRC는 iPhone, iPad, Apple Watch를 카메라용 Bluetooth 리모컨으로, 그리고 카메라의 GPS로 만들어 줍니다. Sony, Fujifilm, Canon, Nikon, Ricoh 카메라에 내장된 Bluetooth와 직접 통신하므로, 동글도, Wi-Fi도, 제조사 앱을 기다릴 필요도 없습니다.
+xGRC는 iPhone, iPad, Apple Watch를 카메라용 Bluetooth 리모컨으로, 그리고 카메라의 GPS로 만들어 줍니다. Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic, GoPro 카메라에 내장된 Bluetooth와 직접 통신하므로, 동글도, Wi-Fi도, 제조사 앱을 기다릴 필요도 없습니다.
 
 ■ 한 번 탭하면 초점, 두 번 탭하면 촬영
 셔터는 어디서나 똑같이 작동합니다. 한 번 탭하면 초점을 맞추고, 두 번 탭하면 촬영합니다. 순간을 기다리는 동안 초점을 고정해 두고 싶다면 AF 유지를 사용하세요.
@@ -166,14 +168,17 @@ xGRC는 기기의 위치와 시각을 카메라로 보내고, 카메라는 촬�
 • Canon EOS 및 PowerShot: 리모컨 또는 스마트폰 페어링
 • Nikon: 리모컨(ML-L7) 모드
 • Ricoh GR III, GR IIIx, GR IV
+• Bluetooth를 지원하는 Panasonic LUMIX(S5, S5II 등)
+• GoPro HERO9 이상: 리모컨 셔터로
+• RICOH THETA X, A1: 360° 사진용 리모컨 셔터로
 Bluetooth로 할 수 있는 일은 카메라마다 다릅니다. 초점, 벌브, 지오태깅을 모든 브랜드나 모드에서 쓸 수 있는 것은 아닙니다. 전체 목록은 '정보'에서 연결되는 프로젝트의 GitHub 페이지에 있습니다.
 
 ■ 처음부터 개인정보를 지키도록 설계
-계정도, 분석도, 광고도, 서버도 없습니다. 위치는 Bluetooth를 통해 사용자의 카메라로만, 그리고 내보내거나 삭제할 때까지 기기에 남는 트랙으로만 갑니다. xGRC는 GPLv3 라이선스의 오픈 소스입니다.
+계정도, 분석도, 광고도, 서버도 없습니다. 위치는 Bluetooth를 통해 사용자의 카메라로만, 그리고 내보내거나 삭제할 때까지 기기에 남는 트랙으로만 갑니다. xGRC는 Apache 2.0 라이선스의 오픈 소스입니다.
 
-xGRC는 Sony, Fujifilm, Canon, Nikon, Ricoh와 제휴 관계가 없습니다. 브랜드 이름은 각 소유자의 상표입니다.
+xGRC는 Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic, GoPro와 제휴 관계가 없습니다. 브랜드 이름은 각 소유자의 상표입니다.
 ```
-[1,949]
+[2,090]
 
 영어판과 같이 앱 안의 Bluetooth 기록, '카메라 깨어 있게 유지'(Sony 지오태깅 옵션), iPad의
 사이드바 레이아웃은 일부러 쓰지 않았습니다. **호환 카메라의 각 줄은 '지원'보다 좁게
@@ -182,14 +187,31 @@ xGRC는 Sony, Fujifilm, Canon, Nikon, Ricoh와 제휴 관계가 없습니다. �
 
 ---
 
-## 새로운 기능 (4,000자) — 버전 1.0
-
-첫 버전의 '새로운 기능'은 스토어에 표시되지 않지만, App Store Connect에서는 입력을 요구합니다.
+## 새로운 기능 (4,000자) — 버전 1.0.2
 
 ```
-xGRC의 첫 번째 릴리스입니다. iPhone, iPad, Apple Watch를 위한 Bluetooth 카메라 리모컨이자 GPS 지오태거입니다.
+• GoPro 타임랩스가 설정한 간격대로 촬영됩니다
+• Bluetooth를 껐다 켠 뒤의 재연결이 더 안정적입니다
+• 카메라를 다시 페어링해야 할 때 더 분명하게 안내합니다
+• GPS 위치를 기다리는 동안에도 잠금 화면 셔터를 쓸 수 있습니다
+• 기록 중인 GPS 트랙이 실수로 삭제되지 않습니다
+• Apple Watch 번역 추가, 두 가지 Siri 문구를 모든 언어에서 지원
+• 라이선스를 Apache 2.0으로 변경
 ```
-[81]
+[235]
+
+---
+
+## 새로운 기능 (4,000자) — 버전 1.0.1
+
+```
+• Panasonic LUMIX 지원(셔터, 초점, 시간 지정 벌브, 지오태깅)
+• GoPro HERO9 이상을 리모컨 셔터로 지원
+• RICOH THETA X, A1을 360° 사진용 리모컨 셔터로 지원
+• 설정 › 정보에서 GPLv3 라이선스 표시
+• Apple Watch 시트의 닫기 버튼을 더 잘 보이게 개선
+```
+[176]
 
 ---
 

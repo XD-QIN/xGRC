@@ -32,7 +32,7 @@ struct SessionView: View {
                 .tag(Page.settings)
         }
         .tabViewStyle(.verticalPage)
-        .navigationTitle(model.session.camera?.name ?? "Camera")
+        .navigationTitle(model.session.camera?.name ?? String(localized: "Camera"))
         .navigationBarTitleDisplayMode(.inline)
         // End session in the corner of every page, not only at the end of Settings.
         .toolbar {

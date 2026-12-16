@@ -44,6 +44,21 @@ struct ActivityPlannerTests {
         #expect(ActivityPlanner.idleStaleAfter(autoDisconnectMinutes: 0) == 8 * 3600)
     }
 
+    @Test("Geotagging without fixes (waiting, paused, no fix, failed) does not go stale after a minute")
+    func staleOnlyWhileTagging() {
+        var planner = ActivityPlanner()
+        planner.idleStaleAfter = ActivityPlanner.idleStaleAfter(autoDisconnectMinutes: 15)
+        var at = t0
+        for geotag in [TileState.Geotag.waiting, .paused, .noFix, .failed] {
+            #expect(planner.offer(state(geotag: geotag), now: at)?.staleDate == at.addingTimeInterval(15 * 60),
+                    "\(geotag)")
+            at = at.addingTimeInterval(1)
+        }
+        // A long Send location interval: fresh for two pushes, not for less than one.
+        planner.geotagInterval = 60
+        #expect(planner.offer(state(), now: at)?.staleDate == at.addingTimeInterval(130))
+    }
+
     @Test("A state back to what is shown drops the throttled one")
     func throttledThenBack() {
         var planner = ActivityPlanner()

@@ -139,7 +139,9 @@ struct SettingsView: View {
                 guard let camera = model.session.camera else { return }
                 Task { await model.forget(camera) }
             }
-            Button("Open Bluetooth settings") {
+            // iOS offers no link to its Bluetooth page: this opens Settings at
+            // xGRC, one step back from Bluetooth, and says only that.
+            Button("Open Settings") {
                 if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
             }
         } message: {

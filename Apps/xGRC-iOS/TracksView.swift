@@ -30,11 +30,17 @@ struct TrackListView: View {
                 .contextMenu {
                     ShareLink(item: track.url) { Label("Export CSV", systemImage: "square.and.arrow.up") }
                 }
+                // Deleting the track being recorded would silently stop
+                // recording for the rest of the session.
+                .deleteDisabled(track == recording)
             }
             .onDelete { offsets in
-                let doomed = offsets.map { tracks[$0] }
+                let doomed = offsets.map { tracks[$0] }.filter { $0 != recording }
                 Task {
-                    for track in doomed { try? await model.coordinator.stores.tracks.delete(track) }
+                    for track in doomed {
+                        try? await model.coordinator.stores.tracks.delete(track)
+                        TrackSummaryCache.forget(track)
+                    }
                     await reload()
                 }
             }
@@ -83,7 +89,10 @@ private struct TrackRow: View {
             .tallyText(.footnote)
         }
         .frame(minHeight: Tally.Target.minimum)
-        .task(id: track) { summary = TrackSummary(await model.coordinator.stores.tracks.rows(of: track)) }
+        .task(id: track) {
+            summary = await TrackSummaryCache.summary(of: track, isRecording: isRecording,
+                                                      in: model.coordinator.stores.tracks)
+        }
     }
 }
 

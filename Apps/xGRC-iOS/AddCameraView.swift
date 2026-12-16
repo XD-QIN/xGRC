@@ -95,7 +95,7 @@ private struct FoundCameraRow: View {
 
     private var status: String {
         if connectedElsewhere {
-            return String(localized: "Already connected to this iPhone. The maker's app may hold the camera's lock while it runs.")
+            return String(localized: "Already connected to \(BrandText.thisDevice). The maker's app may hold the camera's lock while it runs.")
         }
         return camera.match.isPairable ? String(localized: "Ready to pair") : String(localized: "Not in pairing mode")
     }

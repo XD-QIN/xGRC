@@ -195,8 +195,8 @@ public actor LumixDriver: CameraDriver {
     }
 
     /// Ready subscriptions, `MEI0`, our name, the wait for both ready
-    /// notifications, then the clock. A shortened sequence (`MEI0` straight
-    /// to GPS) made an S5 drop the link.
+    /// notifications (geotag sessions only), then the clock. A shortened
+    /// sequence (`MEI0` straight to GPS) made an S5 drop the link.
     private func connect(_ client: ClientIdentity, window: Duration) async throws {
         locationReady = false
         clockReady = false
@@ -204,17 +204,28 @@ public actor LumixDriver: CameraDriver {
                                  Lumix.clockService],
                                 required: [Lumix.sessionInit, Lumix.deviceName]
                                     + (usesRemote ? [Lumix.control] : [Lumix.location]))
+        // A ready notification that was never subscribed cannot arrive.
+        var awaited: Set<GATTCharacteristicID> = []
         for chr in [Lumix.locationReady, Lumix.clockReady] {
             guard await link.has(chr) else { continue }
-            try? await link.subscribe(chr, handler: { [weak self] value in
-                await self?.ready(chr, value)
-            })
+            do {
+                try await link.subscribe(chr, handler: { [weak self] value in
+                    await self?.ready(chr, value)
+                })
+                awaited.insert(chr)
+            } catch {}
         }
         try await link.write(Lumix.mei0, to: Lumix.sessionInit, timeout: window)
         try await link.write(Data(client.name.utf8), to: Lumix.deviceName)
-        let deadline = ContinuousClock.now.advanced(by: readyWindow)
-        while !(locationReady && clockReady), ContinuousClock.now < deadline {
-            try await Task.sleep(for: .milliseconds(100))
+        // The ready notifications gate the clock and GPS writes, so only a
+        // session that geotags waits for them, and only for those it can get.
+        if usesGeotag {
+            let deadline = ContinuousClock.now.advanced(by: readyWindow)
+            while (awaited.contains(Lumix.locationReady) && !locationReady)
+                    || (awaited.contains(Lumix.clockReady) && !clockReady),
+                  ContinuousClock.now < deadline {
+                try await Task.sleep(for: .milliseconds(100))
+            }
         }
         if usesGeotag, await link.has(Lumix.clock) {
             try? await syncClock(Date(), zone: .current)

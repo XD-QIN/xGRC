@@ -36,6 +36,9 @@ struct IntervalometerSheet: View {
                 Text("Above 1 s the shutter runs as bulb; set the camera to BULB. Release delay does not apply.")
                     .tallyText(.footnote)
                     .foregroundStyle(Tally.Palette.textTertiary)
+                Text("Keep xGRC open while a timelapse runs. Frames stop when you leave the app, unless geotagging keeps it running.")
+                    .tallyText(.footnote)
+                    .foregroundStyle(Tally.Palette.textTertiary)
                 Button("Start") {
                     model.startIntervalometer(plan)
                     dismiss()
@@ -75,9 +78,7 @@ struct IntervalometerSheet: View {
     }
 
     private func seconds(_ value: Double) -> String {
-        let whole = Int(value.rounded())
-        if whole < 60 { return "\(whole) s" }
-        return whole % 60 == 0 ? "\(whole / 60) min" : "\(whole / 60) min \(whole % 60) s"
+        SettingText.duration(Int(value.rounded()))
     }
 }
 
@@ -93,7 +94,7 @@ struct IntervalometerStatus: View {
                 .foregroundStyle(run.state == .paused ? Tally.Palette.pending : Tally.Palette.textSecondary)
             Text(frameText(run))
                 .tallyText(.readoutL)
-                .accessibilityLabel(frameText(run).replacingOccurrences(of: "/", with: "of"))
+                .accessibilityLabel(frameLabel(run))
             if case .waiting(let until) = run.state {
                 Text(until, style: .timer)
                     .tallyText(.readoutS)
@@ -115,6 +116,12 @@ struct IntervalometerStatus: View {
             Button("Stop", role: .destructive) { model.stopIntervalometer() }
                 .buttonStyle(.tally(.destructive, size: .small, fullWidth: true))
         }
+    }
+
+    /// VoiceOver: "Frame 3 of 10", not "3/10".
+    private func frameLabel(_ run: IntervalometerSnapshot) -> String {
+        if let total = run.plan?.frames { return String(localized: "Frame \(run.frame) of \(total)") }
+        return "\(run.frame)"
     }
 
     private func frameText(_ run: IntervalometerSnapshot) -> String {

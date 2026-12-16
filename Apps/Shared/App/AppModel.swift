@@ -135,6 +135,11 @@ final class AppModel {
         switch phase {
         case .background:
             send(.sceneInactive)
+            #if os(iOS)
+            // Without a geotag session nothing keeps the app running in the
+            // background, so a timelapse stops firing until xGRC is open again.
+            if intervalometer.isRunning, !geotag.isActive { liveActivity.markStale() }
+            #endif
         case .active:
             Task { await coordinator.sceneBecameActive() }
             // A Live Activity can only be requested from the foreground.
@@ -273,6 +278,7 @@ final class AppModel {
                                   timelapseRunning: intervalometer.isRunning, mode: mode,
                                   backgroundShooting: backgroundShooting)
         liveActivity.idleStaleAfter = ActivityPlanner.idleStaleAfter(autoDisconnectMinutes: settings.autoDisconnectMinutes)
+        liveActivity.geotagInterval = TimeInterval(settings.geotagIntervalSeconds)
         liveActivity.update(state, event: event, enabled: settings.liveActivity, appActive: isSceneActive)
         #endif
     }
@@ -829,6 +835,8 @@ final class AppModel {
             String(localized: "Bulb time is set. Open xGRC to take a bulb shot.")
         case GATTError.timeout, CameraError.transport(.timeout), ShotError.transport(.timeout):
             String(localized: "The camera did not answer in time")
+        case GATTError.unknownPeripheral, CameraError.transport(.unknownPeripheral), ShotError.transport(.unknownPeripheral):
+            String(localized: "This device has no pairing for this camera. Forget the camera and pair it again.")
         case ShotError.transport(.disconnected), CameraError.transport(.disconnected), GATTError.disconnected:
             String(localized: "The camera disconnected")
         case GATTError.insufficientAuthentication, GATTError.peerRemovedPairing,

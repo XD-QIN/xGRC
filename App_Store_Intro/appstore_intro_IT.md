@@ -22,6 +22,8 @@ ancora riletto**. Non incollarlo in App Store Connect prima di quella revisione
 (tono, refusi, termini fotografici), e dopo la revisione rimisurare ogni campo.
 Vedi «Da confermare» in fondo.
 
+**Aggiornato per la 1.0.1** il 2026-11-05: la descrizione ora nomina anche Panasonic LUMIX, GoPro HERO9 e successive e RICOH THETA X / A1, e le Novità sono quelle della 1.0.1. Anche queste aggiunte sono una bozza automatica.
+
 ---
 
 ## Leggi prima questo — quattro cose che fanno uscire male questo testo
@@ -169,7 +171,7 @@ fotocamera,intervallometro,timelapse,posa,esposizione,mirrorless,exif,geolocaliz
 
 **Controllate contro nome e sottotitolo**: nessuna ripete `xgrc`,
 `telecomando`, `geotag`, `scatto`, `gps` o `polso`. **Nessun marchio** (Sony,
-Fujifilm, Canon, Nikon, Ricoh): motivo frequente di rifiuto; la descrizione li
+Fujifilm, Canon, Nikon, Ricoh, Panasonic, GoPro): motivo frequente di rifiuto; la descrizione li
 nomina solo come compatibilità.
 
 ---
@@ -180,7 +182,7 @@ Incollare l'intero blocco. I paragrafi stanno di proposito su una sola riga: App
 Store Connect conserva ogni a capo.
 
 ```
-xGRC trasforma iPhone, iPad e Apple Watch in un telecomando Bluetooth per la tua fotocamera, e nel suo GPS. Parla direttamente con il Bluetooth integrato nelle fotocamere Sony, Fujifilm, Canon, Nikon e Ricoh: niente dongle, niente Wi-Fi, nessuna app del produttore da aspettare.
+xGRC trasforma iPhone, iPad e Apple Watch in un telecomando Bluetooth per la tua fotocamera, e nel suo GPS. Parla direttamente con il Bluetooth integrato nelle fotocamere Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic e GoPro: niente dongle, niente Wi-Fi, nessuna app del produttore da aspettare.
 
 UN TOCCO METTE A FUOCO, DUE TOCCHI SCATTANO
 Il pulsante di scatto funziona allo stesso modo ovunque. Tocca una volta per mettere a fuoco, due volte per scattare. Con Mantieni AF la messa a fuoco resta bloccata mentre aspetti il momento.
@@ -214,14 +216,17 @@ FUNZIONA CON
 • Canon EOS e PowerShot, con abbinamento come telecomando o smartphone
 • Nikon, in modalità telecomando (ML-L7)
 • Ricoh GR III, GR IIIx e GR IV
+• Panasonic LUMIX con Bluetooth, come S5 e S5II
+• GoPro HERO9 e successive, come telecomando di scatto
+• RICOH THETA X e A1, come telecomando di scatto per foto a 360°
 Ciò che ogni fotocamera può fare via Bluetooth cambia: messa a fuoco, posa B e geotagging non sono disponibili su ogni marca o modalità. L'elenco completo è sulla pagina GitHub del progetto, collegata da Informazioni.
 
 PRIVATA PER PROGETTO
-Nessun account, nessuna analisi, nessuna pubblicità, nessun server. La tua posizione va solo alla tua fotocamera, via Bluetooth, e nelle tracce che restano sul tuo dispositivo finché non le esporti o le elimini. xGRC è open source con licenza GPLv3.
+Nessun account, nessuna analisi, nessuna pubblicità, nessun server. La tua posizione va solo alla tua fotocamera, via Bluetooth, e nelle tracce che restano sul tuo dispositivo finché non le esporti o le elimini. xGRC è open source con licenza Apache 2.0.
 
-xGRC non è affiliata a Sony, Fujifilm, Canon, Nikon o Ricoh. I nomi dei marchi appartengono ai rispettivi proprietari.
+xGRC non è affiliata a Sony, Fujifilm, Canon, Nikon, Ricoh, Panasonic o GoPro. I nomi dei marchi appartengono ai rispettivi proprietari.
 ```
-[3.496]
+[3.695]
 
 **Omesso di proposito**, come nell'inglese: la trascrizione Bluetooth nell'app,
 Tieni attiva la fotocamera e la barra laterale su iPad.
@@ -231,15 +236,31 @@ solo in base ai risultati sui dispositivi, non in traduzione.
 
 ---
 
-## Novità (4.000 caratteri) — versione 1.0
-
-Le Novità della prima versione non compaiono sullo Store, ma App Store Connect le
-chiede comunque.
+## Novità (4.000 caratteri) — versione 1.0.2
 
 ```
-La prima versione di xGRC: telecomando Bluetooth e geotagger GPS per fotocamere, su iPhone, iPad e Apple Watch.
+• I timelapse con GoPro rispettano l'intervallo impostato
+• Riconnessione più affidabile dopo aver spento e riacceso il Bluetooth
+• Messaggio più chiaro quando la fotocamera va abbinata di nuovo
+• Lo scatto dalla schermata di blocco resta disponibile in attesa del GPS
+• La traccia GPS in registrazione non può più essere eliminata per errore
+• Più testi tradotti su Apple Watch ed entrambe le frasi di Siri in ogni lingua
+• xGRC ora è distribuito con licenza Apache 2.0
 ```
-[111]
+[470]
+
+---
+
+## Novità (4.000 caratteri) — versione 1.0.1
+
+```
+• Novità: Panasonic LUMIX, con scatto, messa a fuoco, posa B a tempo e geotagging
+• Novità: GoPro HERO9 e successive, come telecomando di scatto
+• Novità: RICOH THETA X e A1, come telecomando di scatto per foto a 360°
+• Impostazioni › Informazioni ora mostra la licenza GPLv3
+• Pulsante di chiusura più visibile nelle schede di Apple Watch
+```
+[339]
 
 ---
 
