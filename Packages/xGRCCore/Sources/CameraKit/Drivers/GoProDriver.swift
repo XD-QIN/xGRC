@@ -118,8 +118,10 @@ public enum GoPro {
 /// GoPro HERO9 and later through the Open GoPro BLE API. Remote only: GoPro
 /// has no command that takes the phone's location. A shot is Set Shutter
 /// on; the camera's command response (`01`, status `00`) confirms it, so
-/// shots count as confirmed. On every remote connect the Photo preset group
-/// is loaded so the press takes a photo instead of starting a video. The
+/// shots count as confirmed, and any other status is a refusal. On every
+/// remote connect the Photo preset group is loaded so the press takes a
+/// photo instead of starting a video; a connect in Geotag only, or a
+/// refused preset, loads it before the next shot instead. The
 /// spec's keep-alive is sent every 3 s while connected. Untested on a
 /// camera (protocol reference § GoPro).
 public actor GoProDriver: CameraDriver {
@@ -145,6 +147,14 @@ public actor GoProDriver: CameraDriver {
     private var keepAliveTask: Task<Void, Never>?
     private var usesRemote = true
     private var responses = GoPro.Accumulator()
+    /// The Photo preset group went out on this connection and the camera
+    /// has not refused it. Until then a shot loads it first.
+    private var photoPresetLoaded = false
+    /// The camera's answer to the last Load Preset Group: `true` accepted.
+    private var presetAnswer: Bool?
+    private var presetWaiter: CheckedContinuation<Bool?, Never>?
+    /// How long a shot waits for the camera's answer to the preset it loads.
+    static let presetAnswerWindow: Duration = .seconds(1)
 
     public init(transport: any GATTTransport) {
         self.init(transport: transport, keepAliveEvery: GoPro.keepAliveInterval)
@@ -158,6 +168,9 @@ public actor GoProDriver: CameraDriver {
 
     public func setFeatures(remote: Bool, geotag: Bool) {
         usesRemote = remote
+        // Out of the remote, the camera may be switched to video by hand;
+        // back in it, the next shot loads the Photo preset again.
+        if !remote { photoPresetLoaded = false }
     }
 
     public nonisolated var shotScript: ShotScript { Self.script }
@@ -203,6 +216,7 @@ public actor GoProDriver: CameraDriver {
     private func connect(window: Duration) async throws {
         keepAliveTask?.cancel()
         responses = GoPro.Accumulator()
+        photoPresetLoaded = false
         try await link.discover([GoPro.controlService],
                                 required: [GoPro.command, GoPro.commandResponse, GoPro.settings])
         try await link.subscribe(GoPro.commandResponse, timeout: window, handler: { [weak self] value in
@@ -211,9 +225,40 @@ public actor GoProDriver: CameraDriver {
         // Tells the camera a third-party client is connected (the SDK's first command).
         try await link.write(GoPro.thirdPartyClientInfo, to: GoPro.command, timeout: window)
         if usesRemote {
+            presetAnswer = nil
             try await link.write(GoPro.loadPresetGroup(GoPro.PresetGroup.photo), to: GoPro.command)
+            photoPresetLoaded = true
         }
         startKeepAlive()
+    }
+
+    /// Before a shot on a connection whose Photo preset is not loaded (the
+    /// mode changed to a remote one mid-session, or the camera refused it):
+    /// loads it and waits briefly for the camera's answer. A refusal fails
+    /// the shot before its press; no answer in time lets it go ahead.
+    private func ensurePhotoPreset() async throws {
+        guard !photoPresetLoaded else { return }
+        presetAnswer = nil
+        try await link.write(GoPro.loadPresetGroup(GoPro.PresetGroup.photo), to: GoPro.command)
+        if await awaitPresetAnswer() == false { throw CameraError.rejected }
+        photoPresetLoaded = true
+    }
+
+    private func awaitPresetAnswer() async -> Bool? {
+        if let presetAnswer { return presetAnswer }
+        let window = Self.presetAnswerWindow
+        return await withCheckedContinuation { continuation in
+            presetWaiter = continuation
+            Task { [weak self] in
+                try? await Task.sleep(for: window)
+                await self?.resolvePresetWaiter(nil)
+            }
+        }
+    }
+
+    private func resolvePresetWaiter(_ answer: Bool?) {
+        presetWaiter?.resume(returning: answer)
+        presetWaiter = nil
     }
 
     private func startKeepAlive() {
@@ -227,13 +272,26 @@ public actor GoProDriver: CameraDriver {
         }
     }
 
-    /// A Set Shutter response with status success is the shot confirmation;
-    /// everything else is logged for the support table.
+    /// A Set Shutter response is the shot's answer: status success confirms
+    /// it, any other status (error, invalid parameter, busy) refuses it. A
+    /// Load Preset Group response says whether the Photo preset took.
+    /// Everything else is logged for the support table.
     private func received(_ packet: Data) {
         guard let message = responses.add(packet) else { return }
-        if message.count >= 2, message[0] == GoPro.CommandID.setShutter, message[1] == GoPro.statusSuccess {
-            link.events.yield(.shutterActive)
-        } else {
+        guard message.count >= 2 else {
+            link.events.yield(.unknown(characteristic: GoPro.commandResponse, value: Data(message)))
+            return
+        }
+        switch message[0] {
+        case GoPro.CommandID.setShutter:
+            link.events.yield(message[1] == GoPro.statusSuccess ? .shutterActive : .shutterRejected)
+        case GoPro.CommandID.loadPresetGroup:
+            let accepted = message[1] == GoPro.statusSuccess
+            presetAnswer = accepted
+            if !accepted { photoPresetLoaded = false }
+            resolvePresetWaiter(accepted)
+            link.events.yield(.unknown(characteristic: GoPro.commandResponse, value: Data(message)))
+        default:
             link.events.yield(.unknown(characteristic: GoPro.commandResponse, value: Data(message)))
         }
     }
@@ -249,6 +307,7 @@ public actor GoProDriver: CameraDriver {
     public func release(_ button: CameraButton) async throws {}
 
     public func send(_ write: ShotWrite) async throws {
+        if write.firesShutter { try await ensurePhotoPreset() }
         try await link.send(write)
     }
 }

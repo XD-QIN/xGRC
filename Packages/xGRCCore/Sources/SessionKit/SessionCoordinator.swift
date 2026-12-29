@@ -42,6 +42,9 @@ public enum SessionError: Error, Hashable, Sendable {
     /// toggles (Sony, Nikon Time), while nothing keeps the app running to
     /// close it: a lone press would open a bulb nobody closes.
     case bulbNeedsApp
+    /// A bulb is open or opening, a release delay runs, or a bulb may still
+    /// be open: a timelapse would press through it.
+    case shutterHeld
 }
 
 /// What *Shoot* from an intent reports.
@@ -53,6 +56,9 @@ public enum IntentShot: Hashable, Sendable {
     case bulb(seconds: Int, delay: Int)
     /// The shot closed a bulb that was open.
     case bulbClosed
+    /// The shot tried to close a bulb, and the close did not go out: the
+    /// shutter may still be open.
+    case bulbCloseFailed
     /// The shot cancelled a running release-delay countdown.
     case countdownCancelled
     /// The camera had not answered when the intent had to return.
@@ -430,13 +436,23 @@ public actor SessionCoordinator {
         autoDisconnect = nil
         wantsGeotag = false
         guard let session else {
-            // A connect that never completed: cancel the pending connect.
-            guard let pending else { return }
-            let central: any BluetoothCentral = pending.isDemo ? demoCentral : self.central
-            await central.cancelConnection(pending.peripheralID)
+            if let pending {
+                // A connect that never completed: cancel the pending connect.
+                let central: any BluetoothCentral = pending.isDemo ? demoCentral : self.central
+                await central.cancelConnection(pending.peripheralID)
+            } else if current.camera == nil {
+                // Nothing to end: leave the saved restore state alone.
+                return
+            }
+            // A pending connect, or a camera still shown after its connect
+            // failed or its session ended by itself: the user dismissed it,
+            // so nothing shows it, retries it, or resumes it at launch.
             current = SessionSnapshot()
             sessionUpdates.yield(current)
-            _ = try? await stores.settings.update { $0.lastActiveCameraID = nil }
+            _ = try? await stores.settings.update {
+                $0.lastActiveCameraID = nil
+                $0.openGeotagSession = false
+            }
             return
         }
         self.session = nil
@@ -558,7 +574,9 @@ public actor SessionCoordinator {
     /// Removes a camera from this device. The bond itself is removed in
     /// Settings › Bluetooth (and on the camera); the UI says so.
     public func forget(_ record: CameraRecord) async throws {
-        if session?.record.id == record.id || activating?.id == record.id { await endSession() }
+        if session?.record.id == record.id || activating?.id == record.id || current.camera?.id == record.id {
+            await endSession()
+        }
         try identities.setCameraIdentity(nil, for: record.id)
         try await stores.cameras.update { records in records.removeAll { $0.id == record.id } }
     }
@@ -591,6 +609,9 @@ public actor SessionCoordinator {
         guard let session else { throw SessionError.noActiveSession }
         let mode = await stores.settings.load().sessionMode
         guard mode.usesRemote else { throw SessionError.notInMode(mode) }
+        // A manual bulb or a countdown holds the shutter: the run's first
+        // frame would press through it.
+        guard await !session.sequencer.isShutterBusy else { throw SessionError.shutterHeld }
         autoDisconnect?.activity(now: .now)
         try await stores.settings.update { $0.intervalometer = plan }
         await session.startIntervalometer(plan)
@@ -640,7 +661,12 @@ public actor SessionCoordinator {
         }
         if gestureDecides {
             switch await sequencer.shoot() {
-            case .bulbClosed: return .bulbClosed
+            case .bulbClosed:
+                // Said only once the close went out: a refused close leaves
+                // the shutter open.
+                let closing = Task { await sequencer.idle() }
+                guard await value(of: closing, within: timeout) != nil else { return .stillRunning }
+                return await sequencer.bulbCloseFailed ? .bulbCloseFailed : .bulbClosed
             case .countdownCancelled: return .countdownCancelled
             case .bulbStarted: return .bulb(seconds: settings.bulbSeconds, delay: settings.releaseDelaySeconds)
             case .countdownStarted: return .countdown(seconds: settings.releaseDelaySeconds)
@@ -704,6 +730,7 @@ public actor SessionCoordinator {
         let shutterUpdates = self.shutterUpdates
         let states = session.linkStates()
         let snapshots = session.sequencer.snapshots()
+        let presses = session.sequencer.pressTimes()
         let geotagUpdates = self.geotagUpdates
         let geotags = session.geotagSnapshots()
         let intervalometerUpdates = self.intervalometerUpdates
@@ -757,14 +784,15 @@ public actor SessionCoordinator {
                 }
             },
             Task {
-                // Each press that went out marks the session's GPS track.
-                var sent = 0
                 for await snapshot in snapshots {
                     shutterUpdates.yield(snapshot)
-                    if snapshot.sent > sent {
-                        for _ in sent..<snapshot.sent { try? await tracks.markShot(at: Date()) }
-                    }
-                    sent = snapshot.sent
+                }
+            },
+            Task {
+                // Each press that went out marks the session's GPS track at
+                // the moment it went out, at the fix taken by then.
+                for await pressedAt in presses {
+                    try? await tracks.markShot(at: pressedAt)
                 }
             },
         ]

@@ -188,16 +188,34 @@ public struct IntervalometerPlan: Hashable, Sendable, Codable {
         self.exposureSeconds = exposureSeconds
     }
 
+    private enum CodingKeys: String, CodingKey {
+        case intervalSeconds, frames, initialWaitSeconds, focusEachFrame, exposureSeconds
+    }
+
     /// Field by field, like `AppSettings`: an unreadable field takes its default.
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         let d = IntervalometerPlan()
         intervalSeconds = c.lenient(Double.self, forKey: .intervalSeconds) ?? d.intervalSeconds
-        // `null` is a meaningful value here (run until stopped).
-        frames = c.contains(.frames) ? c.lenient(Int.self, forKey: .frames) : d.frames
+        // `null` is a meaningful value here (run until stopped). So is a
+        // missing key: up to 1.0.2 the encoder left `frames` out for an
+        // unlimited plan and wrote it for every finite one, so a plan
+        // without it was saved as *Until stopped*.
+        frames = c.lenient(Int.self, forKey: .frames)
         initialWaitSeconds = c.lenient(Double.self, forKey: .initialWaitSeconds) ?? d.initialWaitSeconds
         focusEachFrame = c.lenient(Bool.self, forKey: .focusEachFrame) ?? d.focusEachFrame
         exposureSeconds = c.lenient(Double.self, forKey: .exposureSeconds)
+    }
+
+    /// Writes `frames` and `exposureSeconds` even when `nil` (as `null`),
+    /// so an unlimited plan reads back as unlimited.
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(intervalSeconds, forKey: .intervalSeconds)
+        try c.encode(frames, forKey: .frames)
+        try c.encode(initialWaitSeconds, forKey: .initialWaitSeconds)
+        try c.encode(focusEachFrame, forKey: .focusEachFrame)
+        try c.encode(exposureSeconds, forKey: .exposureSeconds)
     }
 }
 

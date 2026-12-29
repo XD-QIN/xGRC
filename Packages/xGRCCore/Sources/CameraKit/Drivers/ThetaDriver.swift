@@ -74,6 +74,9 @@ public actor ThetaDriver: CameraDriver {
 
     private let link: DriverLink
     private var usesRemote = true
+    /// Still mode is set on this connection. A connect in Geotag only sets
+    /// none, so the first shot after a switch to a remote mode sets it.
+    private var stillModeSet = false
 
     public init(transport: any GATTTransport) {
         link = DriverLink(transport: transport, adaptiveWrites: true)
@@ -81,6 +84,9 @@ public actor ThetaDriver: CameraDriver {
 
     public func setFeatures(remote: Bool, geotag: Bool) {
         usesRemote = remote
+        // The camera may be switched to video by hand while xGRC is not its
+        // remote; back in a remote mode, the next shot sets still mode again.
+        if !remote { stillModeSet = false }
     }
 
     public nonisolated var shotScript: ShotScript { Self.script }
@@ -115,6 +121,7 @@ public actor ThetaDriver: CameraDriver {
     }
 
     private func connect(window: Duration) async throws {
+        stillModeSet = false
         try await link.discover([Theta.infoService, Theta.controlService], required: [Theta.requestShutter])
         if await link.has(Theta.modelNumber),
            let model = String(data: try await link.read(Theta.modelNumber, timeout: window), encoding: .utf8),
@@ -126,9 +133,17 @@ public actor ThetaDriver: CameraDriver {
                 .unknown(characteristic: Theta.notifyState, value: $0)
             })
         }
-        if usesRemote, await link.has(Theta.setOptions) {
-            try await link.write(Theta.stillMode, to: Theta.setOptions, timeout: window)
+        if usesRemote { try await setStillMode(timeout: window) }
+    }
+
+    /// Still mode, so the shutter takes a photo rather than starting or
+    /// stopping a video. A body without the options characteristic has
+    /// nothing to set.
+    private func setStillMode(timeout: Duration = DriverLink.writeTimeout) async throws {
+        if await link.has(Theta.setOptions) {
+            try await link.write(Theta.stillMode, to: Theta.setOptions, timeout: timeout)
         }
+        stillModeSet = true
     }
 
     // MARK: Buttons
@@ -142,6 +157,7 @@ public actor ThetaDriver: CameraDriver {
     public func release(_ button: CameraButton) async throws {}
 
     public func send(_ write: ShotWrite) async throws {
+        if write.firesShutter, !stillModeSet { try await setStillMode() }
         try await link.send(write)
     }
 }

@@ -43,8 +43,13 @@ public actor TrackStore {
     private let timeZone: @Sendable () -> TimeZone
     private var recording: TrackFile?
     private var handle: FileHandle?
-    /// The session's last fix, where a shot is placed.
-    private var lastFix: GeoFix?
+    /// The session's recent fixes, oldest first: a shot is placed at the
+    /// last one taken at or before its press, even when later fixes arrived
+    /// before the camera confirmed it.
+    private var recentFixes: [GeoFix] = []
+    /// How many fixes `recentFixes` keeps (about half an hour at 1 Hz, more
+    /// than the longest timelapse exposure plus its confirmation).
+    static let recentFixLimit = 2048
 
     /// A shot is placed at the last fix only if that fix is this recent.
     public static let shotFixMaximumAge: TimeInterval = 120
@@ -75,14 +80,17 @@ public actor TrackStore {
     /// Adds a fix to the session's track; ignored when no session records.
     public func append(_ fix: GeoFix) throws {
         guard recording != nil else { return }
-        lastFix = fix
+        recentFixes.append(fix)
+        if recentFixes.count > Self.recentFixLimit { recentFixes.removeFirst(recentFixes.count - Self.recentFixLimit) }
         try write(TrackPoint(fix: fix))
     }
 
-    /// A remote shot at `time`: a row at the session's last fix, marked as a
-    /// shot. Ignored when the session has no recent fix to place it at.
+    /// A remote shot pressed at `time`: a row at the session's last fix taken
+    /// at or before that time, marked as a shot. Ignored when the session
+    /// has no such fix recent enough to place it at; a fix taken after the
+    /// press never places it.
     public func markShot(at time: Date) throws {
-        guard recording != nil, var fix = lastFix,
+        guard recording != nil, var fix = recentFixes.last(where: { $0.timestamp <= time }),
               time.timeIntervalSince(fix.timestamp) <= Self.shotFixMaximumAge else { return }
         fix.timestamp = time
         try write(TrackPoint(fix: fix, isShot: true))
@@ -106,7 +114,7 @@ public actor TrackStore {
         try? handle?.close()
         handle = nil
         recording = nil
-        lastFix = nil
+        recentFixes = []
     }
 
     /// The track being recorded, once it has a fix.

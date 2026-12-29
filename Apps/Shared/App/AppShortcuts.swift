@@ -37,6 +37,8 @@ extension AppModel: CameraIntentHandler {
                 return String(localized: "Bulb open for \(SettingText.bulb(seconds)).")
             case .bulbClosed:
                 return String(localized: "Bulb closed.")
+            case .bulbCloseFailed:
+                return String(localized: "The bulb did not close. Check the camera: the shutter may still be open.")
             case .countdownCancelled:
                 return String(localized: "Release delay cancelled. Nothing was taken.")
             case .stillRunning:

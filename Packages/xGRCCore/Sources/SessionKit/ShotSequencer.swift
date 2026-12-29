@@ -53,6 +53,10 @@ public enum ShutterHint: Hashable, Sendable {
     /// cannot report its shutter (Nikon Time): the close sent on reconnect
     /// opens a new exposure if the camera had already ended it.
     case checkBulb
+    /// The bulb's close did not go out (the camera refused it, or it timed
+    /// out): the shutter may still be open. Stays until a close goes out;
+    /// the next tap tries the close again.
+    case bulbCloseFailed
 }
 
 /// What the UI renders.
@@ -133,7 +137,17 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
     }
 
     private struct StepOutcome {
+        /// The event mark the list started at: focus acks count from here.
         var mark = 0
+        /// The event mark just before the firing write went out: shutter
+        /// and ready acks count only from here, so an event the camera sent
+        /// before the press (a late one from an earlier exposure) never
+        /// confirms it.
+        var shutterMark: Int?
+        /// When the firing write went out, for the GPS track.
+        var pressedAt: Date?
+        /// The camera answered the press with an explicit refusal (GoPro).
+        var shutterRejected = false
         var fullSent = false
         /// The full press timed out: it may or may not have reached the camera.
         var fullSentUncertain = false
@@ -147,6 +161,9 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
         var shutterAckFailed = false
         var heldFor: Duration = .zero
         var error: Error?
+
+        /// Where shutter and ready acks for this list count from.
+        var ackMark: Int { shutterMark ?? mark }
     }
 
     public let driver: any CameraDriver
@@ -155,6 +172,8 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
 
     private let script: ShotScript
     private let updates = Broadcaster<ShutterSnapshot>(replayLast: true)
+    /// One press time per shot counted as sent.
+    private let presses = Broadcaster<Date>()
     private var snapshot = ShutterSnapshot()
 
     private var gesture: Gesture = .none
@@ -197,6 +216,12 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
     /// the shutter did open, so a link loss in the meantime must leave the
     /// bulb to the reconnect.
     private var awaitingLateBulb = false
+    /// Bumped by every `linkLost()`: a frame from before the drop neither
+    /// starts nor closes its bulb on the new link; the reconnect owns that.
+    private var linkEpoch = 0
+    /// A bulb's close did not go out: the shutter may still be open. The
+    /// next tap closes it again; shots and frames wait until it is closed.
+    private var closeFailed = false
 
     public init(driver: any CameraDriver, clock: C, configuration: SequencerConfiguration = .init(),
                 now: @escaping @Sendable () -> Date = { Date() }) {
@@ -227,10 +252,18 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
         for waiter in waiters.values { waiter.continuation.resume(returning: nil) }
         waiters.removeAll()
         updates.finish()
+        presses.finish()
     }
 
     public nonisolated func snapshots() -> AsyncStream<ShutterSnapshot> {
         updates.stream()
+    }
+
+    /// When each shot counted as *sent* was pressed: one value per shot, at
+    /// the moment its firing write went out, published once the shot's
+    /// outcome is known (a late confirmation adds none).
+    public nonisolated func pressTimes() -> AsyncStream<Date> {
+        presses.stream()
     }
 
     public func currentSnapshot() -> ShutterSnapshot { snapshot }
@@ -265,7 +298,7 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
     }
 
     private func focusAction() {
-        guard gesture == .none else { return }
+        guard gesture == .none, !closeFailed else { return }
         guard script.focusSupported else {
             show(.noHalfPress)
             return
@@ -278,6 +311,8 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
     private func toggleBulb() {
         switch gesture {
         case .latched:
+            unlatch()
+        case .none where closeFailed:
             unlatch()
         case .none where bulbMode:
             cancelTimer()
@@ -305,16 +340,36 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
         bulbMayBeOpen || gesture == .latched
     }
 
-    /// A countdown runs or a bulb is open (or opening).
+    /// A countdown runs or a bulb is open (or opening), or a bulb's close
+    /// failed: the primary action cancels or closes.
     public var isHoldingShutter: Bool {
-        gesture == .latched || gesture == .countingDown
+        gesture == .latched || gesture == .countingDown || closeFailed
+    }
+
+    /// The last bulb close did not go out; the shutter may still be open.
+    public var bulbCloseFailed: Bool { closeFailed }
+
+    /// Something holds the shutter that a frame must not press through: a
+    /// countdown, a bulb open or opening, or a bulb that may still be open
+    /// (a failed close, a reconnect still to close it, a late ack awaited).
+    /// On Sony and Nikon Time a frame's press would close that bulb, and
+    /// the bulb's own close would then open another.
+    public var isShutterBusy: Bool {
+        isHoldingShutter || bulbMayBeOpen || awaitingLateBulb
     }
 
     /// The link dropped: nothing in flight can be trusted.
     public func linkLost() {
+        linkEpoch += 1
         cancelTimer()
         dropQueuedShot()
         lateAck?.cancel()
+        // A bulb frame holding open ends its hold now and leaves the close
+        // to the reconnect; a frame waiting for *shutter ready* stops
+        // waiting for an answer that cannot come, so the reconnect's close
+        // is not queued behind it.
+        frameHold?.cancel()
+        for (id, waiter) in waiters where waiter.endsWithFrame { expireWaiter(id) }
         if awaitingLateBulb {
             // The late ack can no longer arrive; the reconnect checks.
             awaitingLateBulb = false
@@ -348,6 +403,12 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
     }
 
     private func touchDown() {
+        if gesture == .none, closeFailed {
+            // The bulb's close failed: this tap tries it again.
+            ignoreNextTouchUp = true
+            unlatch()
+            return
+        }
         switch gesture {
         case .shooting:
             // Tap to shoot: every tap is a photo, even one made while the
@@ -457,6 +518,9 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
             cancelTimer()
             ignoreNextTouchUp = true
             return shootOrCountDown()
+        case .none where closeFailed:
+            unlatch()
+            return .bulbClosed
         case .none where bulbMode:
             cancelTimer()
             return startBulb()
@@ -689,9 +753,9 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
         snapshot.focusHeld = false
         let result = Self.result(of: outcome, confirms: confirms)
         if outcome.focusAckFailed { show(.focusAckTimedOut) }
-        finish(result)
+        finish(result, pressedAt: outcome.pressedAt)
         if case .unconfirmed(let reason) = result, reason != .linkLost {
-            watchForLateAck(since: outcome.mark, sentAt: outcome.fullSentAt)
+            watchForLateAck(since: outcome.ackMark, sentAt: outcome.fullSentAt)
         }
         if queuedShot {
             queuedShot = false
@@ -702,7 +766,7 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
 
     /// The tap or Double Tap made during the last shot, as if it came now.
     private func shootQueued() {
-        guard gesture == .none, !bulbMode else { return }
+        guard gesture == .none, !bulbMode, !closeFailed else { return }
         shootOrCountDown()
     }
 
@@ -726,12 +790,18 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
                       stoppable: Bool = true) async -> ShotResult {
         // The intervalometer stopped (its task is cancelled) before this call got here.
         if stoppable, Task.isCancelled { return .cancelled }
+        // A manual bulb or a countdown holds the shutter: on a toggling
+        // camera this frame's press would close that bulb, and its own close
+        // would then open another.
+        if isShutterBusy { return .failed(.shutterHeld) }
         let token: Int? = stoppable ? frameStops : nil
+        let epoch = linkEpoch
         var bulb: Duration?
         var steps: [ShotStep]
         if let exposure, exposure > .seconds(1), canHoldBulb {
             bulb = exposure
-            steps = script.latch
+            // *Focus each frame* runs before the latch too, as for a gesture bulb.
+            steps = focus && script.focusSupported ? script.focusPress + focusWait + script.latch : script.latch
         } else if script.focusSupported {
             steps = focus
                 ? script.focusPress + focusWait + script.shootFromFocus + script.focusRelease
@@ -753,7 +823,7 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
         return await withCheckedContinuation { continuation in
             enqueue { sequencer in
                 let result = await sequencer.runFrame(frameSteps, bulb: exposure, ready: readySteps,
-                                                      confirms: confirms, token: token)
+                                                      confirms: confirms, token: token, epoch: epoch)
                 continuation.resume(returning: result)
             }
         }
@@ -775,43 +845,73 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
     }
 
     private func runFrame(_ steps: [ShotStep], bulb: Duration?, ready: [ShotStep], confirms: Bool,
-                          token: Int?) async -> ShotResult {
+                          token: Int?, epoch: Int) async -> ShotResult {
         guard !stopped(token) else { return .cancelled }
+        // Queued before a link loss: the reconnect's own clean-up comes first.
+        guard epoch == linkEpoch else { return .failed(.transport(Self.droppedLink)) }
+        // Something took the shutter while this frame waited in the queue.
+        guard !isShutterBusy else { return .failed(.shutterHeld) }
         // An older shot's late-ack watcher must not take this frame's ack.
         cancelLateAck()
         var outcome: StepOutcome
         if let bulb {
             outcome = await run(steps, opensBulb: true, cleanup: .bulb)
-            if script.unlatchToggles, !latchOpened(outcome) {
+            if epoch != linkEpoch {
+                // The link dropped while the bulb was opening. Whatever the
+                // press did, the reconnect closes it (and on Sony checks the
+                // camera's answer), so nothing more goes out from here.
+                if outcome.fullSent { bulbMayBeOpen = true }
+                outcome.error = outcome.error ?? CameraError.transport(Self.droppedLink)
+            } else if script.unlatchToggles, !latchOpened(outcome) {
                 // A toggling latch the camera never confirmed: nothing to close,
                 // unless its ack is only late.
                 bulbMayBeOpen = false
                 if lateBulbPossible(outcome, confirms: confirms) {
-                    await closeLateBulb(since: outcome.mark)
+                    await closeLateBulb(since: outcome.ackMark)
                 }
             } else if outcome.error == nil {
-                outcome.heldFor += await holdFrame(bulb, token: token)
-                let close = await closeBulb()
-                if close.failedWrites > 0 {
-                    outcome.error = close.ignoredError ?? CameraError.transport(.disconnected(.other(code: 0)))
-                } else if !ready.isEmpty, !stopped(token) {
-                    _ = await run(ready, since: close.mark)
+                outcome.heldFor += await holdFrame(bulb, token: token, epoch: epoch)
+                if epoch != linkEpoch {
+                    // The link dropped during the hold. The camera may have
+                    // kept the bulb open or ended it (power cycle): a close
+                    // sent now could open a new exposure, so the reconnect
+                    // alone closes it, once, with the camera's answer.
+                    bulbMayBeOpen = true
+                    outcome.error = CameraError.transport(Self.droppedLink)
+                } else {
+                    let close = await closeBulb()
+                    if close.failedWrites > 0 {
+                        outcome.error = close.ignoredError ?? CameraError.transport(Self.droppedLink)
+                        if epoch == linkEpoch {
+                            // As for a gesture bulb: the shutter may still be
+                            // open, the hint says so, the next tap closes it,
+                            // and the next frames wait.
+                            closeFailed = true
+                            snapshot.hint = .bulbCloseFailed
+                        }
+                    } else if !ready.isEmpty, !stopped(token), epoch == linkEpoch {
+                        _ = await run(ready, since: close.mark)
+                    }
                 }
             }
         } else {
             outcome = await run(steps, cleanup: .releaseAll)
             // The ready wait is its own step list, so a stop that came
             // during the shot skips it.
-            if outcome.error == nil, !ready.isEmpty, !stopped(token) {
-                _ = await run(ready, since: outcome.mark)
+            if outcome.error == nil, !ready.isEmpty, !stopped(token), epoch == linkEpoch {
+                _ = await run(ready, since: outcome.ackMark)
             }
         }
         return frameFinished(outcome, confirms: confirms)
     }
 
-    /// Holds a bulb frame open for `duration`, or until `cancelFrameHold()`.
-    private func holdFrame(_ duration: Duration, token: Int?) async -> Duration {
-        guard !stopped(token) else { return .zero }
+    /// The error a frame reports when the link dropped under it.
+    static var droppedLink: GATTError { .disconnected(.other(code: 0)) }
+
+    /// Holds a bulb frame open for `duration`, or until `cancelFrameHold()`
+    /// or a link loss.
+    private func holdFrame(_ duration: Duration, token: Int?, epoch: Int) async -> Duration {
+        guard !stopped(token), epoch == linkEpoch else { return .zero }
         let clock = self.clock
         let start = clock.now
         let deadline = start.advanced(by: duration)
@@ -825,7 +925,7 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
     private func frameFinished(_ outcome: StepOutcome, confirms: Bool) -> ShotResult {
         let result = Self.result(of: outcome, confirms: confirms)
         snapshot.lastShotDelayed = false
-        finish(result)
+        finish(result, pressedAt: outcome.pressedAt)
         return result
     }
 
@@ -852,13 +952,13 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
 
     private func latchFinished(_ outcome: StepOutcome, confirms: Bool) {
         let result = Self.result(of: outcome, confirms: confirms)
-        count(result)
+        count(result, pressedAt: outcome.pressedAt)
         snapshot.lastResult = result
         // Before the guard: a close queued while the shutter was opening
         // must not send a toggling press to a shutter that never opened.
         if script.unlatchToggles, !latchOpened(outcome) {
             bulbMayBeOpen = false
-            if lateBulbPossible(outcome, confirms: confirms) { watchForLateBulb(since: outcome.mark) }
+            if lateBulbPossible(outcome, confirms: confirms) { watchForLateBulb(since: outcome.ackMark) }
         }
         guard gesture == .latched else {
             // Closed (tap, scene change) while the shutter was still opening.
@@ -882,8 +982,8 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
         cancelTimer()
         gesture = .shooting
         enqueue { sequencer in
-            await sequencer.closeBulbIfOpen()
-            await sequencer.unlatchFinished()
+            let failure = await sequencer.closeBulbIfOpen()
+            await sequencer.unlatchFinished(closeError: failure)
         }
     }
 
@@ -892,17 +992,29 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
     @discardableResult
     private func closeBulb() async -> StepOutcome {
         let outcome = await run(script.unlatch, ignoringErrors: true)
-        if outcome.failedWrites == 0 { bulbMayBeOpen = false }
+        if outcome.failedWrites == 0 {
+            bulbMayBeOpen = false
+            if closeFailed {
+                closeFailed = false
+                if snapshot.hint == .bulbCloseFailed { snapshot.hint = nil }
+                publish()
+            }
+        }
         return outcome
     }
 
     /// The unlatch where a latch press went out, else every button up (the
     /// latch failed before its press, so a toggling unlatch would open one).
-    private func closeBulbIfOpen() async {
+    /// Returns why the close did not go out, `nil` when it did.
+    @discardableResult
+    private func closeBulbIfOpen() async -> Error? {
         if bulbMayBeOpen {
-            await closeBulb()
+            let close = await closeBulb()
+            guard close.failedWrites > 0 else { return nil }
+            return close.ignoredError ?? CameraError.transport(Self.droppedLink)
         } else {
             _ = await run(script.releaseAll, ignoringErrors: true)
+            return nil
         }
     }
 
@@ -980,26 +1092,41 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
         if snapshot.hint == .checkBulb { snapshot.hint = nil }
     }
 
-    private func unlatchFinished() {
+    /// - Parameter closeError: why the close did not go out; `nil` when it did.
+    private func unlatchFinished(closeError: Error?) {
         gesture = .none
         // A tap made while the bulb closed was a close, not a new photo.
         dropQueuedShot()
         snapshot.focusHeld = false
-        snapshot.phase = snapshot.lastResult.map(ShutterPhase.result) ?? .idle
+        if let closeError, bulbMayBeOpen {
+            // The opening's result was counted when it came; what shows now
+            // is the close that failed, and the hint stays until a close
+            // goes out. No retry on its own: on a toggling camera a close
+            // that did reach it would make a second one open the shutter.
+            closeFailed = true
+            snapshot.hint = .bulbCloseFailed
+            snapshot.phase = .result(.failed(Self.shotError(closeError)))
+        } else {
+            snapshot.phase = snapshot.lastResult.map(ShutterPhase.result) ?? .idle
+        }
         publish()
         scheduleResultClear()
     }
 
-    private func finish(_ result: ShotResult) {
-        count(result)
+    /// - Parameter pressedAt: when the shot's firing write went out.
+    private func finish(_ result: ShotResult, pressedAt: Date? = nil) {
+        count(result, pressedAt: pressedAt)
         snapshot.lastResult = result
         snapshot.phase = .result(result)
         publish()
         scheduleResultClear()
     }
 
-    private func count(_ result: ShotResult) {
-        if result.wasSent { snapshot.sent += 1 }
+    private func count(_ result: ShotResult, pressedAt: Date? = nil) {
+        if result.wasSent {
+            snapshot.sent += 1
+            presses.yield(pressedAt ?? now())
+        }
         if result.isConfirmed { snapshot.confirmed += 1 }
     }
 
@@ -1066,6 +1193,13 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
         for step in steps {
             switch step {
             case .write(let write):
+                // The press counts from here: an event that came before it
+                // cannot be its ack.
+                var pressedAt: Date?
+                if write.firesShutter {
+                    outcome.shutterMark = eventSeq
+                    pressedAt = now()
+                }
                 do {
                     try await driver.send(write)
                 } catch {
@@ -1083,6 +1217,7 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
                         outcome.fullSent = true
                         outcome.fullSentUncertain = true
                         outcome.fullSentAt = clock.now
+                        outcome.pressedAt = pressedAt
                     }
                     await clean(up: cleanup, after: outcome)
                     return outcome
@@ -1090,10 +1225,21 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
                 if write.firesShutter {
                     outcome.fullSent = true
                     outcome.fullSentAt = clock.now
+                    outcome.pressedAt = pressedAt
                     if opensBulb { bulbMayBeOpen = true }
                 }
             case .awaitAck(let kind, let timeout, let optional):
-                let at = await waitForAck(kind, since: outcome.mark, timeout: timeout)
+                // Focus counts from the list's start (or the tap's own
+                // half-press); the shutter and ready only from the press.
+                let since = kind == .focus ? outcome.mark : outcome.ackMark
+                let answer = await waitForEvent(since: since, timeout: timeout, endsWithFrame: kind == .ready) {
+                    kind.isSatisfied(by: $0) || (kind == .shutter && $0 == .shutterRejected)
+                }
+                if kind == .shutter, answer?.event == .shutterRejected {
+                    outcome.shutterRejected = true
+                    continue
+                }
+                let at = answer?.at
                 switch kind {
                 case .focus:
                     if let at { outcome.focusLatency = start.duration(to: at) } else { outcome.focusAckFailed = true }
@@ -1151,6 +1297,9 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
             guard outcome.fullSent else { return .failed(shotError(error)) }
             return .unconfirmed(isTimeout(error) ? .shutterTimedOut : .linkLost)
         }
+        // The camera said no (GoPro): no photo, and a failure for the
+        // intervalometer's three-in-a-row stop, not a silent timeout.
+        if outcome.shutterRejected { return .failed(.rejected) }
         guard confirms else { return .assumed(heldFor: outcome.heldFor) }
         if let latency = outcome.shutterLatency, !outcome.shutterAckFailed {
             return .acknowledged(focusLatency: outcome.focusLatency, shutterLatency: latency)
@@ -1162,6 +1311,7 @@ public actor ShotSequencer<C: Clock> where C.Duration == Duration {
         switch error {
         case CameraError.remoteControlOff: .remoteControlOff
         case CameraError.busy: .busy
+        case CameraError.rejected: .rejected
         case CameraError.transport(let gatt): .transport(gatt)
         case let gatt as GATTError: .transport(gatt)
         default: .notConnected
