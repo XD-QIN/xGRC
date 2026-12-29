@@ -163,7 +163,7 @@ private struct ShutterPage: View {
                     } label: {
                         Label("Timelapse", systemImage: "timer")
                     }
-                    .disabled(!model.isReady)
+                    .disabled(!model.isReady || model.isShutterHeld)
                 }
             }
         }
@@ -199,6 +199,7 @@ private struct ShutterPage: View {
             return model.tapToShoot ? String(localized: "This camera has no half-press. Tap to shoot.")
                 : String(localized: "This camera has no half-press. Double tap to shoot.")
         case .checkBulb?: return String(localized: "The link dropped during a bulb. Check the camera: the shutter may still be open.")
+        case .bulbCloseFailed?: return String(localized: "The bulb did not close. Tap to try again, or close it on the camera.")
         case nil: return model.gestureHint
         }
     }

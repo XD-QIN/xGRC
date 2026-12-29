@@ -204,8 +204,9 @@ struct GeoTagStreamerTests {
         let keepAlives = { @Sendable in
             await camera.received.filter { $0.characteristic == Sony.cc02 }.map(\.data.hexString)
         }
-        // Both loops (push and keep-alive) must be asleep before time moves.
-        let bothAsleep = { @Sendable in await eventually { clock.sleeperCount == 2 } }
+        // Both loops (push and keep-alive) must be asleep before time moves,
+        // beside the no-fix warning's timer (due at 30 s, after this test).
+        let bothAsleep = { @Sendable in await eventually { clock.sleeperCount == 3 } }
 
         let off = streamer()
         await off.start()

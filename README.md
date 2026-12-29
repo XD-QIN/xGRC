@@ -117,6 +117,7 @@ Everything beyond this overview lives in [`Dev_Doc/`](Dev_Doc):
 | [App Store copy for 1.0.1](Dev_Doc/11-05-26_app-store-copy-1.0.1-01.md) | The new brands in the store Description, the one-line-per-update What's New, in all thirteen localizations |
 | [Full review fixes and 1.0.2](Dev_Doc/12-14-26_full-review-fixes-and-1.0.2-01.md) | Every finding of the 2026-12-14 review of 1.0.1, what was fixed and how, what stays open for a device test, and the 1.0.2 (build 1) version bump |
 | [Apache 2.0 license](Dev_Doc/12-15-26_apache-2.0-license-01.md) | The move from GPLv3 to Apache 2.0: what changed in the repo, the app, the store copy and the legal pages, and the third-party check |
+| [Codex review fixes](Dev_Doc/12-29-26_codex-review-fixes-01.md) | The 16 findings of the 2026-12-29 outside review of 1.0.2 (bulb safety, shot confirmation, GPS timing, GoPro and THETA setup, plan saving, session end, Bluetooth discovery), each fix, the new tests, and what still needs a camera |
 
 Code comments cite these as *product spec §*, *architecture doc §* and *protocol reference §* followed by the section name. The design-system boards are indexed in [`Design/README.md`](Design/README.md).
 

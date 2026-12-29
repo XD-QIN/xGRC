@@ -43,7 +43,7 @@ struct IntervalometerSheet: View {
                     model.startIntervalometer(plan)
                     dismiss()
                 }
-                .disabled(!model.isReady)
+                .disabled(!model.isReady || model.isShutterHeld)
             }
             .navigationTitle("Timelapse")
             .sheetCloseButton { dismiss() }

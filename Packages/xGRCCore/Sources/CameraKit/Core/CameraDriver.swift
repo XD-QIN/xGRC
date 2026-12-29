@@ -177,6 +177,9 @@ public enum CameraEvent: Hashable, Sendable {
     case focusAcquired
     case focusLost
     case shutterActive
+    /// The camera answered the shutter command with an explicit refusal
+    /// (GoPro Set Shutter status other than success): no photo was taken.
+    case shutterRejected
     case shutterReady
     case recording(Bool)
     /// Brand capture status (Ricoh), raw.
@@ -211,6 +214,10 @@ public enum CameraError: Error, Hashable, Sendable {
     case pairingRejected
     /// A characteristic the driver needs is missing (firmware changed?).
     case missingCharacteristic(GATTCharacteristicID)
+    /// The camera answered a command with an explicit refusal (GoPro
+    /// Load Preset Group with an error status): the step it was for did
+    /// not happen.
+    case rejected
     case transport(GATTError)
 }
 

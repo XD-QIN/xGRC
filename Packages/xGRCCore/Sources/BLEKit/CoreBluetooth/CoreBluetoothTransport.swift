@@ -27,6 +27,10 @@ final class CoreBluetoothTransport: NSObject, GATTTransport, @unchecked Sendable
     /// Its services whose characteristics have not arrived yet. A set, so a
     /// late callback from an older discovery cannot be counted twice.
     private var servicesAwaitingCharacteristics: Set<CBUUID> = []
+    /// `didDiscoverCharacteristicsFor` callbacks still to come per service,
+    /// one per request. Only the last one counts, so a late answer to an
+    /// older discovery's request cannot complete (or fail) a newer one.
+    private var characteristicCallbacksDue: [CBUUID: Int] = [:]
     private var reads: [GATTCharacteristicID: [Pending<Data>]] = [:]
     private var writes: [GATTCharacteristicID: [Pending<Void>]] = [:]
     private var notifyChanges: [GATTCharacteristicID: [Pending<Void>]] = [:]
@@ -277,6 +281,7 @@ final class CoreBluetoothTransport: NSObject, GATTTransport, @unchecked Sendable
         serviceCallbacksDue = 0
         servicesDiscovered = false
         servicesAwaitingCharacteristics = []
+        characteristicCallbacksDue = [:]
         for pending in reads.values.flatMap({ $0 }) { pending.fail(error) }
         for pending in writes.values.flatMap({ $0 }) { pending.fail(error) }
         for pending in notifyChanges.values.flatMap({ $0 }) { pending.fail(error) }
@@ -321,14 +326,31 @@ extension CoreBluetoothTransport: CBPeripheralDelegate {
         servicesDiscovered = true
         servicesAwaitingCharacteristics = Set(services.map(\.uuid))
         for service in services {
+            characteristicCallbacksDue[service.uuid, default: 0] += 1
             peripheral.discoverCharacteristics(nil, for: service)
         }
         finishDiscoveryIfDone()
     }
 
     func peripheral(_ peripheral: CBPeripheral, didDiscoverCharacteristicsFor service: CBService, error: Error?) {
-        for characteristic in service.characteristics ?? [] {
-            if let id = id(of: characteristic) { characteristics[id] = characteristic }
+        let due = max(0, (characteristicCallbacksDue[service.uuid] ?? 0) - 1)
+        characteristicCallbacksDue[service.uuid] = due == 0 ? nil : due
+        if error == nil {
+            for characteristic in service.characteristics ?? [] {
+                if let id = id(of: characteristic) { characteristics[id] = characteristic }
+            }
+        }
+        // An older request's answer: the newest one's is still to come.
+        guard due == 0, servicesAwaitingCharacteristics.contains(service.uuid) else { return }
+        if let error {
+            // A failed discovery is a transport error for the driver's
+            // reconnect to retry, not a missing characteristic (which would
+            // read as a firmware change and ask to pair again).
+            discovery?.fail(GATTError(coreBluetooth: error))
+            discovery = nil
+            servicesDiscovered = false
+            servicesAwaitingCharacteristics = []
+            return
         }
         servicesAwaitingCharacteristics.remove(service.uuid)
         finishDiscoveryIfDone()

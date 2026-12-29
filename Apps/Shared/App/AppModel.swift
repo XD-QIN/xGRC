@@ -251,7 +251,10 @@ final class AppModel {
     /// app still releases everything.
     private func updateIdleTimer() {
         #if os(iOS)
-        let keepOn = mode.usesRemote && session.camera != nil && session.link != .ended && session.ended == nil
+        var failed = false
+        if case .failed? = session.link { failed = true }
+        let keepOn = mode.usesRemote && session.camera != nil && session.link != .ended && !failed
+            && session.ended == nil
         if UIApplication.shared.isIdleTimerDisabled != keepOn {
             UIApplication.shared.isIdleTimerDisabled = keepOn
         }
@@ -480,6 +483,9 @@ final class AppModel {
         Task {
             do {
                 try await coordinator.startIntervalometer(plan)
+                // The coordinator saved it; the sheet opens from this copy,
+                // so it shows the plan just used, not the one from launch.
+                settings.intervalometer = plan
             } catch {
                 message = Self.describe(error, driverID: session.camera?.driverID)
             }
@@ -663,6 +669,15 @@ final class AppModel {
 
     var isReady: Bool { session.link == .ready }
 
+    /// A bulb is open, a release delay runs, or a bulb's close failed: a
+    /// timelapse cannot start until it is closed or cancelled.
+    var isShutterHeld: Bool {
+        switch shutter.phase {
+        case .bulbOpen, .countdown: true
+        default: shutter.hint == .bulbCloseFailed
+        }
+    }
+
     /// The link is coming back by itself, so a Double Tap waits for it
     /// instead of falling through to the system's scroll.
     var isLinkReturning: Bool {
@@ -833,6 +848,10 @@ final class AppModel {
             String(localized: "This version of xGRC does not support this camera")
         case SessionError.bulbNeedsApp:
             String(localized: "Bulb time is set. Open xGRC to take a bulb shot.")
+        case SessionError.shutterHeld, ShotError.shutterHeld:
+            String(localized: "A bulb or release delay is running. Close or cancel it first.")
+        case ShotError.rejected, CameraError.rejected:
+            String(localized: "The camera refused the command. Check that it is not in playback or a menu.")
         case GATTError.timeout, CameraError.transport(.timeout), ShotError.transport(.timeout):
             String(localized: "The camera did not answer in time")
         case GATTError.unknownPeripheral, CameraError.transport(.unknownPeripheral), ShotError.transport(.unknownPeripheral):

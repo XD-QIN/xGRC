@@ -59,11 +59,12 @@ struct IntervalometerSheet: View {
                     Button("Start") {
                         var final = plan
                         if runUntilStopped { final.frames = nil } else if final.frames == nil { final.frames = 100 }
-                        if !useExposure { final.exposureSeconds = nil }
+                        // The stepper shows 2 s before it is touched; send what it shows.
+                        final.exposureSeconds = useExposure ? (plan.exposureSeconds ?? 2) : nil
                         model.startIntervalometer(final)
                         dismiss()
                     }
-                    .disabled(!model.isReady)
+                    .disabled(!model.isReady || model.isShutterHeld)
                 }
             }
         }

@@ -94,7 +94,13 @@ public actor GeoTagStreamer<C: Clock> where C.Duration == Duration {
     private let broadcaster = Broadcaster<GeotagSnapshot>(replayLast: true)
     private let acceptedFixes = Broadcaster<GeoFix>()
     private var tasks: [Task<Void, Never>] = []
+    /// Turns the page to *No fix* after `noFixWarning` without a valid fix,
+    /// whatever else happens (or does not) on the link.
+    private var noFixTimer: Task<Void, Never>?
     private var running = false
+    /// Bumped by every start, stop, failure and link loss: a push that was
+    /// still waiting on the camera then changes nothing when it returns.
+    private var epoch = 0
     private var linkReady = true
     private var pushing = false
     /// How the camera takes fixes, from `startLocationLink`.
@@ -146,6 +152,7 @@ public actor GeoTagStreamer<C: Clock> where C.Duration == Duration {
     public func start() async -> GeotagStatus {
         guard !running else { return snapshot.status }
         running = true
+        epoch += 1
         filter.reset()
         lastPushedFix = nil
         lastPushInstant = nil
@@ -193,6 +200,7 @@ public actor GeoTagStreamer<C: Clock> where C.Duration == Duration {
         let started = clock.now
         startInstant = started
         update { $0.status = linkReady ? .waitingForFix : .paused }
+        scheduleNoFixWarning()
         tasks = [
             Task { [weak self] in
                 for await event in events {
@@ -222,6 +230,7 @@ public actor GeoTagStreamer<C: Clock> where C.Duration == Duration {
     public func stop() async {
         guard running || snapshot.status != .off else { return }
         running = false
+        epoch += 1
         cancelTasks()
         await source.stop()
         await driver.stopLocationLink()
@@ -236,6 +245,7 @@ public actor GeoTagStreamer<C: Clock> where C.Duration == Duration {
     /// The camera link dropped: hold pushes until it is back.
     public func linkLost() {
         linkReady = false
+        epoch += 1
         requestPending = false
         guard running else { return }
         update { $0.status = .paused }
@@ -263,6 +273,7 @@ public actor GeoTagStreamer<C: Clock> where C.Duration == Duration {
         guard filter.offer(fix, now: now()) else { return }
         acceptedFixes.yield(fix)
         lastValidFixInstant = clock.now
+        scheduleNoFixWarning()
         if mode == .pull {
             if requestPending, await push() { requestPending = false }
             refreshStatus()
@@ -293,8 +304,35 @@ public actor GeoTagStreamer<C: Clock> where C.Duration == Duration {
                 return
             }
             guard running else { return }
+            // A push went out since this tick was planned (the first fix,
+            // movement, a reconnect) too recently for the camera: the tick
+            // waits until the brand's minimum gap has passed.
+            if let last = lastPushInstant, last.duration(to: clock.now) < rules.minimumInterval {
+                do {
+                    try await clock.sleep(until: last.advanced(by: rules.minimumInterval), tolerance: nil)
+                } catch {
+                    return
+                }
+                guard running else { return }
+            }
             await push()
             refreshStatus()
+        }
+    }
+
+    /// Re-arms the no-fix warning from the last valid fix (or the start).
+    private func scheduleNoFixWarning() {
+        noFixTimer?.cancel()
+        guard running, let since = lastValidFixInstant ?? startInstant else { return }
+        let deadline = since.advanced(by: configuration.noFixWarning)
+        let clock = self.clock
+        noFixTimer = Task { [weak self] in
+            do {
+                try await clock.sleep(until: deadline, tolerance: nil)
+            } catch {
+                return
+            }
+            await self?.refreshStatus()
         }
     }
 
@@ -328,15 +366,25 @@ public actor GeoTagStreamer<C: Clock> where C.Duration == Duration {
         refreshStatus()
     }
 
-    /// Sends the current fix. `false` when nothing went out.
+    /// Sends the current fix. `false` when nothing went out. A push-model
+    /// camera never gets two within the brand's minimum gap, from any path
+    /// (first fix, schedule, movement, reconnect); the schedule sends the
+    /// skipped one once the gap has passed. After the camera answers,
+    /// nothing changes unless the same run and link are still current: a
+    /// stop or a drop during the write wins.
     @discardableResult
     private func push() async -> Bool {
         guard running, linkReady, !pushing, let fix = filter.current(now: now()) else { return false }
+        if mode == .push, let last = lastPushInstant, last.duration(to: clock.now) < rules.minimumInterval {
+            return false
+        }
         pushing = true
         defer { pushing = false }
+        let current = epoch
         let stamp = rules.stampsSendTime ? now() : fix.timestamp
         do {
             try await driver.updateLocation(fix, time: stamp, zone: zone())
+            guard current == epoch, running else { return false }
             lastPushedFix = fix
             lastPushInstant = clock.now
             failedInARow = 0
@@ -347,28 +395,37 @@ public actor GeoTagStreamer<C: Clock> where C.Duration == Duration {
                 $0.status = .tagging
             }
             return true
-        } catch CameraError.transport(.disconnected) {
+        } catch {
+            guard current == epoch, running else { return false }
+            await pushFailed(error)
+        }
+        return false
+    }
+
+    private func pushFailed(_ error: Error) async {
+        switch error {
+        case CameraError.transport(.disconnected):
             linkLost()
-        } catch CameraError.locationUnchanged {
+        case CameraError.locationUnchanged:
             // Nothing was sent and nothing failed: a pull-model camera's
             // request stays open for the next fix.
-        } catch CameraError.locationLinkOff {
+            break
+        case CameraError.locationLinkOff:
             update {
                 $0.failedPushes += 1
                 $0.cameraLocationEnabled = false
             }
             failedInARow += 1
-        } catch CameraError.unsupported {
+        case CameraError.unsupported:
             // The driver holds no location link (a re-enable on reconnect
             // failed, for one): enable it again.
             update { $0.failedPushes += 1 }
             failedInARow += 1
             await relinkIfDue()
-        } catch {
+        default:
             update { $0.failedPushes += 1 }
             failedInARow += 1
         }
-        return false
     }
 
     /// After a few refused pushes in a row, enables the camera's location
@@ -412,6 +469,7 @@ public actor GeoTagStreamer<C: Clock> where C.Duration == Duration {
 
     private func fail(_ failure: GeotagFailure) async {
         running = false
+        epoch += 1
         cancelTasks()
         await source.stop()
         // Gives up the camera's location link too (Sony's lock), as `stop()`
@@ -423,6 +481,8 @@ public actor GeoTagStreamer<C: Clock> where C.Duration == Duration {
     private func cancelTasks() {
         for task in tasks { task.cancel() }
         tasks.removeAll()
+        noFixTimer?.cancel()
+        noFixTimer = nil
     }
 
     private func update(_ change: (inout GeotagSnapshot) -> Void) {

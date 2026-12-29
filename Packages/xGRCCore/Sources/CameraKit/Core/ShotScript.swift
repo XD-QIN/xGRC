@@ -137,7 +137,9 @@ public enum ShotResult: Hashable, Sendable {
     /// The press went out but the ack timed out or the link was lost.
     case unconfirmed(UnconfirmedReason)
     case cancelled
-    /// Nothing went out: the write failed before the full press.
+    /// No photo: the write failed before the full press, the shutter was
+    /// held by a bulb or countdown (`.shutterHeld`), or the camera refused
+    /// the press (`.rejected`). Not counted as sent.
     case failed(ShotError)
 
     /// Counts towards the *sent* counter.
@@ -166,5 +168,10 @@ public enum ShotError: Error, Hashable, Sendable {
     case notConnected
     case remoteControlOff
     case busy
+    /// The camera answered the press with an explicit refusal (GoPro).
+    case rejected
+    /// A bulb is open or opening, a release delay runs, or a bulb may still
+    /// be open: a frame or intent shot would press through it.
+    case shutterHeld
     case transport(GATTError)
 }

@@ -84,13 +84,13 @@ struct GoProTests {
         var refusedEvents = refused.events().makeAsyncIterator()
         _ = try await refused.press(.shutter)
         // Skip the late answers to the connect's own commands (3E, 50).
-        let shutterError = CameraEvent.unknown(characteristic: GoPro.commandResponse, value: Data([0x01, 0x01]))
         var seen: [CameraEvent] = []
         while let next = await refusedEvents.next() {
             seen.append(next)
-            if next == shutterError || next == .shutterActive { break }
+            if next == .shutterRejected || next == .shutterActive { break }
         }
-        #expect(seen.last == shutterError)
+        // An error status is the camera's refusal, not an unknown message.
+        #expect(seen.last == .shutterRejected)
         #expect(!seen.contains(.shutterActive))
     }
 

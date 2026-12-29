@@ -152,7 +152,7 @@ struct SessionView: View {
                 }
             }
             .buttonStyle(.tally(.secondary, fullWidth: true))
-            .disabled(!model.isReady || model.intervalometer.isRunning)
+            .disabled(!model.isReady || model.intervalometer.isRunning || model.isShutterHeld)
         }
     }
 
@@ -182,6 +182,8 @@ struct SessionView: View {
             return String(localized: "No focus control on this camera. Double tap to shoot.")
         case .checkBulb?:
             return String(localized: "The link dropped during a bulb. Check the camera: the shutter may still be open.")
+        case .bulbCloseFailed?:
+            return String(localized: "The bulb did not close. Tap to try again, or close it on the camera.")
         case nil:
             return model.gestureHint
         }
